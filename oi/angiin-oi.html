@@ -1,0 +1,87 @@
+<!doctype html><html lang=mn><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Ангийн ой</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1100px;padding:14px;background:#f8f5e9;color:#153e38;font:16px/1.4 system-ui;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.by{font-size:13px;font-weight:700;color:#416459;text-align:center;margin:0 0 8px}
+h1{font-size:clamp(30px,6vw,48px);letter-spacing:-1px;margin:6px 0}em{color:#b64a25;font-style:normal}
+.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+button{font:inherit;color:inherit;border:1px solid #c8dbcc;border-radius:14px;background:#fff;padding:9px 14px;min-height:44px;font-weight:700;cursor:pointer}
+button.on{background:#07584d;color:#fff;border-color:#07584d}
+canvas{display:block;width:100%;border-radius:22px;margin:10px 0;background:#cfe}
+.bar{height:16px;border-radius:9px;background:#e3ead9;overflow:hidden;flex:1;min-width:140px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#86b834,#096949);transition:width .8s}
+#count{font-weight:900;font-size:20px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0}
+.stats div{background:#fff;border-radius:16px;padding:10px 12px}.stats b{display:block;font-size:26px}
+small{color:#5d7a70;font-weight:600}
+.copy{font-size:12px;color:#5d7a70;text-align:center;margin:20px 0 6px}
+#wm{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;overflow:hidden;font-weight:800;font-size:22px;line-height:4.2;transform:rotate(-24deg) scale(1.6);white-space:nowrap}
+#demo{background:#ffcc63;border-radius:12px;padding:6px 12px;font-weight:700;display:none}
+:fullscreen{background:#f8f5e9;padding:20px;max-width:none}
+@media print{button{display:none}}
+</style>
+<div class=by>Интеграц хичээл · Дүрслэх урлаг, Мэдээлэл технологи<br>Д.Гэсэртуяа, Д.Оюундэлгэр</div>
+<main id=app>
+<small>8-Р АНГИ · НЭГ НАВЧНААС БҮТЭН ОЙ · ТӨГСГӨЛ</small>
+<h1>Ангийн <em>ой</em></h1>
+<p>Сурагч бүрийн тарьсан мод нэг тал дээр ургана. Ойрын мод том, тод; алсынх жижиг, бүдэг харагдана — алслалт (МТ 8, х. 37).</p>
+<div class=row id=cls></div>
+<p id=demo>Жишээ горим · холболт хийгдээгүй</p>
+<canvas id=c width=1600 height=900></canvas>
+<div class=row><span id=count>0 мод</span><div class=bar><i id=fill style="width:0"></i></div><small id=goal></small></div>
+<div class=stats id=st></div>
+<div class=row style="background:#fff;border-radius:16px;padding:10px 14px;gap:14px"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuCAIAAAAgbqG5AAADd0lEQVR4Xu3cQW7TUBRA0RaxBvbCiLUzYi9sIgzIpPpVevX0f2voOWPX/rEi+9046fPtdnuCp6cvTgJ/eSvgrcBLrgq4KuCqwKvcIHCDwA0CNwgeMStw97WciW8/vpfNDvn989ebe56tcN3zup9y9GK2wl3Kq3BVQEGgIFAQKAiCVBCrMpHOlEm7bHNuhatZd5xbYTk/KwWBgkBBoCBQEATDgihTdPGxU/R69HPrKWaT/641KwgUBAoCBYGCINhWENdXvrP0mSkIFAQKAgWBgiD4Jwti16fupSl2Hev6FAQKAgWBgkBBEGwriKtN2uUbQWXN5TcOZZuirOccBYGCQEGgIFAQBMOCKPP5ObOJffbE4dwrPbfnGQWBgkBBoCBQEASpID72s/GrmU3+1z+HCgIFgYJAQaAgCFJBzD7znzl3rF17Li1QKmPXflZlzysFgYJAQaAgUBAEz7fb7c3NyjxczCbbcvRzey4+9ugKgs3EJGISMYmY5JFUEKvZVF+eAsy2mSm/jJgpey7dsetslGMZGzE2YmzE2MgjZgXutn2L6VxTzJQZfvWef1XqoJiteeWqgIJAQaAgUBAEw2cQM2VmLtsUpWiKMp+XT/h3va5idiwFgYJAQaAgUBAEqSDKNL5r0l7N5uFdymtfvWdT7Do/CgIFgYJAQaAgCNK3mMqEXCbtss0us2Otk/+sjGZTfVnzuTZRECgIFAQKAgVBMCyI0hSr2Vxd9jNTpvGZ0h3lHK5nrJzDUiIrBcGdtwLeCrzkqoCrAi9tK4iZ2axblBl+No2XPc/M1lNKpHCDwA0CYyOvcoPADYKX0u8grqZ0R3m+UCb24mr7mXGDwA0CBYGC4BGzAnfpGUSZ2M+Z/TZhtubyV6VNVrsqo5gdy1UBBYGCQEGgIAhSQaxmU3RRZviynjJFz7aZudoZWykIFAQKAgWBgiAYFsRq1+R/zqwXZr96mJ2NoryKGQWBgkBBoCBQEATbCuJjlbm6/F+j9zR7KjErmnIsBYGCQEGgIFAQBP9JQZQJuWyzy65jlWcZs6ZYKQgUBAoCBYGCINhWELtm5l1mTyV2vYrZ0Ve71lMoCBQECgIFgYIgSP/NtXwSfk75jL1M2rNXcbU9z9ZT/kpBoCBQECgIFARBKgg+AwWBgkBBoCBQEATGRoyNGBsxNmJsJDA2cvcH/9V8yPL5S+8AAAAASUVORK5CYII=" alt="Санал асуулгын QR" style="width:120px;height:120px;border-radius:10px"><div><b>📝 Хичээлийн санал асуулга</b><br><small>Модоо тарьсны дараа утсаараа уншуулж, эсвэл tally.so/r/OQA8A8 хаягаар 2 минутад бөглөнө.</small></div></div>
+<div class=row><button onclick="load()">↻ Шинэчлэх</button><button id=auto onclick="toggleAuto()">⏵ Автомат шинэчлэл</button><button onclick="full()">⛶ Самбарт дэлгэх</button><button onclick="savePng()">↓ PNG хадгалах</button></div>
+</main>
+<p class=copy>© 2026 Д.Гэсэртуяа, Д.Оюундэлгэр. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p><div id=wm aria-hidden=true></div>
+<script>
+// Google Apps Script вэб апп-ын холбоос (Deploy → Web app URL). Хоосон бол жишээ горим.
+const API=''
+const CLASSES=['8а','8б','8в','8г'],GOAL=30
+const C=['#096949','#86b834','#f5ae12','#ea5826','#af2754','#452b40'],slots=[[208,230],[344,125],[486,203],[548,319],[375,295],[188,357]]
+const $=s=>document.getElementById(s),cv=$('c'),g=cv.getContext('2d')
+let cur=localGet('oiCls')||'8а',trees=[],seen=new Set(),born={},timer=null,anim=0
+function localGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function localSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+$('cls').innerHTML=[...CLASSES,'Бүгд'].map(c=>'<button data-c="'+c+'" onclick="pickCls(\''+c+'\')">'+c+'</button>').join('')
+function pickCls(c){cur=c;localSet('oiCls',c);seen=new Set();born={};trees=[];[...$('cls').children].forEach(b=>b.classList.toggle('on',b.dataset.c===c));load()}
+function line(x,y,X,Y,w,c){g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke()}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function sky(){let h=g.createLinearGradient(0,0,0,900);h.addColorStop(0,'#68d2cf');h.addColorStop(.55,'#ffeab0');g.fillStyle=h;g.fillRect(0,0,1600,900);dot(1320,130,90,'#fff7bf')
+for(let [x,y] of [[140,120],[760,80],[1080,170]])for(let j=0;j<4;j++)dot(x+j*32,y-Math.sin(j)*12,24,'#ffffff9c')
+for(let [y,k,c] of [[400,300,'#9fd3b4'],[440,1100,'#7dc6ab']]){g.fillStyle=c;g.fill(new Path2D('M0 900V'+y+' Q'+k+' '+(y-110)+' 1600 '+(y+20)+'V900Z'))}
+let m=g.createLinearGradient(0,440,0,900);m.addColorStop(0,'#5fae8e');m.addColorStop(1,'#1f7a5f');g.fillStyle=m;g.fill(new Path2D('M0 900V470 Q800 420 1600 470V900Z'))
+for(let i=0;i<220;i++){let y=480+(i*71)%410;dot((i*113)%1600,y,(1+y/300)*(i%3+1)*.6,['#ffc444','#d3ee7a','#fff7c3'][i%3])}}
+// навчийг өнгөөр будсан хувилбаруудыг нэг удаа бэлдэнэ
+const key=b=>(b.k||0)+'-'+(b.c===null?'n':b.c)
+function prep(t){if(t.tint)return;t.tint={};for(const b of t.a){const k=key(b);if(t.tint[k])continue;const im=t.imgs[b.k||0]||t.imgs[0];const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.drawImage(im,0,0,128,128);if(b.c!==null){x.globalCompositeOperation='source-in';x.fillStyle=typeof b.c==='string'?b.c:C[b.c];x.fillRect(0,0,128,128);x.globalCompositeOperation='source-over';x.globalAlpha=.22;x.drawImage(im,0,0,128,128)}t.tint[k]=q}}
+function drawTree(t,x,y,s){if(t.imgs.some(i=>!i.complete))return;prep(t);g.save();g.translate(x,y);g.scale(s,s);g.translate(-360,-511)
+for(const [u,v] of slots)line(360,392,u,v,15,'#583147');line(360,505,360,352,34,'#583147');line(353,490,353,389,5,'#ae6146')
+slots.forEach(([u,v],i)=>{const b=t.a[i];if(!b)return;g.save();g.translate(u,v);g.rotate(b.r*Math.PI/180);const z=156*b.s/100;g.drawImage(t.tint[key(b)],-z/2,-z/2,z,z);g.restore()})
+g.restore()}
+// байрлал: алс (дээд) жижиг, ойр (доод) том — хэтийн төлөв
+function spot(i,n){const rows=Math.max(1,Math.ceil(Math.sqrt(n/2.2)));const per=Math.ceil(n/rows);const r=Math.floor(i/per),k=i%per,cnt=Math.min(per,n-r*per)
+const depth=rows===1?.6:r/(rows-1);const y=560+depth*300+((i*37)%23)-11;const s=.22+depth*.36;const off=(r%2)*.5
+const x=80+((k+.5+off*.6)/cnt)*1440+(((i*53)%41)-20);return [Math.min(1540,Math.max(60,x)),y,s]}
+function render(now){sky();const n=trees.length;const list=trees.map((t,i)=>({t,p:spot(i,n)})).sort((a,b)=>a.p[1]-b.p[1]);let busy=false
+for(const {t,p} of list){const age=Math.min(1,(now-(born[t.id]||0))/900);if(age<1)busy=true;const e=1-Math.pow(1-age,3)*(1-Math.sin(age*Math.PI)*.0);const grow=age<1?e+Math.sin(age*Math.PI)*.12:1
+g.fillStyle='#0b3d3022';g.beginPath();g.ellipse(p[0],p[1]-2,120*p[2],20*p[2],0,0,7);g.fill();const far=Math.min(1,(p[2]-.22)/.36);g.save();g.filter='saturate('+(0.4+far*.6)+') opacity('+(0.62+far*.38)+')';drawTree(t,p[0],p[1],p[2]*grow);g.restore()}
+if(!n){g.fillStyle='#10493b';g.font='bold 44px system-ui';g.textAlign='center';g.fillText('Тал хоосон байна — эхний модоо тарь! 🌱',800,700)}
+if(busy)anim=requestAnimationFrame(render);else anim=0}
+function kick(){if(!anim)anim=requestAnimationFrame(render)}
+function stats(){const n=trees.length,goal=cur==='Бүгд'?GOAL*4:GOAL;$('count').textContent=n+' мод';$('fill').style.width=Math.min(100,n/goal*100)+'%';$('goal').textContent=n>=goal?'Тал дүүрлээ! 🎉':'Тал дүүрэхэд '+(goal-n)+' мод дутуу'
+const m=[0,0,0];trees.forEach(t=>m[t.m===0||t.m===1?t.m:2]++);const pct=v=>n?Math.round(v/n*100)+'%':'—'
+const ang=n?(trees.reduce((s,t)=>s+new Set(t.a.map(b=>b.r)).size,0)/n).toFixed(1):'—'
+$('st').innerHTML='<div><small>А · Эсрэг өнгө</small><b>'+m[0]+'</b>'+pct(m[0])+'</div><div><small>Б · Гурвалсан өнгө</small><b>'+m[1]+'</b>'+pct(m[1])+'</div><div><small>Өөрийн хувилбар</small><b>'+m[2]+'</b>'+pct(m[2])+'</div><div><small>Дундаж өөр өнцөг</small><b>'+ang+'</b>нэг модонд</div><div><small>Дундаж навчны хэлбэр</small><b>'+(n?(trees.reduce((s,t)=>s+t.imgs.length,0)/n).toFixed(1):'—')+'</b>1–3-аас</div>'}
+function add(list){for(const t of list){const L=t.L||[t.l];const id=t.id||L.join('').slice(-40);if(seen.has(id))continue;seen.add(id);t.id=id;t.imgs=L.map(src=>{const im=new Image();im.onload=kick;im.src=src;return im});born[id]=performance.now()+trees.length%6*120;trees.push(t)}stats();kick()}
+async function load(){if(!API)return demo();try{const r=await fetch(API+'?c='+encodeURIComponent(cur==='Бүгд'?'all':cur)+'&_='+Date.now());add(await r.json())}catch(e){$('goal').textContent='Холбогдож чадсангүй, дахин оролдоно уу'}}
+function toggleAuto(){if(timer){clearInterval(timer);timer=null;$('auto').classList.remove('on')}else{timer=setInterval(load,10000);$('auto').classList.add('on');load()}}
+function full(){const el=$('app');(el.requestFullscreen||el.webkitRequestFullscreen||(()=>{})).call(el)}
+function savePng(){const a=document.createElement('a');a.href=cv.toDataURL();a.download='angiin-oi-'+cur+'.png';a.click()}
+// Жишээ горим: энгийн навчны хэлбэрүүдээр санамсаргүй мод
+function demoLeaf(k){const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=C[k%6];const P=[new Path2D('M64 120Q-10 75 64 8Q138 75 64 120'),new Path2D('M64 122C20 100 14 40 64 10C114 40 108 100 64 122'),new Path2D('M64 124Q30 90 40 50Q50 20 64 6Q78 20 88 50Q98 90 64 124')][k%3];x.fill(P);x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.stroke(new Path2D('M64 118V30M64 92L38 68M64 72L90 48'));return q.toDataURL()}
+let demoN=0
+function demo(){$('demo').style.display='block';const want=cur==='Бүгд'?44:Math.min(GOAL,demoN?demoN+3:9);const list=[];for(let i=trees.length;i<want;i++){const p=[[2,3],[0,1,2],null][i%3];const nl=1+i%3;list.push({id:'d'+cur+i,L:Array.from({length:nl},(_,q)=>demoLeaf(i+q)),m:i%3,a:Array.from({length:6},(_,j)=>({k:j%nl,r:[-48,0,42,80,15,-72][j]+(i%2?30:0),s:[100,120,80][(i+j)%3],c:p?p[j%p.length]:(i+j)%6}))})}demoN=want;add(list)}
+$('wm').innerHTML=Array(40).fill('Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа　　Д.Оюундэлгэр').join('<br>')
+document.addEventListener('contextmenu',e=>e.preventDefault())
+for(const ev of ['copy','cut','dragstart','selectstart'])document.addEventListener(ev,e=>e.preventDefault())
+pickCls(cur)
+</script></html>
