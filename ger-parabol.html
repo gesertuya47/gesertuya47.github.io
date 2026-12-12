@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Гэрийн дээвэр дэх парабол — Конусын огтлол</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Neucha&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#fffdf8; --ink:#2a2622; --soft:#6d655c; --line:#d9d1c3;
+    --blue:#1f5fa8; --orange:#d2602a; --c-circle:#1f5fa8; --c-ellipse:#2e8b57;
+    --c-parabola:#c8312b; --c-hyper:#e08a1e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--paper);color:var(--ink);font-family:"PT Sans",system-ui,sans-serif;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body{min-height:100vh}
+  .banner{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+    padding:7px 16px;border-bottom:2px solid var(--ink);font-family:"Neucha",cursive;font-size:17px;letter-spacing:.3px}
+  .banner .who{color:var(--blue)}
+  .banner .grade{color:var(--soft)}
+  header{padding:14px 18px 4px}
+  h1{font-family:"Neucha",cursive;font-weight:400;font-size:34px;margin:0;line-height:1.1}
+  h1 .red{color:var(--c-parabola)}
+  .sub{color:var(--soft);margin:4px 0 0;font-size:15px}
+  main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;padding:10px 18px 18px}
+  @media (max-width:860px){main{grid-template-columns:1fr;padding:8px 10px}}
+  .card{border:1.6px solid var(--ink);border-radius:14px 4px 12px 5px/5px 12px 4px 14px;background:#fff;position:relative}
+  #view3d{height:520px;overflow:hidden}
+  @media (max-width:860px){#view3d{height:400px}}
+  #view3d canvas{display:block;touch-action:none}
+  .hint3d{position:absolute;left:10px;bottom:8px;font-size:12.5px;color:var(--soft);pointer-events:none}
+  .tag{position:absolute;right:10px;top:10px;font-family:"Neucha",cursive;font-size:22px;padding:2px 12px;
+    border:2px solid currentColor;border-radius:20px 6px 18px 6px;background:#fff}
+  .controls{padding:12px 14px}
+  .row{margin:8px 0 12px}
+  .row label{display:flex;justify-content:space-between;font-weight:700;font-size:15px;margin-bottom:4px}
+  .row label span{font-weight:400;color:var(--soft)}
+  input[type=range]{width:100%;accent-color:var(--orange)}
+  .btns{display:flex;flex-wrap:wrap;gap:7px}
+  button{font-family:"Neucha",cursive;font-size:17px;cursor:pointer;background:#fff;color:var(--ink);
+    border:1.6px solid var(--ink);padding:5px 12px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px}
+  button:hover{background:#fff4e8}
+  button.on{background:var(--ink);color:#fff}
+  .b-circle{border-color:var(--c-circle);color:var(--c-circle)}
+  .b-ellipse{border-color:var(--c-ellipse);color:var(--c-ellipse)}
+  .b-parabola{border-color:var(--c-parabola);color:var(--c-parabola)}
+  .b-hyper{border-color:var(--c-hyper);color:var(--c-hyper)}
+  .rule{background:#fbf6ea;border-left:4px solid var(--orange);padding:8px 10px;margin:10px 0;font-size:15px;line-height:1.45}
+  .rule b.k{font-family:"Neucha",cursive;font-size:18px}
+  #views{width:100%;height:470px;display:block}
+  @media (max-width:860px){#views{height:700px}}
+  .full{grid-column:1/-1}
+  .task{padding:12px 14px}
+  .task h2,.qa h2{font-family:"Neucha",cursive;font-weight:400;font-size:24px;margin:0 0 6px}
+  #taskText{font-size:16px;margin:4px 0 8px}
+  #taskFb{margin-top:8px;font-weight:700;min-height:22px}
+  .qa{padding:12px 14px}
+  details{border-bottom:1px dashed var(--line);padding:7px 0}
+  summary{cursor:pointer;font-weight:700}
+  details p{margin:6px 0 2px;color:#3d3832;line-height:1.45}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:4px}
+  .step{border:1px dashed var(--soft);border-radius:8px;padding:8px 10px;font-size:14.5px;line-height:1.4}
+  .step b{font-family:"Neucha",cursive;font-size:19px;color:var(--orange);display:block}
+  footer{padding:10px 18px 26px;font-size:13px;color:var(--soft);line-height:1.5;border-top:1px solid var(--line)}
+  .wm{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden;opacity:.06}
+  .wm div{position:absolute;white-space:nowrap;font-family:"Neucha",cursive;font-size:30px;transform:rotate(-24deg)}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="banner"><span class="who">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</span><span class="grade">Зураг зүй • 12-р анги • Дүрслэх геометр</span></div>
+<header>
+  <h1>Гэрийн дээвэр дэх <span class="red">парабол</span></h1>
+  <p class="sub">Монгол гэрийн дээвэр бол конус. Түүнийг хавтгайгаар огтолж, ямар муруй үүсэхийг өөрөө нээгээрэй.</p>
+</header>
+
+<main>
+  <div class="card" id="view3d">
+    <div class="tag" id="tag">тойрог</div>
+    <div class="hint3d">☝ Чирж эргүүлнэ • 2 хуруугаар ойртуулна</div>
+  </div>
+
+  <div class="card controls">
+    <div class="row">
+      <label>1. Гэр → геометр биет <span id="mVal">гэр</span></label>
+      <input type="range" id="morph" min="0" max="100" value="0">
+    </div>
+    <div class="row">
+      <label>2. Огтлох хавтгайн налуу θ <span id="tVal">0°</span></label>
+      <input type="range" id="theta" min="0" max="80" step="0.5" value="0">
+    </div>
+    <div class="row">
+      <label>3. Хавтгай тэнхлэгийг огтлох өндөр <span id="hVal"></span></label>
+      <input type="range" id="height" min="3" max="95" value="45">
+    </div>
+    <div class="btns" style="margin-bottom:8px">
+      <button class="b-circle" data-snap="circle">Тойрог</button>
+      <button class="b-ellipse" data-snap="ellipse">Эллипс</button>
+      <button class="b-parabola" data-snap="parabola">Парабол</button>
+      <button class="b-hyper" data-snap="hyper">Гипербол</button>
+    </div>
+    <div class="btns">
+      <button id="cutBtn">✂ Дээд хэсгийг авах</button>
+      <button id="planeBtn" class="on">Хавтгай харуулах</button>
+      <button id="resetView">Харагдац сэргээх</button>
+    </div>
+    <div class="rule" id="rule"></div>
+  </div>
+
+  <div class="card full">
+    <canvas id="views"></canvas>
+  </div>
+
+  <div class="card task">
+    <h2>Даалгавар</h2>
+    <div id="taskText"></div>
+    <div class="btns"><button id="checkBtn">Шалгах</button><button id="newTask">Шинэ даалгавар</button></div>
+    <div id="taskFb"></div>
+  </div>
+
+  <div class="card qa">
+    <h2>Бодож үзээрэй</h2>
+    <details><summary>1. Парабол үүсэхийн тулд хавтгай ямар байрлалтай байх ёстой вэ?</summary>
+      <p>Огтлох хавтгай конусын нэг байгуулагчтай <b>параллель</b> байна. Энэ үед θ = φ болно. Улаан тасархай шугам бол тэр байгуулагч.</p></details>
+    <details><summary>2. Хавтгайг тэнхлэгт перпендикуляр болговол юу үүсэх вэ?</summary>
+      <p>Хэвтээ хавтгай (θ = 0°) конусыг <b>тойрог</b>оор огтолно. Гэрийн тооно ч мөн тойрог.</p></details>
+    <details><summary>3. Огтлолын бодит хэмжээг яагаад П2 дээрээс шууд харж болохгүй вэ?</summary>
+      <p>Хавтгай П2-т перпендикуляр тул огтлол П2 дээр шулуун болж харагдана, П1 дээр хэмжээ нь богиносно. Бодит хэмжээг гаргахын тулд проекцын хавтгайг огтлох хавтгайтай параллель болгож солино (1.22-р зураг). Эсвэл огтлолыг тэнхлэгийг тойруулан эргүүлнэ (1.23-р зураг).</p></details>
+    <details><summary>4. Амьдрал дээр парабол хаана тааралддаг вэ?</summary>
+      <p>Хиймэл дагуулын антен, машины гэрлийн тусгагч, шидсэн бөмбөгийн зам, усан оргилуурын урсгал.</p></details>
+  </div>
+
+  <div class="card qa full">
+    <h2>Дэвтэртээ байгуулах дараалал (1.22-р зураг)</h2>
+    <div class="steps">
+      <div class="step"><b>1. Тэнхлэг</b>Эхлээд П2, П1 дээр конусын тэнхлэг, төвийн шугамуудыг зурна.</div>
+      <div class="step"><b>2. Конус</b>П2 дээр гурвалжин, П1 дээр суурийн тойргийг байгуулна.</div>
+      <div class="step"><b>3. Хавтгай</b>П2 дээр огтлох хавтгайн мөрийг байгуулагчтай параллель татна.</div>
+      <div class="step"><b>4. Цэгүүд</b>Туслах тойргуудаар 1, 2, 3… цэгүүдийн П1 проекцыг олно.</div>
+      <div class="step"><b>5. Бодит хэмжээ</b>x тэнхлэгийг солиод ординатын утгыг гортигоор зөөж, параболыг байгуулна.</div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  © 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно.<br>
+  Эх сурвалж: 12-р ангийн «Зураг зүй» сурах бичиг, «Дүрслэх геометр» бүлэг, 1.22–1.23-р зураг (БСШУСЯ, econtent.edu.mn).
+</footer>
+<div class="wm" id="wm"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+/* ---------- protection ---------- */
+['copy','cut','dragstart','selectstart'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault()));
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if((e.ctrlKey||e.metaKey)&&['c','s','u','p','a'].includes(k)) e.preventDefault();
+  if(k==='f12'||((e.ctrlKey||e.metaKey)&&e.shiftKey&&['i','j','c'].includes(k))) e.preventDefault();
+});
+(()=>{const wm=document.getElementById('wm');let h='';
+  for(let y=-1;y<14;y++)for(let x=-1;x<6;x++)h+=`<div style="left:${x*330+(y%2)*160}px;top:${y*120}px">Д.Гэсэртуяа</div>`;wm.innerHTML=h;})();
+
+/* ---------- geometry constants ---------- */
+const R0=1.6, Hw=1.0, Hr=1.0, Yb=Hw, Ya=Hw+Hr;           // wall radius, wall h, roof h
+const k=R0/(Ya-Yb);
+const PHI=Math.atan((Ya-Yb)/R0);                         // generator slope
+const PHIdeg=PHI*180/Math.PI;
+const COLORS={circle:'#1f5fa8',ellipse:'#2e8b57',parabola:'#c8312b',hyper:'#e08a1e'};
+const NAMES={circle:'тойрог',ellipse:'эллипс',parabola:'парабол',hyper:'гипербол'};
+
+/* ---------- three setup ---------- */
+const box=document.getElementById('view3d');
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.localClippingEnabled=true;
+box.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(38,1,0.05,100);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true; controls.minDistance=2.5; controls.maxDistance=12;
+function resetView(){camera.position.set(4.3,3.0,5.0);controls.target.set(0,1.05,0);controls.update();}
+resetView();
+scene.add(new THREE.HemisphereLight(0xffffff,0xd9cbb5,1.25));
+const sun=new THREE.DirectionalLight(0xffffff,1.4);sun.position.set(4,7,5);scene.add(sun);
+
+const clipPlane=new THREE.Plane(new THREE.Vector3(0,-1,0),1);
+let cutOn=false;
+const clipList=()=>cutOn?[clipPlane]:[];
+
+/* ---------- textures (hand-drawn ger) ---------- */
+function khee(ctx,x0,y0,w,h,n,col){ // алхан хээ
+  ctx.strokeStyle=col;ctx.lineWidth=h*0.13;ctx.lineJoin='miter';
+  const s=w/n;
+  for(let i=0;i<n;i++){
+    const x=x0+i*s,a=h*0.15,b=h*0.85;
+    ctx.beginPath();
+    ctx.moveTo(x,b);ctx.lineTo(x,a);ctx.lineTo(x+s*0.75,a);ctx.lineTo(x+s*0.75,b-h*0.2);
+    ctx.lineTo(x+s*0.35,b-h*0.2);ctx.lineTo(x+s*0.35,a+h*0.3);ctx.lineTo(x+s*0.55,a+h*0.3);
+    ctx.moveTo(x+s*0.75,b);ctx.lineTo(x+s,b);
+    ctx.stroke();
+  }
+}
+function felt(ctx,w,h){
+  ctx.fillStyle='#f6f2e8';ctx.fillRect(0,0,w,h);
+  for(let i=0;i<w*h/220;i++){ctx.fillStyle=`rgba(120,100,70,${Math.random()*0.06})`;
+    ctx.fillRect(Math.random()*w,Math.random()*h,2,2);}
+}
+function wallTex(){
+  const c=document.createElement('canvas');c.width=2048;c.height=256;const x=c.getContext('2d');
+  felt(x,2048,256);
+  x.fillStyle='#1f5fa8';x.fillRect(0,6,2048,44);khee(x,0,6,2048,44,40,'#f6f2e8');
+  x.fillStyle='#1f5fa8';x.fillRect(0,232,2048,18);
+  x.strokeStyle='#6b4a2b';x.lineWidth=5;
+  [100,150,200].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(2048,y);x.stroke();});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function roofTex(){
+  const c=document.createElement('canvas');c.width=2048;c.height=512;const x=c.getContext('2d');
+  felt(x,2048,512);
+  x.strokeStyle='rgba(107,74,43,.75)';x.lineWidth=5;
+  for(let i=0;i<16;i++){const X=i*128+64;x.beginPath();x.moveTo(X,60);x.lineTo(X,455);x.stroke();}
+  x.fillStyle='#1f5fa8';x.fillRect(0,452,2048,60);khee(x,0,458,2048,48,40,'#f6f2e8');
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;
+}
+function doorTex(){
+  const c=document.createElement('canvas');c.width=256;c.height=384;const x=c.getContext('2d');
+  x.fillStyle='#d2602a';x.fillRect(0,0,256,384);
+  x.strokeStyle='#f2c14e';x.lineWidth=10;x.strokeRect(14,14,228,356);
+  x.lineWidth=5;x.strokeRect(34,34,188,150);x.strokeRect(34,200,188,150);
+  [[128,109],[128,275]].forEach(([cx,cy])=>{ // өлзий хээ маягийн хэлбэр
+    x.beginPath();for(let a=0;a<4;a++){const r=34;x.moveTo(cx,cy);
+      x.arc(cx+Math.cos(a*Math.PI/2)*r*0.55,cy+Math.sin(a*Math.PI/2)*r*0.55,r*0.45,0,Math.PI*2);}x.stroke();
+    x.beginPath();x.arc(cx,cy,10,0,Math.PI*2);x.fillStyle='#f2c14e';x.fill();});
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+
+/* ---------- ger (realistic layer) ---------- */
+const gerG=new THREE.Group();scene.add(gerG);
+const gerMats=[];
+function gm(params){const m=new THREE.MeshStandardMaterial({roughness:.92,...params});m.clippingPlanes=[];gerMats.push(m);return m;}
+const wall=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0,Hw,128,1,true),gm({map:wallTex(),side:THREE.DoubleSide}));
+wall.position.y=Hw/2;gerG.add(wall);
+const roof=new THREE.Mesh(new THREE.ConeGeometry(R0*1.015,Hr*1.015,128,1,true),gm({map:roofTex(),side:THREE.DoubleSide}));
+roof.position.y=Yb+Hr*1.015/2-0.002;gerG.add(roof);
+const toonoR=0.24;
+const toono=new THREE.Mesh(new THREE.TorusGeometry(toonoR,0.045,12,48),gm({color:0x8a5a2b}));
+toono.rotation.x=Math.PI/2;toono.position.y=Ya-toonoR/k+0.02;gerG.add(toono);
+const toonoCap=new THREE.Mesh(new THREE.CircleGeometry(toonoR,48),gm({color:0x5a3d22,side:THREE.DoubleSide}));
+toonoCap.rotation.x=-Math.PI/2;toonoCap.position.y=toono.position.y+0.01;gerG.add(toonoCap);
+const door=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.78,0.06),gm({map:doorTex()}));
+door.position.set(0,0.39,R0+0.01);gerG.add(door);
+const shadow=new THREE.Mesh(new THREE.CircleGeometry(R0*1.25,64),new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:.07,depthWrite:false}));
+shadow.rotation.x=-Math.PI/2;shadow.position.y=0.001;scene.add(shadow);
+
+/* ---------- geometric layer ---------- */
+const geoG=new THREE.Group();scene.add(geoG);
+const geoMats=[];
+function gmat(m){m.clippingPlanes=[];geoMats.push(m);return m;}
+const cyl=new THREE.Mesh(new THREE.CylinderGeometry(R0,R0,Hw,96,1,true),
+  gmat(new THREE.MeshStandardMaterial({color:0xb9c7d6,transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false})));
+cyl.position.y=Hw/2;geoG.add(cyl);
+const cone=new THREE.Mesh(new THREE.ConeGeometry(R0,Hr,96,1,true),
+  gmat(new THREE.MeshStandardMaterial({color:0xf0c98a,transparent:true,opacity:.28,side:THREE.DoubleSide,depthWrite:false})));
+cone.position.y=Yb+Hr/2;geoG.add(cone);
+const lineMat=gmat(new THREE.LineBasicMaterial({color:0x2a2622,transparent:true,opacity:.85}));
+const thinMat=gmat(new THREE.LineBasicMaterial({color:0x6d655c,transparent:true,opacity:.45}));
+function circleLine(r,y,mat){const p=[];for(let i=0;i<=128;i++){const a=i/128*Math.PI*2;p.push(new THREE.Vector3(r*Math.cos(a),y,r*Math.sin(a)));}
+  return new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),mat);}
+geoG.add(circleLine(R0,0,lineMat),circleLine(R0,Yb,lineMat));
+for(let i=0;i<16;i++){const a=i/16*Math.PI*2,c=Math.cos(a),s=Math.sin(a);
+  geoG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(R0*c,Yb,R0*s),new THREE.Vector3(0,Ya,0)]),thinMat));
+  if(i%2===0)geoG.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(R0*c,0,R0*s),new THREE.Vector3(R0*c,Yb,R0*s)]),thinMat));}
+// parallel generator (x<0 side) — red dashed
+const genMat=gmat(new THREE.LineDashedMaterial({color:0xc8312b,dashSize:.08,gapSize:.05,transparent:true,opacity:1}));
+const gen=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-R0,Yb,0),new THREE.Vector3(0,Ya,0)]),genMat);
+gen.computeLineDistances();geoG.add(gen);
+const apexDot=new THREE.Mesh(new THREE.SphereGeometry(.035,16,16),gmat(new THREE.MeshBasicMaterial({color:0x2a2622,transparent:true})));
+apexDot.position.y=Ya;geoG.add(apexDot);
+
+// axis — always visible (drawn first)
+const axisMat=new THREE.LineDashedMaterial({color:0x8a3b12,dashSize:.16,gapSize:.06});
+const axis=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,-0.15,0),new THREE.Vector3(0,Ya+0.45,0)]),axisMat);
+axis.computeLineDistances();axis.renderOrder=5;scene.add(axis);
+
+/* ---------- cutting plane + section ---------- */
+const planeMat=new THREE.MeshBasicMaterial({color:0x1f5fa8,transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false});
+const plane=new THREE.Mesh(new THREE.PlaneGeometry(3.9,3.9),planeMat);scene.add(plane);
+const planeEdge=new THREE.LineSegments(new THREE.EdgesGeometry(plane.geometry),new THREE.LineBasicMaterial({color:0x1f5fa8,transparent:true,opacity:.6}));
+plane.add(planeEdge);
+const secFillMat=new THREE.MeshBasicMaterial({color:0xc8312b,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false});
+const secLineMat=new THREE.MeshBasicMaterial({color:0xc8312b});
+let secFill=null,secTube=null;
+
+const state={m:0,theta:0,h:0.45,showPlane:true};
+
+function classify(thDeg){
+  if(thDeg<0.25)return 'circle';
+  if(Math.abs(thDeg-PHIdeg)<=0.6)return 'parabola';
+  return thDeg<PHIdeg?'ellipse':'hyper';
+}
+function computeSection(){
+  const th=state.theta*Math.PI/180,t=Math.tan(th);
+  const y0=Yb+state.h*(Ya-Yb);
+  const yAt=u=>{const c=Math.cos(u),d=1+k*c*t;if(d<=1e-9)return null;return (y0+k*Ya*c*t)/d;};
+  let us=[],closed=true;
+  if(t<1e-6){for(let i=0;i<240;i++)us.push(i/240*Math.PI*2);}
+  else{
+    const cb=(Yb-y0)/(R0*t);
+    const y0u=yAt(0);
+    if(Math.abs(cb)<1){
+      closed=false;const us0=Math.acos(cb);
+      let a,b; if(y0u!==null&&y0u>=Yb-1e-9){a=-us0;b=us0;}else{a=us0;b=2*Math.PI-us0;}
+      for(let i=0;i<=240;i++)us.push(a+(b-a)*i/240);
+    }else{
+      if(y0u!==null&&y0u>=Yb){for(let i=0;i<240;i++)us.push(i/240*Math.PI*2);}else return null;
+    }
+  }
+  const pts=[];
+  for(const u of us){const y=yAt(u);if(y===null||y<Yb-1e-6||y>Ya+1e-6)continue;
+    const r=k*(Ya-y);pts.push(new THREE.Vector3(r*Math.cos(u),y,r*Math.sin(u)));}
+  if(pts.length<3)return null;
+  return {pts,closed,th,t,y0,type:classify(state.theta)};
+}
+
+let sec=null;
+function update(){
+  const th=state.theta*Math.PI/180,y0=Yb+state.h*(Ya-Yb);
+  plane.rotation.set(-Math.PI/2,0,0);plane.rotateOnWorldAxis(new THREE.Vector3(0,0,1),th);
+  plane.position.set(0,y0,0);plane.visible=state.showPlane;
+  clipPlane.normal.set(Math.sin(th),-Math.cos(th),0);clipPlane.constant=Math.cos(th)*y0;
+  [...gerMats,...geoMats].forEach(m=>m.clippingPlanes=clipList());
+
+  // morph
+  const m=state.m;
+  gerMats.forEach(mt=>{mt.opacity=1-m;mt.transparent=m>0.001;mt.depthWrite=m<0.5;});
+  gerG.visible=m<0.999;
+  geoG.visible=m>0.001;
+  geoMats.forEach(mt=>{if(mt._base===undefined)mt._base=mt.opacity;mt.opacity=mt._base*m;});
+  document.getElementById('mVal').textContent=m<0.05?'гэр':m>0.95?'цилиндр + конус':'шилжиж байна…';
+
+  if(secFill){scene.remove(secFill);secFill.geometry.dispose();secFill=null;}
+  if(secTube){scene.remove(secTube);secTube.geometry.dispose();secTube=null;}
+  sec=computeSection();
+  const type=classify(state.theta),col=COLORS[type];
+  planeMat.color.set(col);planeEdge.material.color.set(col);
+  genMat.opacity=(type==='parabola'?1:0.35)*m;
+  if(sec){
+    const p=sec.pts,c=new THREE.Vector3();p.forEach(q=>c.add(q));c.multiplyScalar(1/p.length);
+    const pos=[];const n=p.length;
+    for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];pos.push(c.x,c.y,c.z,a.x,a.y,a.z,b.x,b.y,b.z);}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+    secFillMat.color.set(col);secFill=new THREE.Mesh(g,secFillMat);secFill.renderOrder=3;scene.add(secFill);
+    const curve=new THREE.CatmullRomCurve3(p,sec.closed);
+    secLineMat.color.set(col);
+    secTube=new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(60,n),0.022,8,sec.closed),secLineMat);
+    secTube.renderOrder=4;scene.add(secTube);
+  }
+  // labels
+  const tag=document.getElementById('tag');
+  let tname=NAMES[type];
+  if(sec&&!sec.closed&&(type==='ellipse'||type==='circle'))tname+=' (хэсэг)';
+  tag.textContent=sec?tname:'огтлол алга';tag.style.color=sec?col:'#6d655c';
+  document.getElementById('tVal').textContent=state.theta.toFixed(1)+'°';
+  document.getElementById('hVal').textContent='суурийн дээр '+Math.round(state.h*100)+'%';
+  const rel=type==='circle'?'θ = 0° (тэнхлэгт перпендикуляр)':
+    type==='ellipse'?`θ &lt; φ (${state.theta.toFixed(1)}° &lt; ${PHIdeg.toFixed(1)}°)`:
+    type==='parabola'?`θ = φ (${PHIdeg.toFixed(1)}°), хавтгай байгуулагчтай параллель`:
+    `θ &gt; φ (${state.theta.toFixed(1)}° &gt; ${PHIdeg.toFixed(1)}°)`;
+  document.getElementById('rule').innerHTML=
+    `Гэрийн дээврийн <b>байгуулагчийн налуу φ = ${PHIdeg.toFixed(1)}°</b>.<br>Одоо: ${rel} → `+
+    `<b class="k" style="color:${col}">${NAMES[type]}</b>`;
+  document.querySelectorAll('[data-snap]').forEach(b=>b.classList.toggle('on',b.dataset.snap===type));
+  drawViews();
+}
+
+/* ---------- 2D orthographic views ---------- */
+const cv=document.getElementById('views'),ctx=cv.getContext('2d');
+function sizeViews(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);
+  cv.width=r.width*d;cv.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);}
+function dashLine(x1,y1,x2,y2,col='#8a3b12',dash=[14,4,2,4],w=1){
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();}
+function hatchPath(path,col){
+  ctx.save();ctx.clip(path);const b=cv.getBoundingClientRect();ctx.strokeStyle=col;ctx.globalAlpha=.55;ctx.lineWidth=1;
+  for(let x=-b.height;x<b.width+b.height;x+=7){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x+b.height,b.height);ctx.stroke();}
+  ctx.restore();ctx.save();ctx.fillStyle=col;ctx.globalAlpha=.08;ctx.fill(path);ctx.restore();}
+function label(txt,x,y,size=20,col='#2a2622',align='left'){ctx.save();ctx.font=`${size}px Neucha, cursive`;ctx.fillStyle=col;ctx.textAlign=align;ctx.fillText(txt,x,y);ctx.restore();}
+
+function drawViews(){
+  const W=cv.getBoundingClientRect().width,H=cv.getBoundingClientRect().height;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);
+  const narrow=W<560;
+  const colW=narrow?W:W*0.5;
+  const hA=narrow?H*0.58:H;
+  const sc=Math.min((colW-30)/(2*R0+0.6),(hA-60)/(Ya+2*R0+0.9));
+  const cx=colW/2+8;
+  const yBase2=24+Ya*sc+0.25*sc;        // ground line of П2
+  const yC1=yBase2+0.45*sc+R0*sc+6;     // center of П1
+  const type=classify(state.theta),col=COLORS[type];
+  const P2=(x,y)=>[cx+x*sc,yBase2-y*sc], P1=(x,z)=>[cx+x*sc,yC1+z*sc];
+
+  // separating x-axis between П2 and П1
+  ctx.strokeStyle='#bdb3a4';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(6,yBase2+0.22*sc);ctx.lineTo(colW+4,yBase2+0.22*sc);ctx.stroke();
+  label('x',colW-6,yBase2+0.22*sc-4,15,'#8a7f70');
+  label('П2',8,22,20,'#6d655c');label('П1',8,yBase2+0.22*sc+22,20,'#6d655c');
+
+  // ---- AXES FIRST ----
+  dashLine(cx,P2(0,Ya+0.25)[1],cx,P2(0,-0.08)[1]);
+  dashLine(cx,P1(0,-R0-0.2)[1],cx,P1(0,R0+0.2)[1]);
+  dashLine(P1(-R0-0.2,0)[0],yC1,P1(R0+0.2,0)[0],yC1);
+
+  // ---- П2: wall rectangle + roof triangle ----
+  ctx.strokeStyle='#2a2622';ctx.lineWidth=1.8;ctx.setLineDash([]);
+  ctx.beginPath();let a=P2(-R0,0),b=P2(R0,0),c=P2(R0,Yb),d=P2(-R0,Yb);
+  ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.lineTo(...d);ctx.closePath();ctx.stroke();
+  ctx.beginPath();ctx.moveTo(...P2(-R0,Yb));ctx.lineTo(...P2(0,Ya));ctx.lineTo(...P2(R0,Yb));ctx.stroke();
+  // parallel generator highlight
+  if(type==='parabola'){ctx.save();ctx.strokeStyle=COLORS.parabola;ctx.lineWidth=2.4;ctx.setLineDash([7,4]);
+    ctx.beginPath();ctx.moveTo(...P2(-R0,Yb));ctx.lineTo(...P2(0,Ya));ctx.stroke();ctx.restore();}
+  // ---- П1: circle ----
+  ctx.beginPath();ctx.arc(cx,yC1,R0*sc,0,Math.PI*2);ctx.stroke();
+  ctx.beginPath();ctx.arc(cx,yC1,3,0,Math.PI*2);ctx.fillStyle='#2a2622';ctx.fill();
+
+  // plane trace on П2
+  const t=Math.tan(state.theta*Math.PI/180),y0=Yb+state.h*(Ya-Yb);
+  ctx.save();ctx.strokeStyle=col;ctx.globalAlpha=.45;ctx.lineWidth=1.2;
+  const xL=-R0-0.25,xR=R0+0.25;ctx.beginPath();ctx.moveTo(...P2(xL,y0+xL*t));ctx.lineTo(...P2(xR,y0+xR*t));ctx.stroke();ctx.restore();
+  label('Σ',P2(xR,y0+xR*t)[0]+3,P2(xR,y0+xR*t)[1],18,col);
+
+  if(sec){
+    const p=sec.pts;
+    // П2 thick segment
+    let minx=Infinity,maxx=-Infinity;p.forEach(q=>{minx=Math.min(minx,q.x);maxx=Math.max(maxx,q.x);});
+    ctx.save();ctx.strokeStyle=col;ctx.lineWidth=3.2;ctx.beginPath();ctx.moveTo(...P2(minx,y0+minx*t));ctx.lineTo(...P2(maxx,y0+maxx*t));ctx.stroke();ctx.restore();
+    // projection link lines
+    ctx.save();ctx.strokeStyle='#9a9083';ctx.setLineDash([3,3]);ctx.lineWidth=.8;
+    [minx,maxx].forEach(x=>{ctx.beginPath();ctx.moveTo(...P2(x,y0+x*t));ctx.lineTo(P1(x,0)[0],yC1+R0*sc*0.98);ctx.stroke();});ctx.restore();
+    // П1 section
+    const path=new Path2D();p.forEach((q,i)=>{const [X,Y]=P1(q.x,q.z);i?path.lineTo(X,Y):path.moveTo(X,Y);});path.closePath();
+    hatchPath(path,col);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.6;ctx.stroke(path);ctx.restore();
+
+    // ---- True shape ----
+    const x0=narrow?8:colW+14,ww=narrow?W-16:W-x0-10,top=narrow?hA+8:0,hb=narrow?H-hA-8:H;
+    if(narrow){ctx.save();ctx.strokeStyle='#e4dccd';ctx.beginPath();ctx.moveTo(8,top);ctx.lineTo(W-8,top);ctx.stroke();ctx.restore();}
+    label('Огтлолын бодит хэмжээ',x0+4,top+22,20,'#6d655c');
+    const cosT=Math.cos(state.theta*Math.PI/180);
+    const S=p.map(q=>({s:q.x/cosT,w:q.z}));
+    let smin=Infinity,smax=-Infinity,wmax=0;S.forEach(o=>{smin=Math.min(smin,o.s);smax=Math.max(smax,o.s);wmax=Math.max(wmax,Math.abs(o.w));});
+    const sc2=Math.min((ww-30)/Math.max(smax-smin,.2),(hb-90)/Math.max(2*wmax,.2),sc*1.6);
+    const ox=x0+ww/2-(smin+smax)/2*sc2,oy=top+hb/2+4;
+    // axis first
+    dashLine(x0+6,oy,x0+ww-4,oy);
+    const tp=new Path2D();S.forEach((o,i)=>{const X=ox+o.s*sc2,Y=oy+o.w*sc2;i?tp.lineTo(X,Y):tp.moveTo(X,Y);});tp.closePath();
+    hatchPath(tp,col);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=3;ctx.stroke(tp);ctx.restore();
+    label(NAMES[type],x0+ww/2,top+hb-18,26,col,'center');
+    // divider
+    if(!narrow){ctx.save();ctx.strokeStyle='#e4dccd';ctx.beginPath();ctx.moveTo(colW+4,10);ctx.lineTo(colW+4,H-10);ctx.stroke();ctx.restore();}
+  }else{label('Огтлол алга — хавтгайг өөрчил',narrow?20:colW+20,narrow?hA+60:H/2,20,'#6d655c');}
+  label('© Д.Гэсэртуяа',W-8,H-6,13,'rgba(42,38,34,.35)','right');
+}
+
+/* ---------- UI ---------- */
+const $=id=>document.getElementById(id);
+$('morph').oninput=e=>{state.m=e.target.value/100;update();};
+$('theta').oninput=e=>{state.theta=+e.target.value;update();};
+$('height').oninput=e=>{state.h=e.target.value/100;update();};
+function setTheta(v){state.theta=Math.round(v*2)/2;if(Math.abs(v-PHIdeg)<0.6)state.theta=v;$('theta').value=state.theta;}
+document.querySelectorAll('[data-snap]').forEach(b=>b.onclick=()=>{
+  const s=b.dataset.snap;
+  if(s==='circle'){setTheta(0);state.h=.45;}
+  if(s==='ellipse'){setTheta(PHIdeg*0.45);state.h=.55;}
+  if(s==='parabola'){state.theta=PHIdeg;$('theta').value=PHIdeg;state.h=.55;}
+  if(s==='hyper'){setTheta(Math.min(80,PHIdeg+32));state.h=.5;}
+  $('height').value=state.h*100;if(state.m<0.5){state.m=1;$('morph').value=100;}update();});
+$('cutBtn').onclick=()=>{cutOn=!cutOn;$('cutBtn').classList.toggle('on',cutOn);update();};
+$('planeBtn').onclick=()=>{state.showPlane=!state.showPlane;$('planeBtn').classList.toggle('on',state.showPlane);update();};
+$('resetView').onclick=resetView;
+
+/* ---------- task ---------- */
+const tasks=[
+  {type:'parabola',text:'Хавтгайг тохируулж гэрийн дээврээс <b style="color:#c8312b">парабол</b> гаргаарай. Сануулга: улаан тасархай байгуулагчийг ажигла.'},
+  {type:'ellipse',text:'Дээврийг огтолж бүтэн <b style="color:#2e8b57">эллипс</b> гаргаарай. Огтлол суурьт хүрэх ёсгүй.'},
+  {type:'hyper',text:'Хавтгайг огцом налуулж <b style="color:#e08a1e">гипербол</b> гаргаарай.'},
+  {type:'circle',text:'Тооноотой параллель <b style="color:#1f5fa8">тойрог</b> огтлол гаргаарай.'}];
+let cur=0;
+function newTask(){cur=(cur+1+Math.floor(Math.random()*(tasks.length-1)))%tasks.length;$('taskText').innerHTML=tasks[cur].text;$('taskFb').textContent='';}
+$('newTask').onclick=newTask;
+$('checkBtn').onclick=()=>{
+  const tp=classify(state.theta),fb=$('taskFb'),want=tasks[cur].type;
+  let ok=sec&&tp===want;
+  if(ok&&want==='ellipse'&&!sec.closed)ok=false;
+  if(ok){fb.style.color='#2e8b57';fb.textContent='✔ Зөв! '+NAMES[want]+' үүслээ. θ = '+state.theta.toFixed(1)+'°, φ = '+PHIdeg.toFixed(1)+'°.';}
+  else{fb.style.color='#c8312b';fb.textContent='✘ Одоо '+(sec?NAMES[tp]:'огтлолгүй')+' байна. θ-г φ = '+PHIdeg.toFixed(1)+'°-тай харьцуулж дахин оролдоорой.';}
+};
+cur=-1;newTask();cur=0;$('taskText').innerHTML=tasks[0].text;
+
+/* ---------- loop ---------- */
+function resize(){const r=box.getBoundingClientRect();renderer.setSize(r.width,r.height);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();sizeViews();drawViews();}
+addEventListener('resize',resize);
+document.fonts&&document.fonts.ready.then(()=>drawViews());
+resize();update();
+renderer.setAnimationLoop(()=>{controls.update();renderer.render(scene,camera);});
+window.__state=state;window.__update=update;
+</script>
+</body>
+</html>
