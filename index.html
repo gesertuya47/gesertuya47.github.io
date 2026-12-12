@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Д.Гэсэртуяа багшийн хичээлүүд</title>
+<meta name="description" content="Дүрслэх урлаг, Зураг зүйн интерактив хичээл, тест, сайтууд нэг дор.">
+<style>
+:root{color-scheme:only light;--paper:#fffdf6;--ink:#2b2622;--line:#cfe3f2;--red:#d2503b;--blue:#2d6aa3;--green:#3f8a5b;--sun:#f3c444}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px Georgia,"Times New Roman",serif;-webkit-user-select:none;user-select:none;
+ background-image:linear-gradient(90deg,transparent 46px,#f4b5a8 46px,#f4b5a8 48px,transparent 48px)}
+.banner{text-align:center;font:600 14px Verdana,sans-serif;letter-spacing:.4px;color:#6b4a2c;padding:9px 10px;border-bottom:1px solid #e8dcc7;background:#fff}
+.wrap{max-width:760px;margin:auto;padding:22px 18px 30px 64px}
+h1{font-size:clamp(28px,6vw,40px);margin:6px 0 2px;color:var(--blue)}
+h1 span{display:inline-block;background:linear-gradient(transparent 62%,#fbe29a 62%)}
+.sub{margin:0 0 18px;color:#6f655b;font-style:italic}
+.search{width:100%;font:inherit;padding:11px 14px;border:2px dashed #c9b99d;border-radius:10px;background:#fff;-webkit-user-select:text;user-select:text}
+h2{font:700 15px Verdana,sans-serif;text-transform:uppercase;letter-spacing:1.5px;margin:28px 0 8px;color:var(--red)}
+h2 small{font-weight:400;text-transform:none;letter-spacing:0;color:#8a7f73}
+ul{list-style:none;margin:0;padding:0}
+li a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:11px 6px;border-bottom:1px solid var(--line)}
+li a:active{background:#fff4d6}
+@media(hover:hover){li a:hover{background:#fff4d6}}
+.dot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 13px Verdana,sans-serif;color:#fff}
+.t{flex:1}.t b{display:block;font-size:18px}.t i{font-size:14px;color:#7b7066}
+.tag{flex:none;font:600 11px Verdana,sans-serif;padding:3px 7px;border-radius:5px;background:#eef4ea;color:var(--green)}
+.empty{display:none;color:#8a7f73;font-style:italic;padding:10px 6px}
+footer{margin-top:34px;text-align:center;font-size:14px;color:#6f655b;line-height:1.6}
+.wm{position:fixed;inset:0;pointer-events:none;opacity:.045;overflow:hidden;z-index:9}
+.wm span{position:absolute;transform:rotate(-25deg);font:700 24px Verdana,sans-serif;white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="banner">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<div class="wrap">
+<h1><span>Миний хичээлүүд</span></h1>
+<p class="sub">Хичээлээ сонгоод дараарай. Бүгд утсаар шууд нээгдэнэ.</p>
+<input class="search" id="q" type="search" placeholder="🔎 Хайх: огтлол, өнгө, лого…" aria-label="Хайх">
+<div id="list"></div>
+<p class="empty" id="none">Олдсонгүй. Өөр үгээр хайгаарай.</p>
+<footer>Сэтгэмж сургууль · Дүрслэх урлаг, Зураг зүй<br><b>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</b></footer>
+</div>
+<div class="wm" id="wm"></div>
+<script>
+const G='https://gesertuya47.github.io/';
+const S=[
+ ['Сайтууд','',[
+  ['Зургийн дэвтэр','Видео хичээл, интерактив, тест, нэрт зураачид',G+'zurgiin-devter.html','ЗД','#2d6aa3'],
+  ['Young Voice — Сэтгэмжийн дуу хоолой','Сурагчдын сэтгүүлч клуб','https://young-voice-setgemj.netlify.app','YV','#d2503b'],
+  ['Ухаалаг багш','Багш нарт зориулсан ХОУ-ын мэдээ','https://uhaalag-bagsh.netlify.app','УБ','#7a5ab8']]],
+ ['Зураг зүй','<small>10–12-р анги</small>',[
+  ['1.18 Нүүрний зүсэлт','Алхам алхмаар зурагдах хуудас, 3D дүрс',G+'zuselt-1-18.html','1.18','#2b2622'],
+  ['Пирамидын огтлол','11–12-р анги',G+'piramid-ogtlol.html','▲','#2b2622'],
+  ['Огтлогдсон призм','Проекц, огтлол',G+'ogtlogdson-prizm.html','▱','#2b2622'],
+  ['Угсрааны зураг','Угсраа, түүврийн хүснэгт','https://venerable-kheer-d00185.netlify.app','⚙','#2b2622']]],
+ ['Дүрслэх урлаг','<small>6–8-р анги</small>',[
+  ['Дүрс, хэлбэр, хэмжээ','4 хэлээр: англи, хятад, солонгос, япон',G+'durs-hemjee.html','●','#3f8a5b'],
+  ['Өнгийн бэлгэдэл','6-р анги, интерактив',G+'ongiin-belgedel.html','6','#e0802f'],
+  ['Өнгийн бэлгэдэл — тест','6-р анги, онлайн тест',G+'ongiin-belgedel-test.html','✓','#e0802f'],
+  ['Ахромат ба хромат өнгө','Өнгөний ангилал',G+'akhromat-khromat.html','◐','#6f655b'],
+  ['Гэрэл сүүдэр','8-р анги',G+'gerel-suuder.html','8','#8a6d3b'],
+  ['Лого зохиох','Өөрийн лого бүтээх',G+'logo-zohioh.html','Л','#c0392b'],
+  ['Сүлд мод 3D','Сэтгэмж сургуулийн сүлд мод',G+'suld-mod.html','✦','#3f8a5b']]],
+ ['Тест, маягт','',[
+  ['Онлайн тест 1','Tally','https://tally.so/r/2jPD5e','?','#2d6aa3'],
+  ['Онлайн тест 2','Tally','https://tally.so/r/e5RYPl','?','#2d6aa3'],
+  ['Бүтээлээ илгээх','Зургаа илгээгээрэй','https://tally.so/r/7Xxp50','✎','#d2503b']]],
+ ['Ном, суваг','',[
+  ['YouTube суваг — GD DG','Видео хичээлүүд','https://www.youtube.com/@gddg18','▶','#c4302b'],
+  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном захиалах','https://tally.so/r/kbEkxo','📘','#2d6aa3']]]
+];
+const list=document.getElementById('list');
+S.forEach(([h,sm,items])=>{const sec=document.createElement('section');sec.innerHTML=`<h2>${h} ${sm}</h2><ul>`+items.map(([t,d,u,ic,c])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="dot" style="background:${c}">${ic}</span><span class="t"><b>${t}</b><i>${d}</i></span>${u.startsWith(G)?'':'<span class="tag">↗</span>'}</a></li>`).join('')+'</ul>';list.append(sec)});
+document.getElementById('q').addEventListener('input',e=>{const v=e.target.value.trim().toLowerCase();let n=0;document.querySelectorAll('section').forEach(s=>{let m=0;s.querySelectorAll('li').forEach(li=>{const ok=!v||li.dataset.k.includes(v);li.style.display=ok?'':'none';if(ok)m++});s.style.display=m?'':'none';n+=m});document.getElementById('none').style.display=n?'none':'block'});
+(function(){const w=document.getElementById('wm');for(let y=0;y<14;y++)for(let x=0;x<5;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.left=(x*25-6+(y%2)*12)+'%';s.style.top=(y*8)+'%';w.append(s)}})();
+['contextmenu','copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.id!=='q')e.preventDefault()}));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['u','s','p'].includes(k)||e.key==='F12')e.preventDefault()});
+</script>
+</body>
+</html>
