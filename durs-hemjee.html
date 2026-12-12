@@ -1,0 +1,94 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="color-scheme" content="only light"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Дүрс ба хэмжээ • 4 хэл</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{color-scheme:only light}body{margin:0;background:#fbf8f1;color:#2c2a26;font:18px "Trebuchet MS",Verdana,sans-serif;-webkit-user-select:none;user-select:none}
+.banner{background:#fff;border-bottom:3px dashed #e07a3f;text-align:center;padding:8px;font-size:15px;color:#7a4a22;letter-spacing:.3px}
+header{background:#fff3df;padding:26px 20px 20px;border-bottom:4px solid #2f8f6b}
+main,header>div{max-width:900px;margin:auto}main{padding:18px}
+h1{font-size:clamp(26px,5vw,40px);margin:6px 0;color:#2f5d8a}
+h2{font-size:22px;color:#c0562a;margin-top:0}
+.tag{display:inline-block;background:#2f8f6b;color:#fff;border-radius:4px;padding:2px 8px;font-size:13px}
+section{background:#fff;border:2px solid #efe3cf;border-radius:6px 18px 6px 18px;padding:22px;margin-bottom:22px;box-shadow:3px 3px 0 #efe3cf}
+button{font:inherit;cursor:pointer;border:2px solid #d8c7aa;border-radius:8px;padding:10px 12px;background:#fff;color:#2c2a26}
+button.active{background:#2f8f6b;border-color:#2f8f6b;color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #e07a3f}
+button:disabled{opacity:.4;cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage{width:100%;max-height:330px;background:#fffdf8;border:1px solid #efe3cf;border-radius:10px}
+input[type=range]{flex:1;min-width:100px;accent-color:#e07a3f}
+.words{display:grid;gap:6px;margin-top:10px}
+.row{display:grid;grid-template-columns:96px 1fr auto;align-items:center;gap:8px;text-align:left;padding:4px 0;border-bottom:1px dotted #efe3cf}.row.title{display:block;text-align:center;border:0}.flash .row{grid-template-columns:96px 1fr}
+.say{padding:4px 9px;font-size:15px;border-radius:20px}
+.flash{width:100%;min-height:230px;background:#fff3df;border:2px dashed #e07a3f;display:grid;place-content:center;text-align:center;gap:10px}
+@media(hover:hover){button:hover{background:#2f8f6b;border-color:#2f8f6b;color:#fff}.flash:hover{background:#ffe9c7;color:#2c2a26}.option.good:hover{background:#dcfce7;color:#14532d}.option.bad:hover{background:#fee2e2;color:#991b1b}}
+.flash strong{font-size:30px;color:#2f5d8a}
+.muted{color:#6b6458;font-size:15px}
+.nav{display:flex;justify-content:space-between;margin-top:12px}
+.question{padding:14px 0;border-bottom:1px dashed #e2d6c0}
+.option{display:block;width:100%;text-align:left;margin:7px 0}
+.option.good{background:#dcfce7;color:#14532d;border-color:#15803d}
+.option.bad{background:#fee2e2;color:#991b1b;border-color:#b91c1c}
+progress{width:100%;accent-color:#2f8f6b}
+#score{font-size:22px;font-weight:bold;margin:8px 0}
+footer{text-align:center;padding:20px;color:#6b6458;font-size:14px}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.045;overflow:hidden}
+.wm span{position:absolute;transform:rotate(-28deg);font-size:26px;font-weight:bold;white-space:nowrap;color:#2c2a26}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media print{button,input,progress{display:none}section{break-inside:avoid}}
+</style></head><body>
+<div class="banner">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<header><div><span class="tag">ИНТЕГРАЦЧИЛСАН ЦАХИМ ХИЧЭЭЛ • 24</span><h1>Дүрс, хэлбэр, хэмжээ</h1><p>Дүрслэх урлаг · Математик · Гадаад хэл · Мэдээллийн технологи</p></div></header>
+<main>
+<section><h2>01 / Дүрсийн лаборатори</h2><p>Дүрсээ сонгоод хэмжээг нь өөрчлөөрэй. 🔊 товчийг дарж дуудлагыг сонсоорой.</p>
+<svg class="stage" viewBox="0 0 320 200" role="img" aria-label="Геометрийн дүрс"><g transform="translate(160 100)"><g id="figure"></g></g></svg>
+<div id="shapes" class="controls" style="margin-top:12px"></div>
+<p class="controls"><label for="size">Хэмжээ</label><input id="size" type="range" min="50" max="140" value="100" step="5"><output id="sizeout">100%</output><span id="sizeword" class="muted"></span></p>
+<div class="words" id="names"></div></section>
+
+<section><h2>02 / Эргүүлдэг үгийн карт</h2><p>Эхлээд санаж хэлээд, дараа нь картаа дарж шалгаарай.</p><p id="count" class="muted"></p>
+<button class="flash" id="flash" aria-label="Үгийн карт эргүүлэх"></button>
+<div class="nav"><button id="prev">← Өмнөх</button><button id="next">Дараах →</button></div></section>
+
+<section><h2>03 / Мэдлэгээ шалгаарай</h2><p>Асуулт бүр 1 оноо. Хариултаа өөрчилж болно.</p>
+<progress id="progress" max="6" value="0"></progress><div id="score" aria-live="polite"></div><div id="quiz"></div>
+<p><button id="reset">↻ Дахин шалгах</button></p></section>
+
+<footer>Монгол галиг нь дуудлагын ойролцоо тэмдэглэгээ. Дуудлага нь төхөөрөмжийн дуу хоолойгоор уншигдана.<br><b>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</b></footer>
+</main>
+<div class="wm" id="wm"></div>
+<script>
+const L=[{n:'Англи',c:'en-US'},{n:'Хятад',c:'zh-CN'},{n:'Солонгос',c:'ko-KR'},{n:'Япон',c:'ja-JP'}];
+// [монгол, [үг, тайлбар/галиг] x4]
+const data=[
+['Тойрог',['Circle','Сөркл'],['圆形','yuánxíng — Юань-шин'],['원','Вон'],['円','えん — Эн']],
+['Квадрат',['Square','Сквэар'],['正方形','zhèngfāngxíng — Жэн-фан-шин'],['정사각형','Жонсагакхён'],['正方形','せいほうけい — Сэйхоокэй']],
+['Гурвалжин',['Triangle','Трайэнгл'],['三角形','sānjiǎoxíng — Сан-жяо-шин'],['삼각형','Самгакхён'],['三角形','さんかくけい — Санкаккэй']],
+['Тэгш өнцөгт',['Rectangle','Рэктэнгл'],['长方形','chángfāngxíng — Чан-фан-шин'],['직사각형','Жиксагакхён'],['長方形','ちょうほうけい — Чоохоокэй']],
+['Зууван',['Oval','Оувэл'],['椭圆形','tuǒyuánxíng — Туо-юань-шин'],['타원형','Тавонхён'],['楕円形','だえんけい — Даэнкэй']],
+['Том',['Big','Биг'],['大','dà — Да'],['커요','Коё'],['大きい','おおきい — Оокий']],
+['Жижиг',['Small','Смол'],['小','xiǎo — Сяо'],['작아요','Жагаё'],['小さい','ちいさい — Чийсай']]];
+const $=id=>document.getElementById(id);
+const icons=['<circle r="48"/>','<rect x="-48" y="-48" width="96" height="96"/>','<polygon points="0,-55 -63.51,55 63.51,55"/>','<rect x="-70" y="-38" width="140" height="76"/>','<ellipse rx="65" ry="39"/>'];
+const colors=['#4a90d9','#e6ad35','#3aa36c','#9a70ce','#d65d93'];
+let selected=0,index=0,flipped=false;
+function speak(t,lang){try{if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=lang;u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function names(i,withSay){return data[i].slice(1).map((v,j)=>`<div class="row"><b>${L[j].n}:</b> <span>${v[0]} — ${v[1]}</span>${withSay?`<button class="say" data-t="${v[0]}" data-l="${L[j].c}" aria-label="${L[j].n} дуудлага сонсох">🔊</button>`:''}</div>`).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('.say');if(b){e.stopPropagation();speak(b.dataset.t,b.dataset.l)}},true);
+data.slice(0,5).forEach((d,i)=>{const b=document.createElement('button');b.textContent=d[0];b.onclick=()=>{selected=i;draw()};$('shapes').append(b)});
+function draw(){const f=$('figure'),s=$('size').value;f.innerHTML=icons[selected];f.setAttribute('fill',colors[selected]);f.setAttribute('stroke','#2c2a26');f.setAttribute('stroke-width','1.5');f.setAttribute('transform',`scale(${s/100})`);$('sizeout').textContent=s+'%';
+$('sizeword').textContent=s>=120?'→ Том · Big':s<=70?'→ Жижиг · Small':'';
+$('names').innerHTML='<div class="row title"><strong style="font-size:22px">'+data[selected][0]+'</strong></div>'+names(selected,true);
+[...$('shapes').children].forEach((b,i)=>{b.classList.toggle('active',i===selected);b.setAttribute('aria-pressed',i===selected)})}
+$('size').oninput=draw;draw();
+function card(){$('count').textContent=`Карт ${index+1} / ${data.length}`;$('flash').innerHTML=`<strong>${data[index][0]}</strong>`+(flipped?names(index,false):'<span>↻ Дарж хариултаа хараарай</span>');$('prev').disabled=index===0;$('next').textContent=index===data.length-1?'Эхнээс нь ↻':'Дараах →'}
+$('flash').onclick=()=>{flipped=!flipped;card()};$('prev').onclick=()=>{index=Math.max(0,index-1);flipped=false;card()};$('next').onclick=()=>{index=(index+1)%data.length;flipped=false;card()};card();
+const qs=[['Англи: Гурвалжин',['Circle','Triangle','Square'],1],['Хятад: Том',['小 — xiǎo — Сяо','圆形 — yuánxíng — Юань-шин','大 — dà — Да'],2],['Солонгос: Тойрог',['원 — Вон','삼각형 — Самгакхён','정사각형 — Жонсагакхён'],0],['Япон: Жижиг',['大きい — Оокий','小さい — Чийсай','円 — Эн'],1],['Давтлага: Зүүн талд',['Above','Inside','On the left'],2],['Мэргэжлийн англи хэл: Гурвалжин зур.',['Draw a triangle.','Draw a circle.','Choose a color.'],0]];
+let answers={};
+function score(){const n=Object.keys(answers).length,s=qs.filter((q,i)=>answers[i]===q[2]).length;$('progress').value=n;$('score').textContent=n===qs.length?`Үр дүн: ${s}/${qs.length} оноо • ${Math.round(s/qs.length*100)}%`:`Хариулсан: ${n}/${qs.length} • Зөв: ${s}`}
+function quiz(){$('quiz').replaceChildren();qs.forEach((q,i)=>{const el=document.createElement('div');el.className='question';const t=document.createElement('strong');t.textContent=`${i+1}. ${q[0]}`;el.append(t);const fb=document.createElement('p');fb.setAttribute('aria-live','polite');const bs=q[1].map((v,j)=>{const b=document.createElement('button');b.className='option';b.textContent=v;b.onclick=()=>{answers[i]=j;bs.forEach((x,k)=>{x.className='option'+(k===j?(j===q[2]?' good':' bad'):'');x.setAttribute('aria-pressed',k===j)});fb.textContent=j===q[2]?'✓ Зөв хариуллаа!':'Дахин бодоод үзээрэй.';score()};el.append(b);return b});el.append(fb);$('quiz').append(el)});score()}
+$('reset').onclick=()=>{answers={};quiz()};quiz();
+// Усан тэмдэг
+(function(){const w=$('wm');for(let y=0;y<12;y++)for(let x=0;x<5;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.left=(x*24-4+(y%2)*12)+'%';s.style.top=(y*9)+'%';w.append(s)}})();
+// Хуулахаас хамгаалах
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','u','s','a','p'].includes(k)||e.key==='F12')e.preventDefault()});
+</script></body></html>
