@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Зургийн дэвтэр — GDDG | Дүрслэх урлаг, Зураг зүй</title>
+<meta name="description" content="Дүрслэх урлаг, Зураг зүйн видео хичээл, интерактив дасгал, тест, нэрт зураачид, гарын авлага. Багш Д.Гэсэртуяа.">
+<meta property="og:title" content="Зургийн дэвтэр — GDDG">
+<meta property="og:description" content="Үз · Оролд · Шалга · Бүтээ — Дүрслэх урлаг, Зураг зүйн хичээлүүд нэг дор.">
+<meta property="og:image" content="https://i.ytimg.com/vi/N2vrX5YjFoo/hqdefault.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: only light;
+  --paper:#FFFBF2; --paper2:#FFF4DE; --ink:#1F1A2E; --ink2:#4A4458; --line:#E9DFC9;
+  --blue:#2D5BE3; --coral:#FF5B45; --sun:#FFB627; --teal:#0FA3A3; --violet:#7B4DFF; --rose:#E8457C; --green:#2E9E5B;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;overflow-x:hidden}
+img{max-width:100%;display:block;-webkit-user-drag:none}
+a{color:inherit}
+h1,h2,h3{font-family:Unbounded,Nunito,sans-serif;line-height:1.15;margin:0}
+.hand{font-family:Caveat,cursive;font-weight:700}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+/* banner */
+.banner{background:var(--ink);color:#fff;font-size:13px;text-align:center;padding:6px 12px;letter-spacing:.3px}
+.banner b{color:var(--sun)}
+
+/* header */
+header{position:sticky;top:0;z-index:40;background:rgba(255,251,242,.94);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:14px;height:66px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Unbounded;font-weight:800;font-size:18px}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:conic-gradient(from 200deg,var(--coral),var(--sun),var(--green),var(--teal),var(--blue),var(--violet),var(--rose),var(--coral));display:grid;place-items:center;box-shadow:3px 3px 0 var(--ink)}
+.logo .mark span{width:22px;height:22px;background:var(--paper);border-radius:50%;display:grid;place-items:center;font-size:10px;font-weight:800}
+.logo small{display:block;font:700 11px Nunito;color:var(--ink2);letter-spacing:.5px}
+.menu{display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap}
+.menu a{text-decoration:none;font-weight:800;font-size:14.5px;padding:8px 12px;border-radius:999px;white-space:nowrap}
+.menu a:hover{background:var(--paper2)}
+.menu a.on{background:var(--ink);color:#fff}
+.burger{display:none;margin-left:auto;border:2px solid var(--ink);background:#fff;border-radius:12px;width:44px;height:40px;font-weight:900}
+@media(max-width:980px){
+  .menu{display:none;position:absolute;left:0;right:0;top:66px;background:var(--paper);flex-direction:column;padding:10px 16px 16px;border-bottom:2px solid var(--line)}
+  .menu.open{display:flex}
+  .menu a{font-size:17px;padding:12px 14px}
+  .burger{display:block}
+}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;border:2.5px solid var(--ink);background:#fff;color:var(--ink);font:800 15px Nunito;padding:11px 18px;border-radius:14px;text-decoration:none;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.coral{background:var(--coral);color:#fff}.btn.sun{background:var(--sun)}.btn.blue{background:var(--blue);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}.btn.violet{background:var(--violet);color:#fff}.btn.green{background:var(--green);color:#fff}.btn.rose{background:var(--rose);color:#fff}
+.btn.sm{padding:7px 12px;font-size:13.5px;box-shadow:3px 3px 0 var(--ink);border-radius:11px}
+.btn svg{width:18px;height:18px}
+
+/* sections */
+.page{display:none;animation:fade .35s ease}
+.page.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section{padding:56px 0}
+.kicker{display:inline-block;font:800 12.5px Nunito;letter-spacing:1.2px;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:2px solid var(--ink);background:#fff;margin-bottom:14px}
+.h2{font-size:clamp(26px,4vw,40px)}
+.lead{font-size:18px;color:var(--ink2);max-width:680px}
+.squig{display:block;width:160px;height:14px;margin:10px 0 18px}
+
+/* hero */
+.hero{padding:46px 0 30px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center}
+@media(max-width:880px){.hero-grid{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-1px}
+.hero h1 .c1{color:var(--coral)}.hero h1 .c2{color:var(--blue)}
+.hero h1 .mark{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%)}
+.hero p{font-size:19px;color:var(--ink2);margin:18px 0 26px;max-width:560px}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px}
+.collage{position:relative;height:420px}
+@media(max-width:880px){.collage{height:330px}}
+.tile{position:absolute;border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--ink);overflow:hidden;background:#fff}
+.tile.t1{left:4%;top:0;width:58%;height:56%;transform:rotate(-4deg);background:var(--blue)}
+.tile.t2{right:0;top:12%;width:46%;height:48%;transform:rotate(5deg);background:var(--sun)}
+.tile.t3{left:16%;bottom:0;width:52%;height:44%;transform:rotate(2deg);background:var(--coral)}
+.tile.t4{right:6%;bottom:4%;width:30%;height:30%;transform:rotate(-7deg);background:var(--teal)}
+.tile svg{width:100%;height:100%}
+.tape{position:absolute;width:90px;height:24px;background:rgba(255,255,255,.65);border:1px dashed rgba(0,0,0,.15);top:-8px;left:50%;transform:translateX(-50%) rotate(-3deg);z-index:2}
+.sticker{position:absolute;z-index:3;background:#fff;border:2.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:800 14px Nunito;box-shadow:3px 3px 0 var(--ink)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:34px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{border:2.5px solid var(--ink);border-radius:var(--r);padding:16px 18px;background:#fff}
+.stat b{font:800 34px Unbounded;display:block}
+.stat span{font-weight:700;color:var(--ink2);font-size:14px}
+
+/* grade picker */
+.grades{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.grade{flex:1 1 140px;border:2.5px solid var(--ink);border-radius:var(--r);padding:16px;cursor:pointer;background:#fff;text-align:left;font:inherit;transition:transform .12s}
+.grade:hover{transform:translateY(-4px)}
+.grade b{font:800 30px Unbounded;display:block}
+.grade small{font-weight:800;font-size:13px}
+.grade.du b{color:var(--coral)}.grade.zz b{color:var(--blue)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{border:2.5px solid var(--ink);border-radius:var(--r);padding:20px;position:relative;background:#fff}
+.step .num{position:absolute;top:-16px;left:16px;width:36px;height:36px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center;font:800 16px Unbounded;color:#fff}
+.step h3{font-size:19px;margin:10px 0 6px}
+.step p{margin:0;color:var(--ink2);font-size:15px}
+.step .src{display:block;margin-top:10px;font-size:12.5px;color:var(--ink2);font-style:italic}
+
+/* cards */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0}
+.chip{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:7px 14px;font:800 14px Nunito;cursor:pointer}
+.chip.on{background:var(--ink);color:#fff}
+.search{flex:1 1 220px;min-width:200px;border:2.5px solid var(--ink);border-radius:14px;padding:10px 14px;font:700 15px Nunito;background:#fff;-webkit-user-select:text;user-select:text}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px}
+.card{border:2.5px solid var(--ink);border-radius:var(--r);background:#fff;overflow:hidden;cursor:pointer;transition:transform .14s,box-shadow .14s;display:flex;flex-direction:column;text-align:left;font:inherit;color:inherit;padding:0}
+.card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.thumb{aspect-ratio:16/9;position:relative;background:var(--blue);overflow:hidden;border-bottom:2.5px solid var(--ink)}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .gen{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;color:#fff;font:800 18px Unbounded;line-height:1.2}
+.thumb .play{position:absolute;right:12px;bottom:12px;width:44px;height:44px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);display:grid;place-items:center}
+.thumb .play svg{width:18px;height:18px;margin-left:3px}
+.thumb .dur{position:absolute;left:10px;top:10px;background:rgba(31,26,46,.85);color:#fff;font:800 12px Nunito;padding:3px 8px;border-radius:8px}
+.card .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:800 16.5px/1.3 Nunito}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tag{font:800 11.5px Nunito;padding:3px 9px;border-radius:999px;border:1.5px solid var(--ink)}
+.tag.zz{background:#DCE5FF}.tag.du{background:#FFE1DC}.tag.i{background:#D4F3F1}.tag.t{background:#E8E0FF}.tag.g{background:var(--paper2)}
+.empty{padding:30px;text-align:center;color:var(--ink2);font-weight:700;display:none}
+
+/* page heads */
+.phead{padding:44px 0 6px;position:relative}
+.phead .blob{position:absolute;right:4%;top:20px;width:150px;height:150px;border-radius:42% 58% 63% 37%/45% 41% 59% 55%;opacity:.95;border:2.5px solid var(--ink)}
+@media(max-width:700px){.phead .blob{display:none}}
+.phead>*:not(.blob){position:relative;z-index:1}
+
+/* interactive */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:24px;border:2.5px solid var(--ink);border-radius:24px;padding:24px;background:#fff;margin-top:26px}
+@media(max-width:780px){.lab{grid-template-columns:1fr}}
+.paints{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 16px}
+.paint{width:62px;height:62px;border-radius:50% 50% 46% 54%;border:2.5px solid var(--ink);cursor:pointer;position:relative;transition:transform .12s}
+.paint:hover{transform:scale(1.08) rotate(-6deg)}
+.paint span{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:800 12px Nunito;white-space:nowrap}
+.mixzone{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.drop{width:86px;height:86px;border-radius:50%;border:2.5px dashed var(--ink);display:grid;place-items:center;font:800 13px Nunito;color:var(--ink2);text-align:center;transition:background .3s}
+.drop.full{border-style:solid}
+.op{font:800 30px Unbounded}
+.result{width:130px;height:130px;border-radius:44% 56% 52% 48%/50% 45% 55% 50%;border:3px solid var(--ink);display:grid;place-items:center;transition:background .5s;box-shadow:5px 5px 0 var(--ink)}
+.res-name{text-align:center;font:800 22px Unbounded;margin-top:14px;min-height:30px}
+.res-note{text-align:center;color:var(--ink2);font-weight:700;min-height:48px}
+.ext{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px;margin-top:22px}
+.ext .card .thumb{aspect-ratio:auto;height:150px}
+
+/* quiz */
+.qlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:20px}
+.qcard{border:2.5px solid var(--ink);border-radius:var(--r);padding:20px;color:#fff;cursor:pointer;position:relative;overflow:hidden;min-height:190px;display:flex;flex-direction:column;text-align:left;font:inherit;transition:transform .14s}
+.qcard:hover{transform:translateY(-4px) rotate(-.6deg)}
+.qcard h3{font-size:20px;margin:8px 0}
+.qcard .meta{margin-top:auto;font-weight:800;font-size:14px;opacity:.95}
+.qcard .best{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:2px 10px;font:800 12px Nunito;margin-top:8px}
+.quiz{border:2.5px solid var(--ink);border-radius:24px;background:#fff;padding:24px;margin-top:24px;display:none}
+.quiz.on{display:block}
+.qbar{height:12px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;margin:10px 0 20px;background:var(--paper2)}
+.qbar i{display:block;height:100%;background:var(--violet);width:0;transition:width .4s}
+.qtext{font:800 20px/1.35 Nunito;margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{border:2.5px solid var(--ink);background:#fff;border-radius:14px;padding:12px 16px;text-align:left;font:700 16px Nunito;cursor:pointer}
+.opt:hover{background:var(--paper2)}
+.opt.ok{background:#C9F2D8}.opt.no{background:#FFD3CC}
+.expl{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--paper2);font-weight:700;display:none}
+.qfoot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;gap:10px;flex-wrap:wrap}
+.score{text-align:center;padding:10px}
+.medal{width:140px;height:140px;margin:0 auto 10px}
+.score h3{font-size:28px}
+
+/* artists */
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px;margin-top:22px}
+.acard{border:2.5px solid var(--ink);border-radius:var(--r);background:#fff;cursor:pointer;overflow:hidden;text-align:left;font:inherit;padding:0;transition:transform .14s}
+.acard:hover{transform:translateY(-5px) rotate(.5deg)}
+.palette{display:flex;height:110px;border-bottom:2.5px solid var(--ink)}
+.palette i{flex:1}
+.acard .body{padding:14px 16px 18px}
+.acard h3{font-size:17px}
+.acard .yrs{font-weight:800;color:var(--ink2);font-size:13.5px}
+.acard .hook{margin-top:8px;font-size:14.5px}
+.weekly{display:grid;grid-template-columns:auto 1fr;gap:24px;border:2.5px solid var(--ink);border-radius:24px;background:#fff;padding:22px;margin-top:22px;align-items:center}
+@media(max-width:700px){.weekly{grid-template-columns:1fr}}
+.weekly .palette{height:150px;width:220px;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden}
+@media(max-width:700px){.weekly .palette{width:100%}}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(31,26,46,.62);z-index:80;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.modal.on{display:flex}
+.mbox{background:var(--paper);border:3px solid var(--ink);border-radius:24px;max-width:860px;width:100%;box-shadow:8px 8px 0 var(--ink);position:relative;animation:pop .25s ease}
+@keyframes pop{from{transform:scale(.96);opacity:0}to{transform:none;opacity:1}}
+.mclose{position:absolute;right:12px;top:12px;width:42px;height:42px;border-radius:50%;border:2.5px solid var(--ink);background:#fff;font:800 20px Nunito;cursor:pointer;z-index:2}
+.player{aspect-ratio:16/9;background:#111;border-radius:21px 21px 0 0;overflow:hidden;position:relative}
+.player iframe{width:100%;height:100%;border:0;display:block}
+.player .poster{position:absolute;inset:0;cursor:pointer}
+.player .poster img{width:100%;height:100%;object-fit:cover;opacity:.9}
+.player .big{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:84px;height:84px;border-radius:50%;background:var(--coral);border:3px solid #fff;display:grid;place-items:center}
+.player .big svg{width:32px;height:32px;margin-left:5px;fill:#fff}
+.mbody{padding:22px 24px 26px}
+.mbody h2{font-size:24px;margin:8px 0 8px}
+.next{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:18px}
+.next a,.next button{justify-content:center}
+.pathnote{margin-top:18px;border:2px dashed var(--ink2);border-radius:14px;padding:12px 14px;font-weight:700;color:var(--ink2);font-size:14.5px}
+.works{display:grid;gap:10px;margin:14px 0}
+.work{display:flex;gap:12px;align-items:center;border:2px solid var(--ink);border-radius:14px;padding:10px 12px;background:#fff}
+.work i{width:44px;height:44px;border-radius:10px;border:2px solid var(--ink);flex:none}
+.fact{background:var(--sun);border:2.5px solid var(--ink);border-radius:16px;padding:14px 16px;font-weight:700;margin-top:14px;transform:rotate(-.6deg)}
+.src{font-size:13px;color:var(--ink2)}
+
+/* books & services */
+.books{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:24px;margin-top:24px}
+.book{border:2.5px solid var(--ink);border-radius:var(--r);background:#fff;padding:20px;display:flex;flex-direction:column;gap:10px}
+.cover{height:190px;border-radius:6px 14px 14px 6px;border:2.5px solid var(--ink);position:relative;padding:18px 18px 18px 30px;color:#fff;box-shadow:inset 12px 0 0 rgba(0,0,0,.18);display:flex;flex-direction:column;justify-content:space-between}
+.cover b{font:800 19px/1.2 Unbounded}
+.cover small{font-weight:800;opacity:.9}
+.price{font:800 24px Unbounded}
+.badge{display:inline-block;font:800 12px Nunito;padding:3px 10px;border-radius:999px;background:var(--ink);color:#fff;width:max-content}
+.ptable{width:100%;border-collapse:separate;border-spacing:0;border:2.5px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;margin-top:18px;font-weight:700}
+.ptable th,.ptable td{padding:11px 14px;text-align:left;border-bottom:1.5px solid var(--line)}
+.ptable th{background:var(--ink);color:#fff;font:800 13.5px Nunito}
+.ptable tr:last-child td{border-bottom:0}
+.ptable td:nth-child(n+2){white-space:nowrap}
+
+/* about */
+.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:center}
+@media(max-width:780px){.about{grid-template-columns:1fr}}
+.idcard{border:2.5px solid var(--ink);border-radius:24px;background:#fff;padding:24px;box-shadow:7px 7px 0 var(--coral);transform:rotate(-1.5deg)}
+.idcard .ava{width:96px;height:96px;border-radius:50%;border:2.5px solid var(--ink);background:conic-gradient(var(--sun),var(--coral),var(--violet),var(--blue),var(--teal),var(--sun));display:grid;place-items:center;font:800 28px Unbounded;color:#fff;margin-bottom:12px}
+.facts li{margin:6px 0;font-weight:700}
+
+/* footer */
+footer{background:var(--ink);color:#EDE7F6;margin-top:40px;padding:40px 0 22px}
+footer a{color:#fff}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:26px}
+@media(max-width:760px){.fgrid{grid-template-columns:1fr}}
+footer h3{font-size:15px;color:var(--sun);margin-bottom:10px}
+footer p,footer li{font-size:14px}
+footer ul{list-style:none;padding:0;margin:0}
+.copy{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;font-size:13px;text-align:center;opacity:.85}
+
+/* watermark */
+.wm{position:fixed;inset:0;pointer-events:none;z-index:70;opacity:.045;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='220'%3E%3Ctext x='20' y='130' transform='rotate(-24 180 110)' font-family='Arial' font-weight='700' font-size='26' fill='%231F1A2E'%3E%D0%94.%D0%93%D1%8D%D1%81%D1%8D%D1%80%D1%82%D1%83%D1%8F%D0%B0 %C2%B7 GDDG%3C/text%3E%3C/svg%3E")}
+.toast{position:fixed;left:50%;bottom:26px;opacity:0;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:800;z-index:90;transition:transform .3s}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="wm" aria-hidden="true"></div>
+<div class="banner">Дүрслэх урлаг, Зураг зүйн багш <b>Д.Гэсэртуяа</b></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#/">
+      <span class="mark"><span>GD</span></span>
+      <span>Зургийн дэвтэр<small>GDDG · СЭТГЭМЖ СУРГУУЛЬ</small></span>
+    </a>
+    <nav class="menu" id="menu">
+      <a href="#/" data-r="">Нүүр</a>
+      <a href="#/zurag-zui" data-r="zurag-zui">Зураг зүй</a>
+      <a href="#/durslekh" data-r="durslekh">Дүрслэх урлаг</a>
+      <a href="#/interaktiv" data-r="interaktiv">Интерактив</a>
+      <a href="#/test" data-r="test">Тест</a>
+      <a href="#/zuraachid" data-r="zuraachid">Нэрт зураачид</a>
+      <a href="#/nom" data-r="nom">Ном, үйлчилгээ</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Цэс">☰</button>
+  </div>
+</header>
+
+<main>
+<!-- ============ HOME ============ -->
+<div class="page" id="p-home">
+  <div class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="kicker">6–8 · 10–12-р анги</span>
+        <div class="hand" style="font-size:30px;color:var(--coral);transform:rotate(-2deg);margin:0 0 4px">Сайн уу, бяцхан зураач!</div>
+        <h1>Зур. <span class="c1">Бүтээ.</span><br><span class="mark">Ойлго.</span> <span class="c2">Шалга.</span></h1>
+        <p>Дүрслэх урлаг, Зураг зүйн видео хичээл, гараараа оролддог интерактив дасгал, тест, нэрт зураачдын түүх — бүгд нэг дор. Утсаар нээгээд шууд суралц.</p>
+        <div class="ctas">
+          <a class="btn coral" href="#/durslekh">Дүрслэх урлаг</a>
+          <a class="btn blue" href="#/zurag-zui">Зураг зүй</a>
+          <a class="btn" href="#/test">Тест өгөх</a>
+        </div>
+      </div>
+      <div class="collage" aria-hidden="true">
+        <div class="tile t1"><span class="tape"></span>
+          <svg viewBox="0 0 300 200"><g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"><path d="M60 150 L150 170 L240 150 L240 70 L150 50 L60 70 Z"/><path d="M60 70 L150 90 L240 70 M150 90 L150 170"/></g><g stroke="#fff" stroke-width="1.6" stroke-dasharray="10 4 2 4"><path d="M150 20 V190"/></g><text x="22" y="34" fill="#fff" font-family="Caveat" font-size="26" font-weight="700">П2</text></svg>
+        </div>
+        <div class="tile t2"><span class="tape"></span>
+          <svg viewBox="0 0 200 180"><circle cx="100" cy="92" r="58" fill="none" stroke="#1F1A2E" stroke-width="3"/><path d="M100 92 L100 34 A58 58 0 0 1 150 121 Z" fill="#FF5B45" stroke="#1F1A2E" stroke-width="3"/><path d="M100 92 L150 121 A58 58 0 0 1 50 121 Z" fill="#2D5BE3" stroke="#1F1A2E" stroke-width="3"/><path d="M100 92 L50 121 A58 58 0 0 1 100 34 Z" fill="#fff" stroke="#1F1A2E" stroke-width="3"/></svg>
+        </div>
+        <div class="tile t3"><span class="tape"></span>
+          <svg viewBox="0 0 260 170"><path d="M20 140 C60 60 100 150 140 80 S220 40 240 120" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><circle cx="200" cy="50" r="22" fill="#FFB627" stroke="#1F1A2E" stroke-width="3"/></svg>
+        </div>
+        <div class="tile t4">
+          <svg viewBox="0 0 120 120"><path d="M30 92 L60 22 L90 92 M42 66 H78" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="sticker" style="left:-4px;top:58%;transform:rotate(-8deg)">▶ видео + дуу</span>
+        <span class="sticker" style="right:-2px;top:-4px;transform:rotate(6deg);background:var(--sun)">+ тест</span>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+
+  <section style="background:var(--paper2);border-block:2px solid var(--line)">
+    <div class="wrap">
+      <span class="kicker">Хаанаас эхлэх вэ?</span>
+      <h2 class="h2">Ангиа сонго</h2>
+      <svg class="squig" viewBox="0 0 160 14"><path d="M2 8 Q20 0 38 8 T74 8 T110 8 T146 8" fill="none" stroke="#FF5B45" stroke-width="4" stroke-linecap="round"/></svg>
+      <div class="grades" id="grades"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <span class="kicker">Судалгаанд тулгуурласан арга</span>
+      <h2 class="h2">Хичээл бүр 4 алхамтай</h2>
+      <p class="lead">Сурагч хичээлийг зөвхөн үзээд өнгөрдөггүй. Үзээд, оролдож, өөрийгөө шалгаад, эцэст нь гараараа бүтээдэг.</p>
+      <div class="steps">
+        <div class="step"><span class="num" style="background:var(--coral)">1</span><h3>Үз</h3><p>Зураг, хөдөлгөөн, дуут тайлбартай богино видео.</p><span class="src">Дүрс ба яриаг хамт өгөхөд ойлголт сайжирдаг — Mayer, 2009</span></div>
+        <div class="step"><span class="num" style="background:var(--teal)">2</span><h3>Оролд</h3><p>Эргүүлж, холиод, задлаад үзэх интерактив дасгал.</p><span class="src">Идэвхтэй суралцахуй үр дүнг нэмэгдүүлдэг — Freeman et al., 2014</span></div>
+        <div class="step"><span class="num" style="background:var(--violet)">3</span><h3>Шалга</h3><p>Хариултын тайлбартай тест. Хэдэн ч удаа өгч болно.</p><span class="src">Тест өгөх нь мэдлэгийг удаан хадгалдаг — Roediger & Karpicke, 2006</span></div>
+        <div class="step"><span class="num" style="background:var(--green)">4</span><h3>Бүтээ</h3><p>Дэвтэрт зурж, бүтээлээ илгээнэ. Шилдэг нь сонинд гарна.</p><span class="src">Туршлагаар суралцах мөчлөг — Kolb, 1984</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <span class="kicker">Шинэ</span>
+      <h2 class="h2">Сүүлд нэмэгдсэн хичээлүүд</h2>
+      <div class="grid" id="newest" style="margin-top:22px"></div>
+    </div>
+  </section>
+
+  <section style="padding-top:10px">
+    <div class="wrap">
+      <span class="kicker">Таны сонирхлыг татна</span>
+      <h2 class="h2">Энэ 7 хоногийн зураач</h2>
+      <div id="weekly"></div>
+    </div>
+  </section>
+
+  <section style="background:var(--paper2);border-block:2px solid var(--line)">
+    <div class="wrap" style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between">
+      <div style="max-width:620px">
+        <span class="kicker">Сурагчдад</span>
+        <h2 class="h2">Бүтээлээ илгээ — <span style="color:var(--coral)">«Бяцхан зураач»</span> сонинд гарга</h2>
+        <p class="lead" style="margin-top:12px">Хичээлийн дараа зурсан зургийнхаа зургийг аваад илгээгээрэй. Шилдэг бүтээлүүд «Ертөнц» буланд нийтлэгдэнэ.</p>
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap">
+        <a class="btn coral" href="https://tally.so/r/7Xxp50" target="_blank" rel="noopener">Бүтээл илгээх</a>
+        <a class="btn" href="https://tally.so/r/e5RYPl" target="_blank" rel="noopener">Хичээлийн дүгнэлт</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ ZURAG ZUI ============ -->
+<div class="page" id="p-zurag-zui">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--blue)"></div>
+    <span class="kicker">10–12-р анги</span>
+    <h2 class="h2" style="color:var(--blue)">Зураг зүй</h2>
+    <p class="lead">Проекц, эпюр, огтлол, зүсэлт, угсрааны зураг. Видео бүрийн дараа интерактив дасгал, тест, дэвтрийн даалгавартай.</p>
+  </div>
+  <div class="wrap">
+    <div class="toolbar" data-sub="zz"></div>
+    <div class="grid" id="list-zz"></div>
+    <div class="empty" id="empty-zz">Энэ ангид хичээл удахгүй нэмэгдэнэ.</div>
+  </div>
+</div>
+
+<!-- ============ DURSLEKH ============ -->
+<div class="page" id="p-durslekh">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--coral)"></div>
+    <span class="kicker">6–8-р анги</span>
+    <h2 class="h2" style="color:var(--coral)">Дүрслэх урлаг</h2>
+    <p class="lead">Өнгө судлал, хар зураг, натюрморт, хээ угалз, Монгол зураг. Алхам алхмаар зурж сурна.</p>
+  </div>
+  <div class="wrap">
+    <div class="toolbar" data-sub="du"></div>
+    <div class="grid" id="list-du"></div>
+    <div class="empty" id="empty-du">Энэ ангид хичээл удахгүй нэмэгдэнэ.</div>
+  </div>
+</div>
+
+<!-- ============ INTERAKTIV ============ -->
+<div class="page" id="p-interaktiv">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--teal)"></div>
+    <span class="kicker">Гараараа оролд</span>
+    <h2 class="h2" style="color:var(--teal)">Интерактив хичээлүүд</h2>
+    <p class="lead">Эргүүлж, задлаж, холиод үз. Алдах нь ч суралцахын нэг хэсэг.</p>
+  </div>
+  <div class="wrap">
+    <div class="lab">
+      <div>
+        <span class="kicker" style="background:var(--sun)">Шууд энд тогло</span>
+        <h3 style="font-size:24px">Өнгө холих лаборатори</h3>
+        <p style="color:var(--ink2);font-weight:700">Хоёр будаг дээр дарж холино. Ямар өнгө гарахыг эхлээд таагаад үзээрэй.</p>
+        <div class="paints" id="paints"></div>
+        <button class="btn sm" id="mixReset" style="margin-top:18px">Дахин эхлэх</button>
+      </div>
+      <div>
+        <div class="mixzone">
+          <div class="drop" id="d1">1-р будаг</div><span class="op">+</span>
+          <div class="drop" id="d2">2-р будаг</div><span class="op">=</span>
+          <div class="result" id="res"></div>
+        </div>
+        <div class="res-name" id="resName"></div>
+        <div class="res-note" id="resNote"></div>
+        <p class="src" style="text-align:center">Уран зургийн уламжлалт улаан–шар–хөх загвараар (Itten, 1961).</p>
+      </div>
+    </div>
+    <h3 style="font-size:22px;margin-top:40px">Бусад интерактив хичээл</h3>
+    <div class="ext" id="extList"></div>
+  </div>
+</div>
+
+<!-- ============ TEST ============ -->
+<div class="page" id="p-test">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--violet)"></div>
+    <span class="kicker">Өөрийгөө шалга</span>
+    <h2 class="h2" style="color:var(--violet)">Тестүүд</h2>
+    <p class="lead">Хариулт бүрийн дараа тайлбар гарна. Оноогоо ахиулахын тулд хэдэн ч удаа өгч болно.</p>
+  </div>
+  <div class="wrap">
+    <div class="qlist" id="qlist"></div>
+    <div class="quiz" id="quiz"></div>
+  </div>
+</div>
+
+<!-- ============ ZURAACHID ============ -->
+<div class="page" id="p-zuraachid">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--rose)"></div>
+    <span class="kicker">Таны сонирхлыг татна</span>
+    <h2 class="h2" style="color:var(--rose)">Нэрт зураачдын амьдрал, бүтээл</h2>
+    <p class="lead">Өнгөт зурвас бүр тухайн зураачийн бүтээлд давамгайлах өнгө. Карт дээр дарж түүх, бүтээл, сонирхолтой баримтыг нь уншаарай.</p>
+  </div>
+  <div class="wrap">
+    <div class="toolbar">
+      <button class="chip on" data-af="all">Бүгд</button>
+      <button class="chip" data-af="mn">Монгол зураачид</button>
+      <button class="chip" data-af="world">Дэлхийн зураачид</button>
+    </div>
+    <div class="agrid" id="agrid"></div>
+  </div>
+</div>
+
+<!-- ============ NOM ============ -->
+<div class="page" id="p-nom">
+  <div class="phead wrap">
+    <div class="blob" style="background:var(--green)"></div>
+    <span class="kicker">Багш, эцэг эхэд</span>
+    <h2 class="h2" style="color:var(--green)">Ном, гарын авлага, үйлчилгээ</h2>
+    <p class="lead">Цахим ном, хэвлэж ашиглах ажлын хуудас, багш нарт зориулсан захиалгат видео хичээл.</p>
+  </div>
+  <div class="wrap">
+    <div class="books" id="books"></div>
+
+    <section style="padding-bottom:0">
+      <span class="kicker">Багш нарт · GDDG</span>
+      <h2 class="h2">Захиалгат видео хичээл</h2>
+      <p class="lead">Таны өгсөн сэдвээр ээлжит хичээлийн видео, тестийг бэлдэж өгнө. Бүх хичээлд хамаарна.</p>
+      <div style="overflow-x:auto">
+      <table class="ptable">
+        <tr><th>Бүтээгдэхүүн</th><th>GDDG тамгатай</th><th>Тамгагүй</th></tr>
+        <tr><td>Видео 1 мин (16:9 эсвэл 9:16)</td><td>4,000₮</td><td>6,000₮</td></tr>
+        <tr><td>Видео 2 мин</td><td>6,000₮</td><td>9,000₮</td></tr>
+        <tr><td>Видео 3 мин</td><td>8,000₮</td><td>12,000₮</td></tr>
+        <tr><td>Тест (10 асуулт, хариутай, Word)</td><td colspan="2">2,000₮</td></tr>
+        <tr><td><b>Ээлжит хичээлийн багц</b> (2 мин видео + тест)</td><td><b>7,000₮</b></td><td><b>10,000₮</b></td></tr>
+      </table>
+      </div>
+      <p style="font-weight:700;color:var(--ink2);margin-top:14px">Хичээлээс 1–2 хоногийн өмнө захиална · Сэдэв, анги, видеоны хэлбэрээ бичнэ · Төлбөрийг 100% төлсний дараа ажил эхэлнэ · 1 удаа засвар үнэгүй.</p>
+      <a class="btn green" href="https://www.facebook.com/share/1EK61kw3Qi/" target="_blank" rel="noopener" style="margin-top:8px">Facebook-ээр захиалах</a>
+    </section>
+
+    <section>
+      <div class="about">
+        <div class="idcard">
+          <div class="ava">ДГ</div>
+          <h3 style="font-size:22px">Д.Гэсэртуяа</h3>
+          <p style="font-weight:800;color:var(--ink2);margin:6px 0 0">Дүрслэх урлаг, Зураг зүйн багш<br>БГД, НЕБ-ын Сэтгэмж сургууль</p>
+        </div>
+        <div>
+          <span class="kicker">Багшийн тухай</span>
+          <h2 class="h2">Урлаг ба технологийг хослуулдаг багш</h2>
+          <ul class="facts">
+            <li>Тэргүүлэх зэрэгтэй багш, Ардын боловсролын тэргүүний ажилтан</li>
+            <li>Боловсролын удирдлагын магистр</li>
+            <li>«ChatGPT-г багшийн ажилд ашиглах нь» цахим номын зохиогч</li>
+            <li>Хиймэл оюунд дэмжигдсэн төсөлт хичээлийг ангидаа туршиж нэвтрүүлж байна</li>
+          </ul>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:14px">
+            <a class="btn rose sm" href="https://www.youtube.com/@gddg18" target="_blank" rel="noopener">YouTube · GD DG</a>
+            <a class="btn sm" href="https://www.facebook.com/share/1EK61kw3Qi/" target="_blank" rel="noopener">Facebook</a>
+            <a class="btn sm" href="mailto:tuyahai01@gmail.com">Имэйл</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <h3>Зургийн дэвтэр — GDDG</h3>
+        <p>Дүрслэх урлаг, Зураг зүйн цахим хичээлийн сан. БГД, НЕБ-ын Сэтгэмж сургууль.</p>
+      </div>
+      <div>
+        <h3>Хэсгүүд</h3>
+        <ul>
+          <li><a href="#/zurag-zui">Зураг зүй</a></li><li><a href="#/durslekh">Дүрслэх урлаг</a></li>
+          <li><a href="#/interaktiv">Интерактив</a></li><li><a href="#/test">Тест</a></li>
+          <li><a href="#/zuraachid">Нэрт зураачид</a></li><li><a href="#/nom">Ном, үйлчилгээ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Эх сурвалж</h3>
+        <ul class="src" style="color:#cfc6e2">
+          <li>Mayer, R. E. (2009). Multimedia Learning. Cambridge UP.</li>
+          <li>Freeman, S. et al. (2014). Active learning… PNAS 111(23).</li>
+          <li>Roediger, H. L., & Karpicke, J. D. (2006). Psychological Science 17(3).</li>
+          <li>Kolb, D. A. (1984). Experiential Learning.</li>
+          <li>Itten, J. (1961). The Art of Color.</li>
+          <li>Зураачдын мэдээлэл: Wikipedia, ikon.mn «Хосгүй үнэт бүтээл» цуврал.</li>
+          <li>Дизайн технологи 10, Дизайн зураг зүй XI (econtent.edu.mn).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно.</div>
+  </div>
+</footer>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var PLAY='<svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg>';
+
+/* ---------------- DATA ---------------- */
+var L=[
+ // Зураг зүй
+ {id:'ugsraa11',s:'zz',g:[11],t:'Угсрааны зураг',d:'2:08',yt:'N2vrX5YjFoo',
+  a:'Нэгж угсраа гэж юу вэ, угсрааны зураг ямар мэдээлэл агуулдаг вэ? Бариулын жишээгээр задлан, зүсэлт, хэмжээ, түүврийн хүснэгтийг үзнэ.',
+  i:'https://venerable-kheer-d00185.netlify.app/',task:'Дэвтэртээ бариулын угсрааны зургийг П2 дээр зүсэлттэй зурж, байрлалын дугаар тавь.'},
+ {id:'prizm',s:'zz',g:[11,12],t:'Призмийг налуу хавтгайгаар огтлох',d:'2:06',yt:'wYOxn-WgWjM',
+  a:'Призмийн ирмэгүүд огтлогч хавтгайтай огтлолцох цэгүүдийг олж, огтлолын бодит хэмжээг тодорхойлно.',
+  task:'Багшийн өгсөн хэмжээгээр призмийн огтлолыг П1, П2 дээр байгуулж, бодит хэмжээг ол.'},
+ {id:'piramid',s:'zz',g:[11,12],t:'Зургаан өнцөгт пирамидыг налуу хавтгайгаар огтлох',d:'3:42',dr:'1VxR2MVaNzg5Dau76uSTEAv25EIJII1Lg',col:'#2D5BE3',
+  a:'Гортигоор хэмжээ зөөх, изометр, огтлолын бодит хэмжээ, дэлгээс, биет эвхэх хүртэл бүх алхам.',
+  q:'https://tally.so/r/2jPD5e',pdf:'https://drive.google.com/file/d/1RxGsEZJCCDqY5S-YW5elqkHBPGM_N5za/view',
+  task:'Үнэлгээний хуудсаар П1–П3, бодит хэмжээ, дэлгээс, биетээ шалгаж оноо тавь.'},
+ {id:'logo10',s:'zz',g:[10],t:'Лого зохиох: 2 дүрс → 1 тэмдэг',d:'2:50',dr:'15Oh_2q9XDfzg_rsr6v0j1UdaZLo8Phfu',col:'#0FA3A3',
+  a:'Хуваалцсан хүрээ, сөрөг орон зай, хэсгийг орлуулах гэсэн 3 аргаар хоёр дүрсийг нэг тэмдэг болгоно.',
+  pdf:'https://drive.google.com/file/d/1q2k--p1GIBQ0T-XNHUgN6uwwJDAeSLhC/view',task:'Ажлын хуудасны 6 алхмаар өөрийн лого зохиож, 100 онооны шалгуураар үнэл.'},
+ {id:'tseg10',s:'zz',g:[10],t:'Огторгуйд байрлах цэг',d:'2:25',dr:'1udvjpt_DIljljUSpxnwGQ13TYTRISpCd',col:'#7B4DFF',
+  a:'Цэгийн гурван координат, П1/П2/П3 дээрх проекцууд, эпюр байгуулах 5 алхам.',task:'A(20;30;45) цэгийн эпюрыг дэвтэртээ байгуул.'},
+ {id:'shuluun10',s:'zz',g:[10],t:'Шулууны проекц',d:'2:09',dr:'1Yl2es7orLyzu57PABIxHex3GUA_YURSC',col:'#E8457C',
+  a:'Огторгуй дахь шулуун хэрчмийг гурван хавтгайд проекцлох, эпюр дээр унших.',task:'Сурах бичгийн 1.8, 1.9-р зургийн дасгалыг хий.'},
+ {id:'baishil10',s:'zz',g:[10],t:'Ерөнхий ба онцгой байршилтай шулуун',d:'2:19',dr:'1WBKwAutfl6tlvXZXbyCHcfPxswgP_e9O',col:'#FF5B45',
+  a:'Хэвтээ, нүүрний, хажуугийн шулуун ба проекцлогч шулууныг эпюр дээр танина.',task:'Гурван төрлийн шулуун тус бүрийг эпюр дээр зурж нэрлэ.'},
+ {id:'zuselt10',s:'zz',g:[10],t:'Деталийн нүүрний зүсэлт (1.18-р зураг)',d:'Интерактив',ionly:1,col:'#2E9E5B',
+  a:'3D деталийг эргүүлж, зүсэх хавтгайг гулсуулж, 11 алхмаар зүсэлт байгуулна.',i:'https://zuselt-1-18-gesertuya-xt9j.netlify.app',task:'Нүүрний зүсэлтийг штрихлэн дэвтэртээ зур.'},
+ {id:'dusal',s:'zz',g:[10,11,12],t:'Мэдлэгт дусал нэмэр: Зураг зүй',d:'0:42',yt:'bboxmmE_FPE',a:'Зураг зүйн богино танин мэдэхүйн видео.'},
+ // Дүрслэх урлаг
+ {id:'natyurmort',s:'du',g:[6,7,8],t:'Натюрморт зурах',d:'2:06',yt:'FrG6vpIg5LA',a:'Натюрмортын зохиомж, хэлбэр, гэрэл сүүдрийг алхам алхмаар.',task:'Гэртээ 3 эд зүйлээр натюрморт байрлуулж, харандаагаар зур.'},
+ {id:'dulaan',s:'du',g:[6,7,8],t:'Дулаан ба хүйтэн өнгө',d:'2:01',dr:'1BEMjJgcovA7WslPNC1zRjbFxlXaEKDaf',col:'#FFB627',
+  a:'Өнгө ямар мэдрэмж төрүүлдэг вэ? Нэг газрыг дулаан, хүйтэн өнгөөр харьцуулна.',task:'«Нэг газар — хоёр цаг агаар»: нэг ландшафтыг дулаан ба хүйтэн өнгөөр хоёр удаа будаарай.',lab:1},
+ {id:'ongo',s:'du',g:[6,7,8],t:'Өнгө судлал: үндсэн, холимог, эсрэг өнгө',d:'0:53',yt:'yyBF64RZD5s',a:'Үндсэн, холимог, дулаан, хүйтэн, эсрэг өнгө нэг минутад.',lab:1,task:'12 өнгийн тойрог зурж, үндсэн өнгөө тэмдэглэ.'},
+ {id:'tailbar',s:'du',g:[7,8],t:'Уран зураг тайлбарлах',d:'1:21',yt:'KoGbXmv_fe8',a:'Зургийг ажиглах, тайлбарлах, үнэлэх дараалал.',task:'Дуртай зургаа сонгоод 5 өгүүлбэрээр тайлбарла.'},
+ {id:'harzurag',s:'du',g:[6,7],t:'Хар зураг: бөмбөлөг, гэрэл сүүдэр',d:'0:18',yt:'qt9Up9NuBpQ',a:'Гэрэл, хагас сүүдэр, өөрийн сүүдэр, туссан сүүдэр.',task:'Бөмбөлгийг 4 тонтой зур.'},
+ {id:'geometr',s:'du',g:[6,7],t:'Геометр дүрсээр зохиомж бүтээх',d:'21:44',yt:'1V3YuNmbpdM',a:'Энгийн геометр дүрсээс зохиомж үүсгэх бүтэн хичээл.'},
+ {id:'pbl-ongo',s:'du',g:[6,7,8],t:'Өнгөний хичээл — төсөлт ажил (PBL)',d:'5:31',yt:'a4W0bxYEArI',a:'Сурагчид төсөлт аргаар өнгөний хичээлд бүтээл туурвисан туршлага.'},
+ {id:'hee',s:'du',g:[7],t:'Хээ угалз (төсөлт хичээл)',d:'18:19',yt:'wdxmpcqaEOc',a:'Монгол хээ угалзын төрөл, зохиомж, хэрэглээ.',task:'Өөрийн хээг зохиож, хэрэглээний зүйл дээр байрлуул.'},
+ {id:'alslalt',s:'du',g:[7],t:'Монгол зураг, алслалт',d:'11:10',yt:'5BrnMX93J_8',a:'Монгол зургийн уламжлалт алслалт ба орон зай.'},
+ {id:'mastehin',s:'du',g:[7,8],t:'Мастехинаар зурах арга',d:'0:39',yt:'9dWY8kVegRU',a:'Мастехинаар будаг түрхэх, бүтэц гаргах.'},
+ {id:'alim',s:'du',g:[6],t:'Өнгөөр алим будах',d:'0:37',yt:'fD4f6w86b_o',a:'Алимыг өнгө, гэрэл сүүдэртэй будах.'}
+];
+var NEWEST=['natyurmort','prizm','ugsraa11','ongo','dulaan','logo10'];
+
+var EXT=[
+ {t:'Нэг навчнаас бүтэн ой 🍃',g:'8-р анги · ДУ + МТ',u:'https://gesertuya47.github.io/oi/',c:'#3f8a5b',d:'Навч зурж хувилаад мод ургуул, өнгөний хүрдээр хэмнэл ол, ангийн ойд тари.'},
+ {t:'Угсрааны зураг — 3D бариул',g:'11-р анги',u:'https://venerable-kheer-d00185.netlify.app/',c:'#2D5BE3',d:'Эргүүлэх, задлах, зүсэлт, хэмжээ, 6 асуулт.'},
+ {t:'Деталийн нүүрний зүсэлт',g:'10-р анги',u:'https://zuselt-1-18-gesertuya-xt9j.netlify.app',c:'#2E9E5B',d:'3D детал, зүсэх хавтгай, 11 алхмын байгуулалт.'},
+ {t:'Зургийн хэрэгслийн сүлд мод 3D',g:'Бүх анги',u:'https://setgemj-suld-mod.netlify.app',c:'#FF5B45',d:'Хэрэгсэл бүр дээр дарж нэр, хэрэглээг нь мэд.'}
+];
+
+var Q=[
+ {id:'ongo',t:'Өнгө судлал',g:'6–8-р анги',c:'#FF5B45',qs:[
+  ['Уран зургийн үндсэн гурван өнгө аль нь вэ?',['Улаан, шар, хөх','Улаан, ногоон, хөх','Улбар шар, ногоон, нил ягаан','Хар, цагаан, саарал'],0,'Улаан, шар, хөхийг бусад өнгийг холиод гаргаж болохгүй. Тиймээс үндсэн өнгө гэнэ.'],
+  ['Шар + хөх = ?',['Улбар шар','Ногоон','Нил ягаан','Бор'],1,'Шар, хөх хоёрыг холиход ногоон гарна. Энэ бол холимог өнгө.'],
+  ['Улаан + шар = ?',['Улбар шар','Ягаан','Ногоон','Хүрэн'],0,'Улаан, шар холивол улбар шар гарна.'],
+  ['Аль нь дулаан өнгийн бүлэг вэ?',['Хөх, цэнхэр, ногоон','Улаан, улбар шар, шар','Нил ягаан, хөх, саарал','Хар, цагаан, саарал'],1,'Нар, гал, наргүй өдрийг санагдуулдаг улаан, улбар шар, шар өнгийг дулаан өнгө гэнэ.'],
+  ['Улаан өнгийн эсрэг (нэмэлт) өнгө аль нь вэ?',['Ногоон','Шар','Хөх','Улбар шар'],0,'Өнгөний тойрогт улаантай яг эсрэг талд ногоон байрладаг.'],
+  ['Хар, цагаан, саарал өнгийг юу гэж нэрлэдэг вэ?',['Хромат өнгө','Ахромат өнгө','Үндсэн өнгө','Холимог өнгө'],1,'Өнгөний аяс (hue) байхгүй хар, цагаан, саарлыг ахромат өнгө гэнэ.'],
+  ['Хүйтэн өнгө зурагт ямар мэдрэмж төрүүлдэг вэ?',['Халуун, ойртож буй','Тайван, сэрүүн, алсад холдож буй','Хөгжилтэй, чанга','Хүнд, бараан'],1,'Хүйтэн өнгө тайван, сэрүүн мэдрэмж төрүүлж, орон зайд алсад холдож буй мэт харагддаг.'],
+  ['12 өнгийн тойрогт 3 үндсэн, 3 холимог өнгө байдаг. Гуравдагч өнгө хэд вэ?',['3','4','6','9'],2,'12 − 3 − 3 = 6. Гуравдагч өнгийг үндсэн ба холимог өнгийг холиод гаргана.']
+ ]},
+ {id:'zz',t:'Зураг зүйн үндэс',g:'10–12-р анги',c:'#2D5BE3',qs:[
+  ['Хэвтээ проекцын хавтгайг юу гэж тэмдэглэдэг вэ?',['П1','П2','П3','X₁₂'],0,'П1 — хэвтээ, П2 — нүүрний, П3 — хажуугийн проекцын хавтгай.'],
+  ['Нүүрний проекцын хавтгай аль нь вэ?',['П1','П2','П3','П4'],1,'Нүүрний (босоо) проекцын хавтгайг П2 гэж тэмдэглэнэ.'],
+  ['Эпюр гэж юу вэ?',['Биетийн 3D зураг','Проекцын хавтгайнуудыг нэг хавтгайд дэлгэж буулгасан зураг','Зөвхөн хэмжээний шугам','Гар зураг'],1,'Проекцын хавтгайнуудыг X тэнхлэгээр эргүүлж нэг хавтгайд буулгасныг эпюр гэнэ.'],
+  ['Харагдахгүй контурыг ямар шугамаар зурдаг вэ?',['Бүдүүн тасралтгүй','Тасархай','Зураас-цэгэн','Долгионт'],1,'Харагдахгүй контурыг тасархай шугамаар зурна.'],
+  ['Тэнхлэг, тэгш хэмийн шугамыг ямар шугамаар зурдаг вэ?',['Зураас-цэгэн нимгэн','Тасархай','Бүдүүн тасралтгүй','Зигзаг'],0,'Тэнхлэг, төвийн шугамыг зураас-цэгэн нимгэн шугамаар зурна.'],
+  ['Зүсэлтийн штрихийг ихэвчлэн хэдэн градусаар татдаг вэ?',['30°','45°','60°','90°'],1,'Металл деталийн зүсэлтийг 45°-ын нимгэн налуу шугамаар штрихлэнэ.'],
+  ['Огтлол ба зүсэлтийн ялгаа юу вэ?',['Ялгаагүй','Огтлолд зөвхөн хавтгайд таарсан хэсгийг, зүсэлтэд цаана харагдах хэсгийг ч зурна','Зүсэлтэд штрих хэрэглэдэггүй','Огтлолыг зөвхөн П3 дээр зурна'],1,'Огтлол нь зөвхөн огтлогч хавтгай дээрх дүрс. Зүсэлтэд түүний цаана харагдах хэсгийг нэмж зурна.'],
+  ['Угсрааны зурагт стандарт боолтыг уртааш зүсэлтэд хэрхэн үзүүлэх вэ?',['Штрихлэж зүснэ','Зүсэхгүй, бүтнээр нь үзүүлнэ','Огт зурахгүй','Тасархай шугамаар'],1,'Боолт, гол, шпонк зэрэг бүтэн деталийг уртааш зүсэлтэд зүсэхгүй үзүүлдэг.'],
+  ['Араа: z₁ = 12, z₂ = 24 бол дамжуулгын харьцаа i = z₂ / z₁ хэд вэ?',['0,5','2','12','36'],1,'i = 24 / 12 = 2. Хөтлөгдөгч араа 2 дахин удаан эргэнэ.']
+ ]},
+ {id:'art',t:'Нэрт зураачид',g:'Бүх анги',c:'#E8457C',qs:[
+  ['«Одтой шөнө» зургийг хэн зурсан бэ?',['Клод Моне','Винсент ван Гог','Леонардо да Винчи','Василий Кандинский'],1,'Ван Гог 1889 онд Сен-Реми хотод «Одтой шөнө»-г зуржээ.'],
+  ['Соёмбо бичгийг зохиосон, Ногоон дарь эхийг бүтээсэн хэн бэ?',['Б.Шарав','Өндөр гэгээн Занабазар','Ү.Ядамсүрэн','О.Цэвэгжав'],1,'Занабазар 1686 онд Соёмбо бичгийг зохиосон бөгөөд алдарт баримлын урлаач байв.'],
+  ['«Монголын нэг өдөр» зургийн зураач хэн бэ?',['Б.Шарав','Д.Амгалан','Ү.Ядамсүрэн','Занабазар'],0,'«Монголын нэг өдөр» бол Марзан Шаравын бүтээл.'],
+  ['«Импрессионизм» гэдэг нэр аль зургийн нэрнээс үүссэн бэ?',['«Сэтгэгдэл. Нар мандах»','«Мона Лиза»','«Их давалгаа»','«Одтой шөнө»'],0,'Моне-гийн «Сэтгэгдэл. Нар мандах» (1872) зургаас шүүмжлэгч энэ нэрийг гаргасан.'],
+  ['«Өвгөн хуурч» (1958) зургийн зураач хэн бэ?',['О.Цэвэгжав','Ү.Ядамсүрэн','Б.Шарав','Д.Амгалан'],1,'«Өвгөн хуурч» бол Монгол Улсын анхны Ардын зураач Ү.Ядамсүрэнгийн бүтээл.'],
+  ['«Канагава дахь их давалгаа» модон барын зургийн зохиогч хэн бэ?',['Хокусай','Пикассо','Моне','Кандинский'],0,'Японы зураач Кацушика Хокусай 1831 орчим бүтээжээ.'],
+  ['Абстракт урлагийн анхдагчдын нэг, өнгийг хөгжимтэй харьцуулдаг байсан зураач?',['Леонардо да Винчи','Василий Кандинский','Ван Гог','Хокусай'],1,'Кандинский өнгийг дуу авиатай холбож, хөгжим шиг «сонсогдох» зураг зурахыг зорьдог байв.'],
+  ['«Азарганы ноцолдоон» зургийг бүтээхэд О.Цэвэгжав хэр удаан ажилласан бэ?',['1 сар','1 жил','Арав гаруй жил','2 хоног'],2,'Тэрээр арав гаруй жил зарцуулж, азарганы хөдөлгөөнийг олж харахын тулд шавраар хүртэл загвар хийжээ.']
+ ]}
+];
+
+var A=[
+ {id:'zanabazar',n:'Өндөр гэгээн Занабазар',y:'1635–1723',o:'mn',st:'Баримал, Монгол зураг',
+  p:['#C9A227','#2E7D5B','#B3412E','#E9D8A6','#3A3A3A'],
+  hook:'Монгол баримлын урлагийн оргил, Соёмбо бичгийн зохиогч.',
+  bio:'Монголын анхны Богд, эрдэмтэн, урлаач. Алтан шармал бурхадын баримлаараа дэлхийд алдартай. Түүний бүтээлд хүний биеийн зөв харьцаа, зөөлөн хөдөлгөөн, нарийн чимэглэл онцгой.',
+  w:[['Ногоон дарь эх','#2E7D5B'],['Цагаан дарь эх','#E9D8A6'],['Очирдара (Ваджрадхара), 1683','#C9A227']],
+  f:'1686 онд Соёмбо бичгийг зохиосон. Түүний нэг тэмдэг болох Соёмбо өнөөдөр төрийн далбаанд байна.',
+  src:'https://en.wikipedia.org/wiki/Zanabazar'},
+ {id:'sharav',n:'Марзан Шарав (Б.Шарав)',y:'1869–1939',o:'mn',st:'Монгол зураг',
+  p:['#C7A46B','#6F8F3A','#3D6E9E','#A4442E','#EFE3C8'],
+  hook:'Нэг зурган дээр бүтэн нийгмийн өдөр тутмыг багтаасан.',
+  bio:'Монгол зургийн уламжлалыг өдөр тутмын амьдралын сэдэвтэй хослуулсан зураач. Хөрөг зураг ба олон дүртэй зохиомжоороо алдартай.',
+  w:[['Монголын нэг өдөр','#6F8F3A'],['Богд хааны хөрөг','#C7A46B']],
+  f:'«Монголын нэг өдөр»-т тариа хураах, айраг исгэх, хурим хийх зэрэг зуу зуун жижиг үзэгдэл нэг зурган дээр бий. Анхааралтай ажиглаад хэдийг олж чадах вэ?',
+  src:'https://en.wikipedia.org/wiki/Balduugiin_Sharav'},
+ {id:'yadamsuren',n:'Үржингийн Ядамсүрэн',y:'1905–1986/87',o:'mn',st:'Монгол зураг, уран зураг',
+  p:['#2F3E6B','#7A4A2B','#2F8F7A','#D8C3A0','#B23A2E'],
+  hook:'Монгол Улсын анхны Ардын зураач.',
+  bio:'Монгол зургийн хэв маягийг олон нийтэд дэлгэрүүлсэн зураач. Ардын зураач, Төрийн шагналт, Урлагийн гавьяат зүтгэлтэн. Модон барын хэвлэлийг багаасаа сурчээ.',
+  w:[['Өвгөн хуурч, 1958','#2F3E6B']],
+  f:'«Өвгөн хуурч» зургийн санааг эрдэмтэн зохиолч Б.Ринчен санал болгосон гэдэг. Морин хуурын хадаг хөдөлж буйгаас хуурч яг тоглож буйг мэдэж болно.',
+  src:'https://ikon.mn/hslides/3e39'},
+ {id:'tsevegjav',n:'Очирын Цэвэгжав',y:'1915–1975',o:'mn',st:'Уран зураг',
+  p:['#8A5A3B','#D9B98C','#4F6B3A','#2B2B2B','#A9C1D9'],
+  hook:'Ганц зургаа арав гаруй жил төгөлдөржүүлсэн.',
+  bio:'Ардын зураач, Төрийн хошой шагналт, Урлагийн гавьяат зүтгэлтэн. Морь, адууны хөдөлгөөнийг гайхалтай дүрсэлдэг байв.',
+  w:[['Азарганы ноцолдоон, 1958','#8A5A3B']],
+  f:'Азарганы хөдөлгөөнийг зөв гаргахын тулд олон скиз зурж, баримлын шавраар бичил загвар хүртэл хийж байжээ.',
+  src:'https://ikon.mn/hslides/3f7z'},
+ {id:'leonardo',n:'Леонардо да Винчи',y:'1452–1519',o:'world',st:'Сэргэн мандалт',
+  p:['#5B4A2F','#8C7A4B','#3F5A4A','#C9B27C','#2A2622'],
+  hook:'Зураач, зохион бүтээгч, эрдэмтэн — бүгд нэг хүнд.',
+  bio:'Италийн Сэргэн мандалтын үеийн зураач. Зургаас гадна анатоми, механик, нисэх төхөөрөмжийн тухай олон мянган хуудас тэмдэглэл үлдээсэн.',
+  w:[['Мона Лиза','#8C7A4B'],['Сүүлчийн зоог','#C9B27C']],
+  f:'Тэмдэглэлээ ихэвчлэн толин бичгээр, баруунаас зүүн тийш бичдэг байв. Толинд барьж байж уншина.',
+  src:'https://en.wikipedia.org/wiki/Leonardo_da_Vinci'},
+ {id:'hokusai',n:'Кацушика Хокусай',y:'1760–1849',o:'world',st:'Японы модон бар (укиё-э)',
+  p:['#1E3A6E','#F2EAD3','#6C8EB5','#C9B48A','#2B2B2B'],
+  hook:'Дэлхийн хамгийн алдартай давалгааг зурсан.',
+  bio:'Японы зураач, хэвлэлч. Насан туршдаа 30 гаруй удаа нэрээ сольж, 90 нас хүртлээ зурсаар байжээ.',
+  w:[['Канагава дахь их давалгаа','#1E3A6E'],['Фүжи уулын 36 үзэмж','#6C8EB5']],
+  f:'«Их давалгаа»-нд Европоос авчирсан «Пруссын хөх» будгийг хэрэглэсэн нь тэр үед шинэлэг байв.',
+  src:'https://en.wikipedia.org/wiki/Hokusai'},
+ {id:'monet',n:'Клод Моне',y:'1840–1926',o:'world',st:'Импрессионизм',
+  p:['#7FA7C9','#F2A65A','#B9D3A7','#E9B8C9','#4E6E8E'],
+  hook:'Нэг объектыг өдрийн өөр өөр цагт дахин дахин зурдаг байв.',
+  bio:'Францын зураач. Гэрлийн өөрчлөлтийг хурдан, тод бийрийн хөдөлгөөнөөр барьдаг. Импрессионизм урсгалыг үндэслэгч.',
+  w:[['Сэтгэгдэл. Нар мандах, 1872','#F2A65A'],['Усны сараана','#B9D3A7']],
+  f:'Нэг өвсний овоог өглөө, үд, орой, өвөл, зун гээд 25 гаруй удаа зуржээ. Учир нь гэрэл өөрчлөгдөхөд өнгө нь өөрчлөгддөг.',
+  src:'https://en.wikipedia.org/wiki/Claude_Monet'},
+ {id:'vangogh',n:'Винсент ван Гог',y:'1853–1890',o:'world',st:'Пост-импрессионизм',
+  p:['#1F3B7A','#F4C430','#3E7CB1','#E07A1F','#2E5E3A'],
+  hook:'Ердөө 10 жилд 2000 орчим бүтээл туурвисан.',
+  bio:'Нидерландын зураач. Зузаан, эргэлдсэн бийрийн мөр, тод өнгөөрөө танигддаг. Зураач болох замаа 27 настайдаа эхэлжээ.',
+  w:[['Одтой шөнө, 1889','#1F3B7A'],['Наран цэцэг','#F4C430']],
+  f:'Ахдаа 600 гаруй захидал бичсэн. Захидлууд нь түүний зургийн санааг ойлгох хамгийн чухал эх сурвалж.',
+  src:'https://en.wikipedia.org/wiki/Vincent_van_Gogh'},
+ {id:'kandinsky',n:'Василий Кандинский',y:'1866–1944',o:'world',st:'Абстракт урлаг',
+  p:['#E63946','#F1C40F','#1D4ED8','#111111','#F5EBDC'],
+  hook:'Өнгийг хөгжим шиг «сонсдог» байв.',
+  bio:'Абстракт урлагийн анхдагчдын нэг. Хуульч мэргэжилтэй байсан ч 30 настайдаа зураг руу шилжжээ. Шар өнгийг бүрээ, хөхийг хийлтэй хөгжимтэй адилтгадаг байв.',
+  w:[['Зохиомж VII, 1913','#E63946'],['Дугуйнууд дотор дугуй','#1D4ED8']],
+  f:'Дүрс ба өнгө хоёр хоорондоо «ярьдаг» гэж үздэг байсан. Түүний онолоор гурвалжин шартай, дугуй хөхтэй зохицдог.',
+  src:'https://en.wikipedia.org/wiki/Wassily_Kandinsky'}
+];
+
+var BOOKS=[
+ {t:'ChatGPT-г багшийн ажилд ашиглах нь',k:'Цахим ном · PDF',c:'#E63946',pr:'11,900₮',d:'Хичээлийн төлөвлөлт, тест, үнэлгээ, сурагчтай ажиллахад ХОУ ашиглах бэлэн промпт, жишээнүүд.',b:'Захиалах',u:'https://tally.so/r/kbEkxo'},
+ {t:'Зураг зүй 10 — видеотой цахим ном',k:'Эргүүлдэг ном · удахгүй',c:'#2D5BE3',pr:'Удахгүй',d:'Хуудас бүр нэг видео хичээлтэй. Жилийн 36 цагийн хичээлийг багцаар.',b:'Мэдэгдэл авах',u:'https://www.facebook.com/share/1EK61kw3Qi/'},
+ {t:'Пирамидын огтлол — үнэлгээний хуудас',k:'Ажлын хуудас · PDF · үнэгүй',c:'#0FA3A3',pr:'Үнэгүй',d:'100 оноо, Блүмийн түвшнээр: П1–П3, бодит хэмжээ, дэлгээс, биет.',b:'Татах',u:'https://drive.google.com/file/d/1RxGsEZJCCDqY5S-YW5elqkHBPGM_N5za/view'},
+ {t:'Лого зохиох — даалгаврын хуудас',k:'Ажлын хуудас · PDF · үнэгүй',c:'#FFB627',pr:'Үнэгүй',d:'6 алхам ба 100 онооны шалгуур. 10-р анги.',b:'Татах',u:'https://drive.google.com/file/d/1q2k--p1GIBQ0T-XNHUgN6uwwJDAeSLhC/view'}
+];
+
+/* ---------------- HELPERS ---------------- */
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(function(){t.classList.remove('on')},2200)}
+function byId(id){for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i]}
+
+function thumb(l){
+  if(l.yt) return '<img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+l.yt+'/hqdefault.jpg">';
+  return '<div style="position:absolute;inset:0;background:'+(l.col||'#2D5BE3')+'"></div>'+
+    '<svg viewBox="0 0 160 90" style="position:absolute;inset:0;width:100%;height:100%;opacity:.25"><circle cx="128" cy="22" r="30" fill="#fff"/><path d="M0 80 Q40 50 80 74 T160 60 V90 H0Z" fill="#fff"/></svg>'+
+    '<div class="gen">'+esc(l.t)+'</div>';
+}
+function card(l){
+  var sub=l.s==='zz'?'<span class="tag zz">Зураг зүй</span>':'<span class="tag du">Дүрслэх урлаг</span>';
+  var gr='<span class="tag g">'+l.g.join(', ')+'-р анги</span>';
+  var ex=(l.i||l.lab?'<span class="tag i">Интерактив</span>':'')+(l.q?'<span class="tag t">Тест</span>':'');
+  return '<button class="card" data-l="'+l.id+'"><div class="thumb">'+thumb(l)+
+    '<span class="dur">'+esc(l.d)+'</span><span class="play">'+PLAY+'</span></div>'+
+    '<div class="body"><h3>'+esc(l.t)+'</h3><div class="tags">'+sub+gr+ex+'</div></div></button>';
+}
+
+/* ---------------- HOME ---------------- */
+var nVid=L.filter(function(l){return !l.ionly}).length;
+$('#stats').innerHTML=[[nVid,'видео хичээл','var(--coral)'],[EXT.length+1,'интерактив','var(--teal)'],[Q.reduce(function(s,q){return s+q.qs.length},0),'тестийн асуулт','var(--violet)'],[A.length,'нэрт зураач','var(--rose)']]
+ .map(function(s){return '<div class="stat"><b style="color:'+s[2]+'">'+s[0]+'</b><span>'+s[1]+'</span></div>'}).join('');
+$('#grades').innerHTML=[6,7,8].map(function(g){return '<button class="grade du" data-go="durslekh" data-g="'+g+'"><b>'+g+'</b><small>Дүрслэх урлаг</small></button>'}).join('')+
+ [10,11,12].map(function(g){return '<button class="grade zz" data-go="zurag-zui" data-g="'+g+'"><b>'+g+'</b><small>Зураг зүй</small></button>'}).join('');
+$('#newest').innerHTML=NEWEST.map(function(id){return card(byId(id))}).join('');
+
+var wk=Math.floor((Date.now()/864e5+3)/7)%A.length, W=A[wk];
+$('#weekly').innerHTML='<div class="weekly"><div class="palette">'+W.p.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div>'+
+ '<div><span class="tag g">'+W.y+' · '+esc(W.st)+'</span><h3 style="font-size:26px;margin:10px 0 6px">'+esc(W.n)+'</h3><p style="margin:0 0 14px;font-weight:700;color:var(--ink2)">'+esc(W.hook)+'</p>'+
+ '<button class="btn rose sm" data-a="'+W.id+'">Түүхийг нь унших</button></div></div>';
+
+/* ---------------- LESSON LISTS ---------------- */
+var filt={zz:0,du:0};
+function renderList(sub){
+  var gs=sub==='zz'?[10,11,12]:[6,7,8];
+  var tb=$('.toolbar[data-sub="'+sub+'"]');
+  if(!tb.dataset.ok){
+    tb.innerHTML='<button class="chip on" data-f="0">Бүх анги</button>'+gs.map(function(g){return '<button class="chip" data-f="'+g+'">'+g+'-р анги</button>'}).join('')+
+      '<input class="search" placeholder="Сэдэв хайх…" aria-label="Хайх">';
+    tb.dataset.ok=1;
+    tb.addEventListener('click',function(e){var c=e.target.closest('.chip');if(!c)return;filt[sub]=+c.dataset.f;draw()});
+    $('.search',tb).addEventListener('input',draw);
+  }
+  function draw(){
+    $$('.chip',tb).forEach(function(c){c.classList.toggle('on',+c.dataset.f===filt[sub])});
+    var q=$('.search',tb).value.trim().toLowerCase();
+    var arr=L.filter(function(l){return l.s===sub&&(!filt[sub]||l.g.indexOf(filt[sub])>-1)&&(!q||(l.t+' '+(l.a||'')).toLowerCase().indexOf(q)>-1)});
+    $('#list-'+sub).innerHTML=arr.map(card).join('');
+    $('#empty-'+sub).style.display=arr.length?'none':'block';
+  }
+  draw();
+}
+
+/* ---------------- LESSON MODAL ---------------- */
+function openLesson(id){
+  var l=byId(id); if(!l) return;
+  var poster=l.yt?'<img alt="" src="https://i.ytimg.com/vi/'+l.yt+'/hqdefault.jpg">':'<div style="position:absolute;inset:0;background:'+(l.col||'#2D5BE3')+'"></div><svg viewBox="0 0 160 90" style="position:absolute;inset:0;width:100%;height:100%;opacity:.22"><circle cx="128" cy="22" r="30" fill="#fff"/><path d="M0 80 Q40 50 80 74 T160 60 V90 H0Z" fill="#fff"/></svg>';
+  var player=l.ionly?'<div class="player" style="background:'+l.col+'"><div class="gen" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:800 26px Unbounded;text-align:center;padding:20px">'+esc(l.t)+'</div></div>':
+    '<div class="player" id="pl"><div class="poster" id="poster">'+poster+'<span class="big"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></div></div>';
+  var nx='',n=l.ionly?1:2;
+  if(l.i) nx+='<a class="btn teal" href="'+l.i+'" target="_blank" rel="noopener">'+(n++)+'. Интерактивээр оролд</a>';
+  else if(l.lab) nx+='<a class="btn teal" href="#/interaktiv">'+(n++)+'. Өнгө холиод үз</a>';
+  if(l.q) nx+='<a class="btn violet" href="'+l.q+'" target="_blank" rel="noopener">'+(n++)+'. Тест өгөх</a>';
+  else nx+='<a class="btn violet" href="#/test" data-qgo="'+(l.s==='zz'?'zz':'ongo')+'">'+(n++)+'. Тест өгөх</a>';
+  if(l.pdf) nx+='<a class="btn sun" href="'+l.pdf+'" target="_blank" rel="noopener">Ажлын хуудас</a>';
+  nx+='<a class="btn green" href="https://tally.so/r/7Xxp50" target="_blank" rel="noopener">'+(n++)+'. Бүтээлээ илгээ</a>';
+  $('#mbox').innerHTML='<button class="mclose" aria-label="Хаах">✕</button>'+player+
+   '<div class="mbody"><div class="tags">'+(l.s==='zz'?'<span class="tag zz">Зураг зүй</span>':'<span class="tag du">Дүрслэх урлаг</span>')+'<span class="tag g">'+l.g.join(', ')+'-р анги</span><span class="tag g">'+esc(l.d)+'</span></div>'+
+   '<h2>'+esc(l.t)+'</h2><p style="margin:0;color:var(--ink2);font-weight:700">'+esc(l.a||'')+'</p>'+
+   '<div class="next">'+nx+'</div>'+
+   (l.task?'<div class="pathnote"><b style="color:var(--ink)">Дэвтрийн даалгавар:</b> '+esc(l.task)+'</div>':'')+
+   '<div style="margin-top:16px"><button class="btn sm" id="share">Холбоос хуулах</button></div></div>';
+  $('#modal').classList.add('on'); document.body.style.overflow='hidden';
+  var p=$('#poster'); if(p) p.onclick=function(){
+    var src=l.yt?'https://www.youtube-nocookie.com/embed/'+l.yt+'?autoplay=1&rel=0&modestbranding=1':'https://drive.google.com/file/d/'+l.dr+'/preview';
+    $('#pl').innerHTML='<iframe src="'+src+'" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="'+esc(l.t)+'"></iframe>';
+  };
+  $('#share').onclick=function(){
+    var u=location.href.split('#')[0]+'#/v/'+l.id;
+    if(navigator.clipboard) navigator.clipboard.writeText(u).then(function(){toast('Холбоос хуулагдлаа')},function(){toast(u)}); else toast(u);
+  };
+}
+function openArtist(id){
+  var a=null;A.forEach(function(x){if(x.id===id)a=x});if(!a)return;
+  $('#mbox').innerHTML='<button class="mclose" aria-label="Хаах">✕</button><div class="palette" style="height:140px;border-radius:21px 21px 0 0;overflow:hidden">'+a.p.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div>'+
+   '<div class="mbody"><span class="tag g">'+a.y+' · '+esc(a.st)+'</span><h2>'+esc(a.n)+'</h2><p style="font-weight:700;color:var(--ink2);margin:0">'+esc(a.bio)+'</p>'+
+   '<h3 style="font-size:16px;margin-top:18px">Алдартай бүтээлүүд</h3><div class="works">'+a.w.map(function(w){return '<div class="work"><i style="background:'+w[1]+'"></i><b>'+esc(w[0])+'</b></div>'}).join('')+'</div>'+
+   '<div class="fact"><span class="hand" style="font-size:22px">Сонирхолтой нь…</span><br>'+esc(a.f)+'</div>'+
+   '<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px"><a class="btn rose sm" href="'+a.src+'" target="_blank" rel="noopener">Бүтээлийг нь үзэх</a><a class="btn sm" href="#/test" data-qgo="art">Зураачдын тест</a></div>'+
+   '<p class="src" style="margin-top:14px">Эх сурвалж: '+esc(a.src.replace('https://',''))+'</p></div>';
+  $('#modal').classList.add('on'); document.body.style.overflow='hidden';
+}
+function closeModal(){$('#modal').classList.remove('on');$('#mbox').innerHTML='';document.body.style.overflow='';if(/^#\/v\//.test(location.hash))history.replaceState(null,'',location.pathname+'#/')}
+$('#modal').addEventListener('click',function(e){if(e.target.id==='modal'||e.target.closest('.mclose'))closeModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal()});
+
+/* ---------------- INTERACTIVE: colour lab ---------------- */
+var P=[['ul','Улаан','#E3262E'],['sh','Шар','#FFD21F'],['hu','Хөх','#1F4FBF'],['ts','Цагаан','#FFFFFF'],['har','Хар','#1D1D1D']];
+var MIX={'ul+sh':['Улбар шар','#F57C1F','Холимог өнгө: үндсэн хоёр өнгө холиход гарна.'],'hu+sh':['Ногоон','#2E9E46','Холимог өнгө: шар + хөх.'],'hu+ul':['Нил ягаан','#6A2C91','Холимог өнгө: улаан + хөх.'],
+ 'ts+ul':['Ягаан','#F59AA2','Цагаан нэмэхэд өнгө цайвардаг (tint).'],'sh+ts':['Цайвар шар','#FFF0A6','Цагаан нэмэхэд өнгө цайвардаг (tint).'],'hu+ts':['Цэнхэр','#8FB1EE','Цагаан нэмэхэд өнгө цайвардаг (tint).'],
+ 'har+ul':['Бараан улаан','#7A1218','Хар нэмэхэд өнгө бараан болдог (shade).'],'har+sh':['Чидун ногоовтор','#7C7420','Шар дээр хар нэмбэл ногоовтор болдог. Гайхалтай биз?'],'har+hu':['Бараан хөх','#14285E','Хар нэмэхэд өнгө бараан болдог (shade).'],
+ 'har+ts':['Саарал','#8E8E8E','Ахромат өнгө: хар + цагаан.']};
+var sel=[];
+$('#paints').innerHTML=P.map(function(p){return '<button class="paint" data-p="'+p[0]+'" style="background:'+p[2]+'" aria-label="'+p[1]+'"><span>'+p[1]+'</span></button>'}).join('');
+function pinfo(k){for(var i=0;i<P.length;i++)if(P[i][0]===k)return P[i]}
+function drawMix(){
+  ['d1','d2'].forEach(function(d,i){var e=$('#'+d),p=sel[i]?pinfo(sel[i]):null;e.style.background=p?p[2]:'';e.classList.toggle('full',!!p);e.textContent=p?'':(i+1)+'-р будаг';e.style.color=p&&p[0]==='har'?'#fff':''});
+  var r=$('#res');
+  if(sel.length<2){r.style.background='#fff';$('#resName').textContent='';$('#resNote').textContent='';return}
+  var k=sel.slice().sort().join('+'),m;
+  if(sel[0]===sel[1]){var p=pinfo(sel[0]);m=[p[1],p[2],'Ижил будгийг холивол өнгө өөрчлөгдөхгүй.']}
+  else m=MIX[k];
+  r.style.background=m[1];$('#resName').textContent=m[0];$('#resNote').textContent=m[2];
+}
+$('#paints').addEventListener('click',function(e){var b=e.target.closest('.paint');if(!b)return;if(sel.length>=2)sel=[];sel.push(b.dataset.p);drawMix()});
+$('#mixReset').onclick=function(){sel=[];drawMix()};
+drawMix();
+$('#extList').innerHTML=EXT.map(function(x){return '<a class="card" style="text-decoration:none" href="'+x.u+'" target="_blank" rel="noopener"><div class="thumb" style="background:'+x.c+'"><div class="gen">'+esc(x.t)+'</div><span class="play">'+PLAY+'</span></div><div class="body"><p style="margin:0;font-weight:700;color:var(--ink2)">'+esc(x.d)+'</p><div class="tags"><span class="tag i">Интерактив</span><span class="tag g">'+x.g+'</span></div></div></a>'}).join('');
+
+/* ---------------- QUIZ ---------------- */
+function bestOf(id){return +(store('gddg-best-'+id)||0)}
+function drawQList(){
+  $('#qlist').innerHTML=Q.map(function(q){var b=bestOf(q.id);return '<button class="qcard" style="background:'+q.c+'" data-q="'+q.id+'"><span class="tag" style="background:#fff;color:#1F1A2E;width:max-content">'+q.g+'</span><h3>'+q.t+'</h3><span class="meta">'+q.qs.length+' асуулт · тайлбартай</span>'+(b?'<span class="best">Шилдэг оноо: '+b+'%</span>':'')+'</button>'}).join('')+
+   '<a class="qcard" style="background:#1F1A2E;text-decoration:none" href="https://tally.so/r/2jPD5e" target="_blank" rel="noopener"><span class="tag" style="background:#fff;color:#1F1A2E;width:max-content">11–12-р анги</span><h3>Пирамидын огтлол</h3><span class="meta">8 асуулт · оноо имэйлээр</span></a>';
+}
+var cur=null,qi=0,ok=0,answered=false;
+function startQuiz(id){
+  Q.forEach(function(q){if(q.id===id)cur=q});qi=0;ok=0;
+  $('#quiz').classList.add('on');drawQ();
+  setTimeout(function(){$('#quiz').scrollIntoView({behavior:'smooth',block:'start'})},60);
+}
+function drawQ(){
+  answered=false;var it=cur.qs[qi];
+  $('#quiz').innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><b style="font:800 18px Unbounded;color:'+cur.c+'">'+cur.t+'</b><span style="font-weight:800">'+(qi+1)+' / '+cur.qs.length+'</span></div>'+
+   '<div class="qbar"><i style="width:'+(qi/cur.qs.length*100)+'%;background:'+cur.c+'"></i></div>'+
+   '<div class="qtext">'+esc(it[0])+'</div><div class="opts">'+it[1].map(function(o,i){return '<button class="opt" data-o="'+i+'">'+String.fromCharCode(1040+i)+'. '+esc(o)+'</button>'}).join('')+'</div>'+
+   '<div class="expl" id="expl"></div><div class="qfoot"><button class="btn sm" id="qquit">Гарах</button><button class="btn violet" id="qnext" style="display:none">'+(qi<cur.qs.length-1?'Дараагийн асуулт':'Дүнгээ харах')+'</button></div>';
+}
+$('#quiz').addEventListener('click',function(e){
+  var o=e.target.closest('.opt');
+  if(o&&!answered){
+    answered=true;var it=cur.qs[qi],k=+o.dataset.o;
+    $$('.opt',$('#quiz')).forEach(function(b,i){if(i===it[2])b.classList.add('ok');else if(i===k)b.classList.add('no')});
+    if(k===it[2])ok++;
+    var ex=$('#expl');ex.style.display='block';ex.innerHTML=(k===it[2]?'<b style="color:#1E7A43">Зөв!</b> ':'<b style="color:#C0392B">Буруу.</b> ')+esc(it[3]);
+    $('#qnext').style.display='inline-flex';return;
+  }
+  if(e.target.closest('#qnext')){qi++;if(qi<cur.qs.length)drawQ();else showScore();return}
+  if(e.target.closest('#qquit')){$('#quiz').classList.remove('on');return}
+  if(e.target.closest('#qagain')){startQuiz(cur.id)}
+});
+function showScore(){
+  var pct=Math.round(ok/cur.qs.length*100);
+  if(pct>bestOf(cur.id))store('gddg-best-'+cur.id,pct);
+  var m=pct>=80?['Алтан харандаа','#FFB627','Гайхалтай! Чи энэ сэдвийг сайн эзэмшжээ.']:pct>=50?['Мөнгөн бийр','#B8C2D6','Сайн байна! Алдсан асуултынхаа тайлбарыг дахин уншаарай.']:['Эхлэгч зураач','#F4A38A','Видео хичээлээ дахин үзээд, ахиад оролдоорой. Чи чадна!'];
+  $('#quiz').innerHTML='<div class="score"><svg class="medal" viewBox="0 0 140 140"><path d="M50 4 L70 50 L90 4" fill="none" stroke="#1F1A2E" stroke-width="10"/><circle cx="70" cy="88" r="46" fill="'+m[1]+'" stroke="#1F1A2E" stroke-width="5"/><text x="70" y="100" text-anchor="middle" font-family="Unbounded" font-weight="800" font-size="30" fill="#1F1A2E">'+pct+'%</text></svg>'+
+   '<h3>'+m[0]+'</h3><p style="font-weight:700;color:var(--ink2)">'+ok+' / '+cur.qs.length+' зөв. '+m[2]+'</p>'+
+   '<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px"><button class="btn violet" id="qagain">Дахин өгөх</button><a class="btn" href="https://tally.so/r/e5RYPl" target="_blank" rel="noopener">Хичээлийн дүгнэлт бичих</a></div></div>';
+  drawQList();
+}
+$('#qlist').addEventListener('click',function(e){var c=e.target.closest('button.qcard');if(c)startQuiz(c.dataset.q)});
+drawQList();
+
+/* ---------------- ARTISTS ---------------- */
+var af='all';
+function drawArtists(){
+  $$('[data-af]').forEach(function(c){c.classList.toggle('on',c.dataset.af===af)});
+  $('#agrid').innerHTML=A.filter(function(a){return af==='all'||a.o===af}).map(function(a){
+   return '<button class="acard" data-a="'+a.id+'"><div class="palette">'+a.p.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</div><div class="body"><h3>'+esc(a.n)+'</h3><div class="yrs">'+a.y+' · '+esc(a.st)+'</div><p class="hook" style="margin:8px 0 0">'+esc(a.hook)+'</p></div></button>'}).join('');
+}
+document.addEventListener('click',function(e){var c=e.target.closest('[data-af]');if(c){af=c.dataset.af;drawArtists()}});
+drawArtists();
+
+/* ---------------- BOOKS ---------------- */
+$('#books').innerHTML=BOOKS.map(function(b){return '<div class="book"><div class="cover" style="background:'+b.c+'"><small>'+esc(b.k)+'</small><b>'+esc(b.t)+'</b><small>Д.Гэсэртуяа</small></div><span class="price">'+b.pr+'</span><p style="margin:0;font-weight:700;color:var(--ink2)">'+esc(b.d)+'</p><a class="btn green sm" style="margin-top:auto;width:max-content" href="'+b.u+'" target="_blank" rel="noopener">'+b.b+'</a></div>'}).join('');
+
+/* ---------------- GLOBAL CLICKS ---------------- */
+document.addEventListener('click',function(e){
+  var c=e.target.closest('[data-l]');if(c){openLesson(c.dataset.l);return}
+  var a=e.target.closest('[data-a]');if(a&&!a.closest('#mbox .mclose')){openArtist(a.dataset.a);return}
+  var g=e.target.closest('[data-go]');if(g){filt[g.dataset.go==='zurag-zui'?'zz':'du']=+g.dataset.g;location.hash='#/'+g.dataset.go;return}
+  var qg=e.target.closest('[data-qgo]');if(qg){closeModal();setTimeout(function(){startQuiz(qg.dataset.qgo)},120)}
+  if(e.target.closest('#menu a'))$('#menu').classList.remove('open');
+});
+$('#burger').onclick=function(){$('#menu').classList.toggle('open')};
+
+/* ---------------- ROUTER ---------------- */
+function route(){
+  var h=location.hash.replace(/^#\/?/,''),parts=h.split('/'),r=parts[0]||'';
+  if(r==='v'){openLesson(parts[1]);r=(byId(parts[1])||{}).s==='zz'?'zurag-zui':'durslekh'}
+  var ok={'':'home','zurag-zui':1,'durslekh':1,'interaktiv':1,'test':1,'zuraachid':1,'nom':1};
+  if(!(r in ok))r='';
+  $$('.page').forEach(function(p){p.classList.remove('on')});
+  $('#p-'+(r||'home')).classList.add('on');
+  $$('#menu a').forEach(function(a){a.classList.toggle('on',a.dataset.r===r)});
+  if(r==='zurag-zui')renderList('zz');
+  if(r==='durslekh')renderList('du');
+  if(parts[0]!=='v'){closeModal();window.scrollTo(0,0)}
+}
+window.addEventListener('hashchange',route);route();
+
+/* ---------------- COPY PROTECTION ---------------- */
+document.addEventListener('contextmenu',function(e){e.preventDefault()});
+document.addEventListener('copy',function(e){if(!(e.target&&e.target.classList&&e.target.classList.contains('search')))e.preventDefault()});
+document.addEventListener('dragstart',function(e){if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&/^[usp]$/i.test(e.key))e.preventDefault()});
+})();
+</script>
+</body>
+</html>
