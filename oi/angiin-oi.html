@@ -13,7 +13,7 @@ canvas{display:block;width:100%;border-radius:22px;margin:10px 0;background:#cfe
 .stats div{background:#fff;border-radius:16px;padding:10px 12px}.stats b{display:block;font-size:26px}
 small{color:#5d7a70;font-weight:600}
 .copy{font-size:12px;color:#5d7a70;text-align:center;margin:20px 0 6px}
-#wm{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;overflow:hidden;font-weight:800;font-size:22px;line-height:4.2;transform:rotate(-24deg) scale(1.6);white-space:nowrap}
+html,body{overflow-x:hidden;max-width:100%}#wm{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.05;overflow:hidden;contain:strict}.wmi{position:absolute;left:-50%;top:-50%;width:200%;height:200%;font-weight:800;font-size:22px;color:#153e38;line-height:4.2;transform:rotate(-24deg);white-space:nowrap;overflow:hidden}
 #demo{background:#ffcc63;border-radius:12px;padding:6px 12px;font-weight:700;display:none}
 :fullscreen{background:#f8f5e9;padding:20px;max-width:none}
 @media print{button{display:none}}
@@ -80,7 +80,7 @@ function savePng(){const a=document.createElement('a');a.href=cv.toDataURL();a.d
 function demoLeaf(k){const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=C[k%6];const P=[new Path2D('M64 120Q-10 75 64 8Q138 75 64 120'),new Path2D('M64 122C20 100 14 40 64 10C114 40 108 100 64 122'),new Path2D('M64 124Q30 90 40 50Q50 20 64 6Q78 20 88 50Q98 90 64 124')][k%3];x.fill(P);x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.stroke(new Path2D('M64 118V30M64 92L38 68M64 72L90 48'));return q.toDataURL()}
 let demoN=0
 function demo(){$('demo').style.display='block';const want=cur==='Бүгд'?44:Math.min(GOAL,demoN?demoN+3:9);const list=[];for(let i=trees.length;i<want;i++){const p=[[2,3],[0,1,2],null][i%3];const nl=1+i%3;list.push({id:'d'+cur+i,L:Array.from({length:nl},(_,q)=>demoLeaf(i+q)),m:i%3,a:Array.from({length:6},(_,j)=>({k:j%nl,r:[-48,0,42,80,15,-72][j]+(i%2?30:0),s:[100,120,80][(i+j)%3],c:p?p[j%p.length]:(i+j)%6}))})}demoN=want;add(list)}
-$('wm').innerHTML=Array(40).fill('Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа　　Д.Оюундэлгэр').join('<br>')
+$('wm').innerHTML='<div class=wmi>'+Array(60).fill('Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа').join('<br>')+'</div>'
 document.addEventListener('contextmenu',e=>e.preventDefault())
 for(const ev of ['copy','cut','dragstart','selectstart'])document.addEventListener(ev,e=>e.preventDefault())
 pickCls(cur)

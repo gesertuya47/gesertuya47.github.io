@@ -21,7 +21,7 @@ table.t{width:100%;border-collapse:separate;border-spacing:0 6px}
 #avg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}#avg div{background:#fff;border-radius:12px;padding:8px 12px;border:1px solid #e4e9df}#avg b{display:block;font-size:22px}
 small{color:#5d7a70}#demo{background:#ffcc63;border-radius:10px;padding:5px 12px;font-weight:700;display:none}
 .copy{font-size:12px;color:#5d7a70;text-align:center;margin:20px 0 6px}
-#wm{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.045;overflow:hidden;font-weight:800;font-size:22px;line-height:4.2;transform:rotate(-24deg) scale(1.6);white-space:nowrap}
+html,body{overflow-x:hidden;max-width:100%}#wm{position:fixed;inset:0;pointer-events:none;z-index:9;opacity:.045;overflow:hidden;contain:strict}.wmi{position:absolute;left:-50%;top:-50%;width:200%;height:200%;font-weight:800;font-size:22px;color:#153e38;line-height:4.2;transform:rotate(-24deg);white-space:nowrap;overflow:hidden}
 @media(max-width:800px){.rub{grid-template-columns:1fr}.note{max-width:140px}}
 @media print{button,select.cl,details,#wm{display:none}body{max-width:none}}
 </style>
@@ -91,7 +91,7 @@ async function load(){if(!API)return demo();try{const r=await fetch(API+'?c='+en
 function demoLeaf(k){const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=C[k%6];x.fill(new Path2D(['M64 120Q-10 75 64 8Q138 75 64 120','M64 122C20 100 14 40 64 10C114 40 108 100 64 122','M64 124Q30 90 40 50Q50 20 64 6Q78 20 88 50Q98 90 64 124'][k%3]));x.strokeStyle='#fff';x.lineWidth=4;x.lineCap='round';x.stroke(new Path2D('M64 118V30M64 92L38 68M64 72L90 48'));return q.toDataURL()}
 function demo(){$('demo').style.display='block';const notes=['Б хэмнэлийг сонгосон, учир нь гурван өнгө давтагдаад мод илүү хөдөлгөөнтэй харагдсан.','А санал таалагдсан','Өөрийнхөө хувилбарыг үлдээсэн. Ногоон өнгө ойр мод шиг тод харагдаж байгаа тул өөрчлөөгүй.','','ABC давтамжаар хэлбэрийг сольсон, жижиг навч алс, том навч ойр харагдана гэж бодсон.','сайхан']
 trees=prepare(Array.from({length:8},(_,i)=>{const nl=1+i%3,p=[[2,3],[0,1,2],null][i%3];return{id:'d'+cur+i,no:i*3+2,sf:[1+i%3,2+i%2,3,2,1+i%3,3],qz:i%5,st:{s:4+i*5,u:i%4,o:5+i*2,t:420+i*95},m:i%3,n:notes[i%6],L:Array.from({length:nl},(_,q)=>demoLeaf(i+q)),a:Array.from({length:6},(_,j)=>({k:j%nl,r:i%4?[-48,0,42,80,15,-72][j]:0,s:i%5?[100,120,80][(j)%3]:100,c:p?p[j%p.length]:(i+j)%6}))}}));render()}
-$('wm').innerHTML=Array(40).fill('Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа　　Д.Оюундэлгэр').join('<br>')
+$('wm').innerHTML='<div class=wmi>'+Array(60).fill('Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа　　Д.Оюундэлгэр　　Д.Гэсэртуяа').join('<br>')+'</div>'
 document.addEventListener('contextmenu',e=>e.preventDefault())
 for(const ev of ['copy','cut','dragstart'])document.addEventListener(ev,e=>e.preventDefault())
 pick(cur)
