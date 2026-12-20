@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Өнгийн бэлгэдлийн тест</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>:root{--paper:#f7f1e3;--paper2:#efe5cf;--ink:#2b2420;--ink2:#5a4d42;--red:#b8362b;--blue:#2f6fa8;--green:#4f8a3a;--yellow:#e0a526;--black:#262220;--white:#fdfcf7}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:"PT Sans",Arial,sans-serif;font-size:17px;line-height:1.5;
+ background-image:radial-gradient(rgba(120,90,50,.06) 1px,transparent 1.2px),radial-gradient(rgba(120,90,50,.05) 1px,transparent 1.2px);
+ background-size:7px 7px,11px 11px;background-position:0 0,3px 5px;
+ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;min-height:100vh}
+input,textarea{-webkit-user-select:text;user-select:text}
+.hand{font-family:"Caveat",cursive}
+header.top{padding:18px 16px 6px;text-align:center}
+header.top .teacher{font-family:"Caveat",cursive;font-size:22px;color:var(--ink2)}
+header.top h1{font-family:"Caveat",cursive;font-weight:700;font-size:clamp(38px,7vw,58px);margin:0;line-height:1.05}
+header.top .sub{color:var(--ink2);font-size:15px}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 40px}
+.box{background:var(--white);border:2.5px solid var(--ink);border-radius:14px 6px 16px 8px/8px 14px 6px 16px;padding:18px;margin:18px 0;box-shadow:3px 4px 0 rgba(43,36,32,.18)}
+.btn{font:inherit;font-weight:700;cursor:pointer;background:var(--white);color:var(--ink);border:2.5px solid var(--ink);border-radius:10px 4px 12px 5px/5px 12px 4px 10px;padding:8px 16px;box-shadow:2px 3px 0 rgba(43,36,32,.25)}
+.btn:active{transform:translate(2px,2px);box-shadow:0 1px 0 rgba(43,36,32,.25)}
+.btn.main{background:var(--red);color:#fff}
+footer.copy{text-align:center;font-size:13.5px;color:var(--ink2);padding:18px 16px 26px;border-top:1.5px dashed rgba(43,36,32,.35);margin-top:20px}
+footer.copy b{font-family:"Caveat",cursive;font-size:20px;font-weight:700;color:var(--ink)}
+.wm{position:fixed;inset:0;pointer-events:none;z-index:50;overflow:hidden}
+.wm div{position:absolute;white-space:nowrap;font-family:"Caveat",cursive;font-size:30px;color:rgba(43,36,32,.055);transform:rotate(-24deg)}
+</style>
+<style>
+.wrap{max-width:760px}
+.q{margin:16px 0}
+.q .t{font-weight:700;font-size:18px;margin-bottom:8px}
+.q .t span{font-family:"Caveat",cursive;font-size:28px;margin-right:6px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:8px 12px;margin:6px 0;border:2px solid rgba(43,36,32,.35);border-radius:10px 4px 10px 4px;cursor:pointer;background:#fffdf6}
+.opt input{margin-top:5px;transform:scale(1.25)}
+.opt.sel{border-color:var(--ink);background:#fff5dc}
+.opt.right{border-color:var(--green);background:#e5f0df}
+.opt.wrong{border-color:var(--red);background:#f7dfdb}
+.who{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.res{text-align:center}
+.res .big{font-family:"Caveat",cursive;font-size:84px;font-weight:700;line-height:1}
+.warn{color:var(--red);min-height:24px}
+.back{display:inline-block;margin-top:6px;color:var(--ink2)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="teacher">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+  <h1>Тест: Өнгийн бэлгэдэл</h1>
+  <div class="sub">6-р анги · 12 асуулт · асуулт бүр 1 оноо</div>
+</header>
+<div class="wrap">
+  <div class="box">
+    <div class="who"><input type="text" id="nm" placeholder="Овог, нэр"><input type="text" id="cl" placeholder="Анги (6а)"></div>
+  </div>
+  <form id="f" class="box" onsubmit="return false"></form>
+  <div class="box">
+    <div class="q"><div class="t"><span>13.</span>Чи өөрийн өлзий хээнд ямар өнгө сонгох вэ? Яагаад? <span style="font-family:'PT Sans';font-size:14px;font-weight:400">(оноогүй, багш уншина)</span></div>
+    <textarea id="open" style="width:100%;min-height:90px;font:inherit;border:2.5px solid var(--ink);border-radius:10px;padding:10px;background:#fffdf6"></textarea></div>
+    <div class="warn" id="warn"></div>
+    <button class="btn main" id="send">Илгээх, оноогоо харах</button>
+  </div>
+  <div class="box res" id="res" style="display:none"></div>
+  
+</div>
+<footer class="copy"><b>Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</b><br>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</footer>
+
+<script>// Тестийн асуултууд: [асуулт, [хувилбарууд], зөв хариултын индекс]
+window.TEST_Q=[
+ ['Өнгийн бэлгэдэл гэж юу вэ?',['Өнгөөр сайн сайхан утга санааг илэрхийлэх','Зөвхөн гоё харагдуулах чимэглэл','Зургийн хэмжээ, хэлбэр'],0],
+ ['Монголчууд «Мөнх тэнгэр»-ийг ямар өнгөөр бэлгэддэг вэ?',['Шар','Хөх','Хар'],1],
+ ['«Цагаан сар» баяр аль өнгийн бэлгэдэлтэй холбоотой вэ?',['Цагаан','Улаан','Ногоон'],0],
+ ['Улаан өнгө юуг бэлгэддэг вэ?',['Тэнгэр, сүлд','Газар шороо','Гал, залуу нас, баяр баясгалан'],2],
+ ['Шар өнгө юуг бэлгэддэг вэ?',['Ус, мөрөн','Бичиг ном, мэргэн ухаан, алт','Шөнийн харанхуй'],1],
+ ['Ногоон өнгө юуг бэлгэддэг вэ?',['Байгаль, мөнхийн амьдрал, тайван амгалан','Гал түймэр','Цас мөс'],0],
+ ['Хар өнгө юуг бэлгэддэг вэ?',['Уйтгар гуниг','Хүч чадал, газар шороо','Нарны гэрэл'],1],
+ ['«Хар ухаан» гэдэг нь ямар хүнийг хэлдэг вэ?',['Муу санаатай хүнийг','Хар хувцастай хүнийг','Ухаалаг, эрдэм чадалтай хүнийг'],2],
+ ['Соёмбын орой дээрх гурван салаа гал юуг бэлгэддэг вэ?',['Гурван уулыг','Гурван голыг','Монгол улс өнгөрсөн, одоо, ирээдүйд мандан бадрахыг'],2],
+ ['Өлзий хээ ямар онцлогтой вэ?',['Эхлэл төгсгөлгүй, тасралтгүй сүлжээтэй','Зөвхөн дугуй хэлбэртэй','Зөвхөн нэг шулуун зураас'],0],
+ ['Ц.Минжүүрийн «Өндөр хангай нэгдэл аж ахуй» зурагт аль өнгө хамгийн их байдаг вэ?',['Улаан','Ногоон','Хар'],1],
+ ['Хээ угалз зурахдаа өнгийг яагаад санаатай сонгодог вэ?',['Өнгө бүр өөрийн бэлгэдэлтэй, сайн сайхныг ерөөдөг учраас','Будаг хэмнэхийн тулд','Ямар ч шалтгаангүй'],0]
+];
+</script>
+<script>
+const f=document.getElementById('f');
+f.innerHTML=TEST_Q.map((q,i)=>`<div class="q" data-i="${i}"><div class="t"><span>${i+1}.</span>${q[0]}</div>`+
+ q[1].map((o,j)=>`<label class="opt"><input type="radio" name="q${i}" value="${j}"><span>${'АБВ'[j]}. ${o}</span></label>`).join('')+'</div>').join('');
+f.addEventListener('change',e=>{const q=e.target.closest('.q');q.querySelectorAll('.opt').forEach(o=>o.classList.toggle('sel',o.querySelector('input').checked));});
+let done=false;
+document.getElementById('send').onclick=()=>{
+ if(done)return;
+ const nm=document.getElementById('nm').value.trim(),cl=document.getElementById('cl').value.trim();
+ const ans=TEST_Q.map((q,i)=>{const c=f.querySelector(`input[name=q${i}]:checked`);return c?+c.value:-1;});
+ const miss=ans.map((a,i)=>a<0?i+1:0).filter(Boolean);
+ if(!nm){document.getElementById('warn').textContent='Нэрээ бичээрэй.';return;}
+ if(miss.length){document.getElementById('warn').textContent='Хариулаагүй асуулт: '+miss.join(', ');return;}
+ done=true;document.getElementById('warn').textContent='';
+ let s=0;TEST_Q.forEach((q,i)=>{const box=f.querySelector(`.q[data-i="${i}"]`);const opts=box.querySelectorAll('.opt');
+  opts[q[2]].classList.add('right');if(ans[i]===q[2])s++;else opts[ans[i]].classList.add('wrong');
+  box.querySelectorAll('input').forEach(x=>x.disabled=true);});
+ const msg=s>=11?'Маш сайн! Өнгийн бэлгэдлийг сайн ойлгожээ.':s>=8?'Сайн байна! Улаанаар тэмдэглэсэн асуултаа дахин уншаарай.':'Интерактив хичээлээ дахин үзээд, ахин оролдоорой.';
+ const r=document.getElementById('res');r.style.display='block';
+ r.innerHTML=`<div>${nm}${cl?', '+cl:''}</div><div class="big">${s} / 12</div><div>${msg}</div><div class="small" style="margin-top:8px">Ногоон — зөв хариулт, улаан — чиний алдаа.</div>`;
+ r.scrollIntoView({behavior:'smooth'});
+ const body=new URLSearchParams({'form-name':'test-ungiin-belgedel',ner:nm,angi:cl,onoo:s+'/12',hariult:ans.map(a=>'АБВ'[a]).join(' '),neelttei:document.getElementById('open').value});
+ 0&&fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()}).catch(()=>{});
+};
+</script>
+<script>(function(){
+var ok=function(e){var t=e.target;return t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA');};
+document.addEventListener('contextmenu',function(e){e.preventDefault();});
+['copy','cut'].forEach(function(n){document.addEventListener(n,function(e){if(!ok(e))e.preventDefault();});});
+document.addEventListener('selectstart',function(e){if(!ok(e))e.preventDefault();});
+document.addEventListener('dragstart',function(e){e.preventDefault();});
+document.addEventListener('keydown',function(e){var k=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&['s','u','p'].indexOf(k)>-1)e.preventDefault();
+ if((e.ctrlKey||e.metaKey)&&['c','x','a'].indexOf(k)>-1&&!ok(e))e.preventDefault();
+ if(k==='f12')e.preventDefault();});
+var wm=document.createElement('div');wm.className='wm';var h='';
+for(var y=-1;y<14;y++)for(var x=-1;x<6;x++)h+='<div style="top:'+(y*120)+'px;left:'+(x*330+(y%2)*160)+'px">Д.Гэсэртуяа</div>';
+wm.innerHTML=h;document.body.appendChild(wm);
+})();
+</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

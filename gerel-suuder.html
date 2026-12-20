@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Гэрэл сүүдэр — 8-р анги</title>
+<style>
+:root{--ink:#2b2622;--paper:#fbf8f1;--line:#d9cfbd;--accent:#b4532a;--soft:#efe6d4}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;line-height:1.5}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(-30deg,transparent 0 160px,rgba(0,0,0,0) 160px 161px)}
+.wm{position:fixed;inset:0;pointer-events:none;display:flex;flex-wrap:wrap;align-content:space-around;justify-content:space-around;opacity:.05;font-size:22px;transform:rotate(-24deg);z-index:0}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);padding:8px 14px;font-size:13px;font-style:italic;text-align:right}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:30px;margin:14px 0 2px;letter-spacing:.5px}
+.sub{color:#6d6257;margin:0 0 18px}
+section{background:#fff;border:1.5px solid var(--ink);border-radius:3px 14px 4px 12px;padding:16px;margin:0 0 22px;box-shadow:4px 4px 0 var(--soft)}
+h2{font-size:20px;margin:0 0 10px}
+h2 span{display:inline-block;background:var(--ink);color:#fff;border-radius:50%;width:28px;height:28px;text-align:center;line-height:28px;font-size:15px;margin-right:8px}
+canvas{display:block;width:100%;max-width:520px;margin:0 auto;touch-action:none;border:1px dashed var(--line);border-radius:8px;background:#fff}
+.hint{font-size:14px;color:#6d6257;text-align:center;margin:6px 0}
+.terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:12px}
+.term{border:1.5px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:var(--paper)}
+.term b{color:var(--accent)}
+.term.on{border-color:var(--accent);background:#fff3ea}
+button{font-family:inherit;font-size:15px;border:1.5px solid var(--ink);background:#fff;border-radius:20px;padding:6px 14px;margin:4px 4px 0 0;cursor:pointer}
+button.sel{background:var(--ink);color:#fff}
+.q{margin:0 0 16px}.q p{margin:0 0 6px;font-weight:bold}
+.opt.ok{background:#e2efd9;border-color:#4d7a35}.opt.no{background:#f7dcd4;border-color:#a33}
+.fb{font-size:14px;margin-top:4px;min-height:1em}
+#score{font-size:18px;font-weight:bold}
+.steps{counter-reset:s;padding:0;list-style:none}
+.steps li{counter-increment:s;padding:6px 0 6px 40px;position:relative;border-bottom:1px dotted var(--line)}
+.steps li:before{content:counter(s);position:absolute;left:0;top:6px;width:28px;height:28px;border:1.5px solid var(--ink);border-radius:50%;text-align:center;line-height:26px}
+textarea{width:100%;min-height:70px;font-family:inherit;font-size:15px;border:1.5px solid var(--line);border-radius:8px;padding:8px;-webkit-user-select:text;user-select:text}
+.scale{display:flex;gap:4px;margin:8px 0}.scale div{flex:1;height:40px;border:1px solid #999}
+footer{text-align:center;font-size:12px;color:#7a7066;padding:18px}
+</style>
+</head>
+<body oncontextmenu="return false">
+<div class="wm" id="wm"></div>
+<header>Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</header>
+<main>
+<h1>Гэрэл сүүдэр</h1>
+<p class="sub">Дүрслэх урлаг · 8-р анги · Бөмбөлгийн эзэлхүүнийг дүрслэх</p>
+
+<section>
+<h2><span>1</span>Ажиглая</h2>
+<p>Цаасан дээр зурсан дугуй яагаад хавтгай харагддаг, харин бөмбөг яагаад бөөрөнхий харагддаг вэ? Доорх нарыг <b>хуруугаараа чирж</b> үзээрэй.</p>
+<canvas id="cv" width="520" height="400"></canvas>
+<p class="hint">☼ Нарыг чирэхэд гэрэл, сүүдэр хамт шилжинэ</p>
+<button id="lbl">Хэсгүүдийг харуулах</button>
+<div class="terms" id="terms"></div>
+</section>
+
+<section>
+<h2><span>2</span>Өнгө аясын шатлал</h2>
+<p>Гэрлээс сүүдэр рүү өнгө аяс аажмаар бараан болно. Харандаагаар 5 шатлал гаргахдаа:</p>
+<div class="scale"><div style="background:#f4f4f4"></div><div style="background:#c9c9c9"></div><div style="background:#9a9a9a"></div><div style="background:#666"></div><div style="background:#333"></div></div>
+<p class="hint">2H · HB · 2B · 4B · 6B</p>
+<ol class="steps">
+<li>2H харандаагаар бөмбөлгийн тойм, тэнхлэгийг нимгэн зурна.</li>
+<li>Гэрэл ба сүүдрийн заагийг тэмдэглэнэ.</li>
+<li>2B-ээр хагас сүүдэр, өөрийн сүүдрийг хэлбэрийг дагасан зураасаар будна.</li>
+<li>Ойсон гэрлийг баллуураар бага зэрэг гэгээлүүлнэ.</li>
+<li>6B-ээр унах сүүдрийг биетэд ойр хэсэгт хамгийн бараан будна.</li>
+</ol>
+</section>
+
+<section>
+<h2><span>3</span>Шалгаад үзье</h2>
+<div id="quiz"></div>
+<p id="score"></p>
+</section>
+
+<section>
+<h2><span>4</span>Гарах тасалбар</h2>
+<p>Өнөөдөр би … сурлаа. Надад … хэцүү байсан.</p>
+<textarea placeholder="Энд бичээд багшдаа үзүүлээрэй"></textarea>
+<p><b>Гэрийн даалгавар:</b> гэртээ бөмбөрцөг хэлбэртэй эд зүйл (алим, бөмбөг) олж, гэрэл сүүдрийг нь ажиглан эскиз зураарай.</p>
+</section>
+<p class="hint" style="font-size:12px">Эх сурвалж: хар зургийн гэрэл сүүдрийн үндсэн ойлголт; бүтээл, зураг — Д.Гэсэртуяа</p>
+</main>
+<footer>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</footer>
+<script>
+(function(){
+var wm=document.getElementById('wm');for(var i=0;i<40;i++){var s=document.createElement('span');s.textContent='Д.Гэсэртуяа';wm.appendChild(s);}
+document.addEventListener('copy',function(e){e.preventDefault();});
+var T=[["Гэрэл","Гэрлийн эх үүсвэрээс биет рүү тусах цацраг."],["Тодотгол","Гэрэл шууд тусах хамгийн цайвар цэг."],["Хагас сүүдэр","Цайвараас бараан руу шилжих хэсэг."],["Өөрийн сүүдэр","Гэрэл тусахгүй талын бараан хэсэг."],["Ойсон гэрэл","Газраас ойж сүүдэр дотор үүсэх сул гэгээ."],["Унах сүүдэр","Биетээс гадаргуу дээр буух сүүдэр."]];
+var tw=document.getElementById('terms'),active=-1;
+T.forEach(function(t,i){var d=document.createElement('div');d.className='term';d.innerHTML='<b>'+(i+1)+'. '+t[0]+'</b><br>'+t[1];d.onclick=function(){active=(active===i?-1:i);[].forEach.call(tw.children,function(c,j){c.classList.toggle('on',j===active)});showL=true;draw();};tw.appendChild(d);});
+var cv=document.getElementById('cv'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+var cx=250,cy=190,R=105,sun={x:70,y:60},showL=false,drag=false;
+var off=document.createElement('canvas');off.width=off.height=2*R;var octx=off.getContext('2d');
+function light(){var dx=sun.x-cx,dy=sun.y-cy,l=Math.hypot(dx,dy)||1;var L=[dx/l*0.8,dy/l*0.8,0.6];var n=Math.hypot(L[0],L[1],L[2]);return [L[0]/n,L[1]/n,L[2]/n];}
+function render(L){var img=octx.createImageData(2*R,2*R),d=img.data;for(var y=0;y<2*R;y++)for(var x=0;x<2*R;x++){var nx=(x-R)/R,ny=(y-R)/R,r2=nx*nx+ny*ny,k=(y*2*R+x)*4;if(r2>1){d[k+3]=0;continue;}var nz=Math.sqrt(1-r2);var dot=nx*L[0]+ny*L[1]+nz*L[2];var t=Math.max(0,Math.min(1,(dot+0.08)/0.9));var v=0.2+0.72*Math.pow(t,1.1)+0.22*Math.pow(Math.max(dot,0),28);var rf=Math.max(0,-(nx*L[0]+ny*L[1]))*Math.pow(1-nz,1.5);if(dot<0.05)v+=0.3*rf;
+v=Math.max(0,Math.min(1,v));var c=Math.round(v*245+5);d[k]=c;d[k+1]=c-2;d[k+2]=c-6;d[k+3]=255;}octx.putImageData(img,0,0);}
+function draw(){var L=light();ctx.clearRect(0,0,W,H);
+// ground line
+ctx.strokeStyle='#e2d9c8';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,cy+R+4);ctx.lineTo(W,cy+R+4);ctx.stroke();
+// cast shadow
+var gx=cx-L[0]*R*1.3,gy=cy+R-4;ctx.save();ctx.translate(gx,gy);var g=ctx.createRadialGradient(0,0,10,0,0,R*1.4);g.addColorStop(0,'rgba(40,36,32,.55)');g.addColorStop(1,'rgba(40,36,32,0)');ctx.fillStyle=g;ctx.scale(1.25+Math.abs(L[0]),0.28);ctx.beginPath();ctx.arc(0,0,R*1.1,0,7);ctx.fill();ctx.restore();
+render(L);ctx.drawImage(off,cx-R,cy-R);
+// sun
+ctx.strokeStyle='#b4532a';ctx.fillStyle='#fff';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(sun.x,sun.y,16,0,7);ctx.fill();ctx.stroke();for(var a=0;a<8;a++){var an=a*Math.PI/4;ctx.beginPath();ctx.moveTo(sun.x+Math.cos(an)*21,sun.y+Math.sin(an)*21);ctx.lineTo(sun.x+Math.cos(an)*28,sun.y+Math.sin(an)*28);ctx.stroke();}
+// ray
+var ex=cx+L[0]*R*0.95,ey=cy+L[1]*R*0.95;ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(sun.x,sun.y);ctx.lineTo(ex,ey);ctx.stroke();ctx.setLineDash([]);
+if(showL){var ul=Math.hypot(L[0],L[1])||1,ux=L[0]/ul,uy=L[1]/ul,px=-uy,py=ux;var pts=[[(sun.x+ex)/2,(sun.y+ey)/2],[cx+ux*R*0.55,cy+uy*R*0.55],[cx+px*R*0.55-ux*R*0.05,cy+py*R*0.55-uy*R*0.05],[cx-ux*R*0.45,cy-uy*R*0.45],[cx-ux*R*0.84,cy-uy*R*0.84],[gx-ux*R*0.7,gy+4]];
+pts.forEach(function(p,i){ctx.fillStyle=(active===i)?'#b4532a':'#2b2622';ctx.beginPath();ctx.arc(p[0],p[1],active===i?15:12,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 14px Georgia';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(i+1,p[0],p[1]+1);});}}
+function pos(e){var r=cv.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return {x:(t.clientX-r.left)*W/r.width,y:(t.clientY-r.top)*H/r.height};}
+function down(e){var p=pos(e);if(Math.hypot(p.x-sun.x,p.y-sun.y)<45){drag=true;e.preventDefault();}}
+function move(e){if(!drag)return;var p=pos(e);if(Math.hypot(p.x-cx,p.y-cy)<R+30)return;sun.x=Math.max(20,Math.min(W-20,p.x));sun.y=Math.max(20,Math.min(cy+20,p.y));draw();e.preventDefault();}
+function up(){drag=false;}
+cv.addEventListener('mousedown',down);cv.addEventListener('touchstart',down,{passive:false});window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:false});window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+document.getElementById('lbl').onclick=function(){showL=!showL;this.classList.toggle('sel',showL);this.textContent=showL?'Хэсгүүдийг нуух':'Хэсгүүдийг харуулах';draw();};
+draw();
+var Q=[["Бөмбөлгийн хамгийн цайвар цэгийг юу гэдэг вэ?",["Ойсон гэрэл","Тодотгол","Хагас сүүдэр"],1,"Гэрэл шууд тусах хамгийн цайвар цэг — тодотгол."],
+["Биетээс газар дээр буух сүүдэр аль нь вэ?",["Унах сүүдэр","Өөрийн сүүдэр","Хагас сүүдэр"],0,"Гадаргуу дээр буух сүүдрийг унах сүүдэр гэнэ."],
+["Нар зүүн дээд талд байвал унах сүүдэр аль тийш буух вэ?",["Зүүн тийш","Баруун тийш","Шууд доошоо"],1,"Сүүдэр гэрлийн эсрэг тал руу буудаг. Дээрх нарыг чирж шалгаарай!"],
+["Ойсон гэрэл яагаад үүсдэг вэ?",["Нар хоёр байдаг учраас","Газар, орчноос гэрэл ойдог учраас","Харандаа зөөлөн учраас"],1,"Газар, ширээ зэрэг орчноос ойсон сул гэрэл сүүдрийг гэгээлүүлнэ."],
+["Унах сүүдрийг будахад аль харандаа тохиромжтой вэ?",["2H","HB","6B"],2,"Хамгийн бараан хэсэгт зөөлөн 6B харандаа тохирно."],
+["Өөрийн сүүдэр хаана байрладаг вэ?",["Биетийн гэрэл тусахгүй талд","Газар дээр","Тодотголын хажууд"],0,"Биетийн өөр дээрх, гэрэл тусахгүй талын бараан хэсэг."]];
+var qz=document.getElementById('quiz'),score=0,done=0;
+Q.forEach(function(q,i){var w=document.createElement('div');w.className='q';w.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p>';var fb=document.createElement('div');fb.className='fb';var answered=false;
+q[1].forEach(function(o,j){var b=document.createElement('button');b.className='opt';b.textContent=o;b.onclick=function(){if(answered)return;answered=true;done++;if(j===q[2]){score++;b.classList.add('ok');fb.textContent='✓ Зөв! '+q[3];}else{b.classList.add('no');w.querySelectorAll('.opt')[q[2]].classList.add('ok');fb.textContent='✗ '+q[3];}
+if(done===Q.length)document.getElementById('score').textContent='Таны оноо: '+score+' / '+Q.length+(score>=5?' — Гайхалтай!':score>=3?' — Сайн байна!':' — Дахин уншаад оролдоорой.');};w.appendChild(b);});w.appendChild(fb);qz.appendChild(w);});
+})();
+</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

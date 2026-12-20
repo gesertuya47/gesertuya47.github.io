@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta name="color-scheme" content="only light"><style>:root{color-scheme:only light}</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Огтлогдсон зургаан өнцөгт призм — интерактив</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#f6f8fc;color:#1f2a44;font-family:Inter,system-ui,sans-serif}
+  .wrap{max-width:620px;margin:0 auto;padding:14px 12px 30px}
+  .nm{background:#4f6bff;color:#fff;border-radius:12px;padding:9px 12px;text-align:center;font-weight:600;font-size:13.5px;margin-bottom:10px}.nm b{font-weight:800}.hd{border-left:6px solid #4f6bff;padding-left:12px;margin:4px 0 10px}
+  .hd small{display:block;font-size:13px;font-weight:700;color:#4f6bff;letter-spacing:1px}
+  .hd b{display:block;font-size:24px;font-weight:800;line-height:1.2}
+  .hd span{font-size:13px;color:#64748b;font-weight:600}
+  .view{position:relative;background:#fff;border:2px solid #dbe2f0;border-radius:18px;overflow:hidden;
+    background-image:linear-gradient(#eef2f8 1px,transparent 1px),linear-gradient(90deg,#eef2f8 1px,transparent 1px);background-size:24px 24px}
+  canvas{display:block;width:100%;touch-action:none;cursor:grab}
+  .hint{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#64748b;background:rgba(255,255,255,.85);padding:4px 8px;border-radius:8px;pointer-events:none;transition:opacity .4s}
+  .zoom{position:absolute;right:8px;bottom:8px;display:flex;flex-direction:column;gap:6px}
+  .zoom button{width:38px;height:38px;border-radius:10px;border:1.5px solid #dbe2f0;background:#fff;font-size:20px;font-weight:800;color:#1f2a44}
+  .steps{display:flex;gap:6px;overflow-x:auto;padding:10px 2px 6px;scrollbar-width:none}
+  .steps::-webkit-scrollbar{display:none}
+  .steps button{flex:0 0 auto;border:1.5px solid #dbe2f0;background:#fff;border-radius:999px;padding:8px 13px;font:700 14px Inter,system-ui,sans-serif;color:#334155}
+  .steps button.on{background:#4f6bff;border-color:#4f6bff;color:#fff}
+  .steps button.done{border-color:#a5b4fc;color:#4f6bff}
+  .card{background:#fff;border:2px solid #dbe2f0;border-radius:18px;padding:14px 16px;margin-top:4px}
+  .chip{display:inline-block;color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:8px;letter-spacing:.5px}
+  .ct{font-size:20px;font-weight:800;margin:8px 0 6px}
+  .cd{font-size:15.5px;line-height:1.5;color:#334155}
+  .nb{margin-top:10px;background:#fff8e6;border:1.5px dashed #f59e0b;border-radius:12px;padding:10px 12px;font-size:15px;line-height:1.5}
+  .nb b{color:#b45309}
+  .nav{display:flex;gap:8px;margin-top:10px}
+  .nav button{flex:1;padding:12px;border-radius:12px;border:none;font:800 15px Inter,system-ui,sans-serif;background:#4f6bff;color:#fff}
+  .nav button.sec{background:#e8edfb;color:#4f6bff}
+  .nav button:disabled{opacity:.4}
+  footer{text-align:center;font-size:12px;color:#94a3b8;margin-top:14px}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}canvas,img{-webkit-user-drag:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nm">✏️ Дүрслэх урлаг, Зураг зүйн багш <b>Д.Гэсэртуяа</b></div>
+  <div class="hd"><small>ЗУРАГ ЗҮЙ · 12-Р АНГИ · ДҮРСЛЭХ ГЕОМЕТР</small><b>Огтлогдсон зургаан өнцөгт призм</b><span>Алхам бүрийг үзээд дэвтэртээ зураарай ✏️</span></div>
+  <div class="view" id="view">
+    <canvas id="c" width="1120" height="1040"></canvas>
+    <div class="zoom"><button id="zin" aria-label="Томруулах">+</button><button id="zout" aria-label="Жижигрүүлэх">−</button></div>
+    <div class="hint" id="hint">👆 Хуруугаараа чирж эргүүлээрэй</div>
+  </div>
+  <div class="steps" id="steps"></div>
+  <div class="card" id="card"></div>
+  <div class="nav"><button class="sec" id="prev">← Өмнөх</button><button id="next">Дараах →</button></div>
+  <footer>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно.</footer>
+</div>
+<script>
+const cv=document.getElementById("c"),g=cv.getContext("2d"),CW=1120,CH=1040,$=id=>document.getElementById(id);
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=k=>k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+const seg=(t,a,b)=>ease(clamp((t-a)/(b-a))),lerp=(a,b,k)=>a+(b-a)*k;
+
+const R=2.5,HH=6,Y0=.5,Y1=Y0+HH,PH=-.5,PV=-(R+2.2),PW=R+2.2,EXT=R+2.6,TOP=Y1+1.8,S3=Math.sqrt(3)/2;
+const yL=Y0+2,yR=Y0+5,cut=x=>yL+(x+R)/(2*R)*(yR-yL);
+const L34=Math.hypot(2*R,yR-yL),u2=[2*R/L34,(yR-yL)/L34],n2=[-(yR-yL)/L34,2*R/L34],n3=[n2[0],n2[1],0];
+const B=[],C=[],T=[];for(let i=0;i<6;i++){const a=i*Math.PI/3,x=R*Math.cos(a),z=R*Math.sin(a);B.push([x,Y0,z]);C.push([x,cut(x),z]);T.push([x,Y1,z])}
+const Q0=[n2[0]*1.5,(yL+yR)/2+n2[1]*1.5];
+const p4=(s,d,a)=>[Q0[0]+u2[0]*s+n2[0]*Math.sin(a)*d,Q0[1]+u2[1]*s+n2[1]*Math.sin(a)*d,PV+Math.cos(a)*d];
+const toP4=(c,a)=>p4((c[0]-Q0[0])*u2[0]+(c[1]-Q0[1])*u2[1],c[2]-PV,a);
+const unH=(p,a)=>{const vy=p[1]-PH,vz=p[2]-PV;return[p[0],PH+Math.cos(a)*vy-Math.sin(a)*vz,PV+Math.sin(a)*vy+Math.cos(a)*vz]};
+const unW=(p,a)=>{const vx=p[0]-PW,vz=p[2]-PV;return[PW+Math.cos(a)*vx+Math.sin(a)*vz,p[1],PV-Math.sin(a)*vx+Math.cos(a)*vz]};
+const fr=p=>[p[0],p[1],PV],tp=p=>[p[0],PH,p[2]],sd=p=>[PW,p[1],p[2]];
+
+let cam={yaw:.62,pitch:.42,cx:0,cy:3.5,cz:0,s:100};
+function P([x,y,z]){x-=cam.cx;y-=cam.cy;z-=cam.cz;const c=Math.cos(cam.yaw),s=Math.sin(cam.yaw);const x1=x*c+z*s,z1=-x*s+z*c;const cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);return[CW/2+x1*cam.s,CH/2-(y*cp-z1*sp)*cam.s]}
+function path(pts){g.beginPath();pts.forEach((p,i)=>{const q=P(p);i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])});g.closePath()}
+function poly(pts,fill,stroke,lw,dash){path(pts);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||2;g.setLineDash(dash||[]);g.lineJoin="round";g.stroke();g.setLineDash([])}}
+function line(a,b,col,lw,dash,k=1){const p=P(a),q=P(b);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(lerp(p[0],q[0],k),lerp(p[1],q[1],k));g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.lineCap="round";g.stroke();g.setLineDash([])}
+function hatch(pts,col,alpha=1){g.save();g.globalAlpha*=alpha;path(pts);g.clip();const sp=pts.map(P),xs=sp.map(p=>p[0]),ys=sp.map(p=>p[1]);const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  g.strokeStyle=col;g.lineWidth=2;g.beginPath();for(let k=x0-(y1-y0);k<x1;k+=11){g.moveTo(k,y1);g.lineTo(k+(y1-y0),y0)}g.stroke();g.restore()}
+function label(p,txt,col,size=28,dx=0,dy=0,box){const q=P(p);g.font=`800 ${size}px Inter,system-ui,sans-serif`;g.textAlign="center";g.textBaseline="middle";
+  if(box){const w=g.measureText(txt).width+12;g.fillStyle="rgba(255,255,255,.9)";g.fillRect(q[0]+dx-w/2,q[1]+dy-size*.7,w,size*1.4)}g.fillStyle=col;g.fillText(txt,q[0]+dx,q[1]+dy)}
+const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+const CV=[79,107,255],CHc=[16,185,129],CWc=[236,72,153],C4=[234,88,12],PU=[124,58,237];
+function vis(n){const cy=Math.cos(cam.yaw),sy=Math.sin(cam.yaw),cp=Math.cos(cam.pitch),sp=Math.sin(cam.pitch);return n[1]*sp+(-n[0]*sy+n[2]*cy)*cp>.001}
+function solid(faces,alpha,off=[0,0,0]){const mv=p=>[p[0]+off[0],p[1]+off[1],p[2]+off[2]];g.save();g.globalAlpha=alpha;
+  faces.filter(f=>!vis(f.n)).forEach(f=>poly(f.pts.map(mv),null,"rgba(31,42,68,.35)",2,[10,8]));
+  faces.filter(f=>vis(f.n)).forEach(f=>{const L=.62+.38*clamp(-f.n[0]*.35+f.n[1]*.75+f.n[2]*.55,-1,1),c=f.c;poly(f.pts.map(mv),`rgba(${c[0]*L|0},${c[1]*L|0},${c[2]*L|0},.86)`,"#1f2a44",2.6);if(f.h)hatch(f.pts.map(mv),"rgba(255,255,255,.55)")});
+  g.restore()}
+const ORG=[245,158,11],BLU=[59,130,246],VIO=[139,92,246];
+const lowF=[{pts:[...B].reverse(),n:[0,-1,0],c:ORG},{pts:C,n:n3,c:VIO,h:1}];
+const topF=[{pts:T,n:[0,1,0],c:ORG},{pts:[...C].reverse(),n:[-n3[0],-n3[1],0],c:VIO}];
+for(let i=0;i<6;i++){const j=(i+1)%6,a=(i+.5)*Math.PI/3,n=[Math.cos(a),0,Math.sin(a)];lowF.push({pts:[B[i],B[j],C[j],C[i]],n,c:BLU});topF.push({pts:[C[i],C[j],T[j],T[i]],n,c:BLU})}
+
+const frontL=[[[-R,Y0],[R,Y0]],[[R,Y0],[R,yR]],[[-R,Y0],[-R,yL]],[[-R/2,Y0],[-R/2,cut(-R/2)]],[[R/2,Y0],[R/2,cut(R/2)]]].map(s=>s.map(([x,y])=>[x,y,PV]));
+const betaF=[[-R,yL,PV],[R,yR,PV]];
+const sideOut=[[Y0,-R*S3],[Y0,R*S3],[cut(R/2),R*S3],[yR,0],[cut(R/2),-R*S3]].map(([y,z])=>[PW,y,z]);
+const sideSec=[C[0],C[1],C[2],C[3],C[4],C[5]].map(sd);
+function drawSeq(L,tf,col,k,lw=4){const n=L.length;L.forEach((s,i)=>{const kk=clamp(k*n-i);if(kk>0)line(tf(s[0]),tf(s[1]),col,lw,null,kk)})}
+const ring=pts=>pts.map((p,i)=>[p,pts[(i+1)%pts.length]]);
+
+function planeQ(w,a){if(w==="V")return[[-EXT,PH,PV],[PW,PH,PV],[PW,TOP,PV],[-EXT,TOP,PV]];
+  if(w==="H")return[[-EXT,PH,PV],[PW,PH,PV],[PW,PH,EXT],[-EXT,PH,EXT]].map(p=>unH(p,a));
+  if(w==="W")return[[PW,PH,PV],[PW,PH,EXT],[PW,TOP,EXT],[PW,TOP,PV]].map(p=>unW(p,a));
+  return[[-4.2,0],[4.2,0],[4.2,8],[-4.2,8]].map(([s,d])=>p4(s,d,a))}
+function fitBox(x0,x1,y0,y1){return{cx:(x0+x1)/2,cy:(y0+y1)/2,s:Math.min(CW/(x1-x0),CH/(y1-y0))*.94}}
+const dmax=EXT-PV;
+const allQ=[...planeQ("V",0),...planeQ("H",Math.PI/2),...planeQ("W",Math.PI/2),...planeQ("4",Math.PI/2)];
+const FIT1=fitBox(Math.min(...allQ.map(p=>p[0])),Math.max(...allQ.map(p=>p[0]))+.2,Math.min(...allQ.map(p=>p[1])),Math.max(...allQ.map(p=>p[1])));
+const FIT2=fitBox(-EXT-.3,PW+.6,PH-dmax-.3,TOP+.3);
+
+const TOTAL=51;
+function render(t){
+  g.clearRect(0,0,CW,CH);
+  const kIn=seg(t,13.5,15.5),kUn=seg(t,26,30),kF2=seg(t,36,37.5),orbit=0;
+  const s0=CH/10.5,s1=CH/19,s1b=CH/22;
+  const s3d=lerp(lerp(s0,s1,kIn),s1b,seg(t,21,22.5));
+  cam.yaw=lerp(lerp(.62+orbit,.7,kIn),0,kUn)+dYaw*(1-kUn);cam.pitch=clamp(lerp(lerp(.4,.34,kIn),0,kUn)+dPitch*(1-kUn),-.3,1.35);
+  cam.cx=lerp(lerp(lerp(0,.2,kIn),-.6,seg(t,21,22.5)),lerp(FIT1.cx,FIT2.cx,kF2),kUn);
+  cam.cy=lerp(lerp(lerp(Y0+3,3.4,kIn),4.6,seg(t,21,22.5)),lerp(FIT1.cy,FIT2.cy,kF2),kUn);cam.cz=0;
+  cam.s=lerp(s3d,lerp(FIT1.s,FIT2.s,kF2),kUn)*zoom;
+  const ua=kUn*Math.PI/2,dimOther=1-.85*kF2;
+  const pa=seg(t,13.5,15);
+  if(pa>0){g.save();g.globalAlpha=pa;
+    poly(planeQ("H",ua),rgba(CHc,.09),rgba(CHc,.7),2);poly(planeQ("V",0),rgba(CV,.07),rgba(CV,.7),2);
+    g.globalAlpha=pa*dimOther;poly(planeQ("W",ua),rgba(CWc,.07),rgba(CWc,.7),2);g.globalAlpha=pa;
+    label([-EXT+.7,TOP-.6,PV],"П2",rgba(CV,1),30);label(unH([-EXT+.7,PH,EXT-.6],ua),"П1",rgba(CHc,1),30);
+    g.globalAlpha=pa*dimOther;label(unW([PW,TOP-.6,EXT-.7],ua),"П3",rgba(CWc,1),30);g.globalAlpha=pa;
+    line([-EXT,PH,PV],[PW,PH,PV],"#1f2a44",3);label([-EXT+.35,PH+.35,PV],"x",  "#1f2a44",24);g.restore()}
+  const p4a=seg(t,21,22.5)*dimOther;
+  if(p4a>0){g.save();g.globalAlpha=p4a;poly(planeQ("4",ua),rgba(C4,.08),rgba(C4,.75),2);
+    line(p4(-4.2,0,ua),p4(4.2,0,ua),rgba(C4,1),3);label(p4(-3.7,.5,ua),"x1",rgba(C4,1),26);label(p4(3.4,7.3,ua),"П4",rgba(C4,1),30);g.restore()}
+  const kV=seg(t,15.8,16.8),kH=seg(t,17.8,18.8),kW=seg(t,19.8,20.8);
+  if(kV>0){drawSeq(frontL,p=>p,rgba(CV,1),kV);line(betaF[0],betaF[1],rgba(PU,1),5.5,null,kV);if(kV>.95)label([R+.2,yR+.55,PV],"β''",rgba(PU,1),26,0,0,1)}
+  if(kH>0){g.save();g.globalAlpha=1;const hx=C.map(tp).map(p=>unH(p,ua));hatch(hx,rgba(PU,.6),kH*(1-.85*seg(t,41,43)));drawSeq(ring(B.map(tp)),p=>unH(p,ua),rgba(CHc,1),kH);if(kH>.95)label(unH([0,PH,0],ua),"β'",rgba(PU,1),26,0,0,1);g.restore()}
+  if(kW>0){g.save();g.globalAlpha=dimOther;hatch(sideSec.map(p=>unW(p,ua)),rgba(PU,.6),kW);drawSeq(ring(sideOut),p=>unW(p,ua),rgba(CWc,1),kW);drawSeq(ring(sideSec),p=>unW(p,ua),rgba(PU,1),kW,3);line(unW([PW,Y0,0],ua),unW([PW,yL,0],ua),rgba(CWc,1),4,null,kW);
+    if(kW>.95)label(unW([PW,(yL+yR)/2,0],ua),"β'''",rgba(PU,1),24,0,0,1);g.restore()}
+  const k4=seg(t,23.8,25);
+  if(k4>0){g.save();g.globalAlpha=dimOther;const q=C.map(c=>toP4(c,ua));hatch(q,rgba(C4,.55),k4);drawSeq(ring(q),p=>p,rgba(C4,1),k4,4.5);if(k4>.95)label(p4(0,4.7,ua),"βIV",rgba(C4,1),28,0,0,1);g.restore()}
+  const kL=seg(t,30,32.5);
+  if(kL>0){const col="rgba(31,42,68,.42)",d=[7,7],F=Math.PI/2;g.save();
+    [-R,-R/2,R/2,R].forEach(x=>line([x,Y0,PV],unH([x,PH,Math.abs(x)===R?0:-R*S3],F),col,1.6,d,kL));
+    g.globalAlpha=dimOther;
+    [Y0,yL,yR].forEach(y=>line([R,y,PV],unW([PW,y,-R*S3],F),col,1.6,d,kL));
+    line([PW,PH,PV],[PW+dmax,PH-dmax,PV],"rgba(31,42,68,.5)",2,null,kL);
+    C.forEach(c=>line(fr(c),toP4(c,F),rgba(C4,.55),1.6,d,kL));
+    g.restore()}
+  const kR=seg(t,37.5,41),kRL=seg(t,41,43.3),kRP=seg(t,43.5,45);
+  if(kR>0){const A=[-R,yL],th0=Math.atan2(yR-yL,2*R),th=th0*(1-kR);
+    g.save();const q=P([A[0],A[1],PV]);g.beginPath();g.arc(q[0],q[1],8,0,7);g.fillStyle=rgba(PU,1);g.fill();label([A[0],A[1],PV],"i",rgba(PU,1),26,-22,14);
+    const pts=C.map(c=>{const r=Math.hypot(c[0]-A[0],c[1]-A[1]);return{c,r}});
+    pts.forEach(({r})=>{if(r<.01)return;g.beginPath();g.setLineDash([6,6]);g.strokeStyle=rgba(PU,.6);g.lineWidth=1.6;const sc=cam.s;g.arc(q[0],q[1],r*sc,-th0,-th,false);g.stroke();g.setLineDash([])});
+    const rx=Math.cos(th),ry=Math.sin(th),Lb=Math.hypot(2*R,yR-yL);
+    line([A[0],A[1],PV],[A[0]+Lb*rx,A[1]+Lb*ry,PV],rgba(PU,1),5);
+    if(kR>.95)label([A[0]+Lb+.2,A[1]-.55,PV],"β1''",rgba(PU,1),26,0,0,1);
+    const tops=pts.map(({c,r})=>{const y=PH-(c[2]-PV);return{from:[c[0],y,PV],to:[A[0]+r,y,PV],up:[A[0]+r,A[1],PV]}});
+    if(kRL>0)tops.forEach(o=>{line(o.up,o.to,"rgba(31,42,68,.45)",1.6,[7,7],kRL);line(o.from,o.to,"rgba(31,42,68,.45)",1.6,[7,7],kRL)});
+    if(kRP>0){const pg=tops.map(o=>o.to);g.save();g.globalAlpha=kRP;poly(pg,rgba(PU,.18),null);g.restore();hatch(pg,rgba(PU,.75),kRP);drawSeq(ring(pg),p=>p,rgba(PU,1),kRP,5);if(kRP>.95)label([A[0]+Lb/2,PH-dmax+1.1,PV],"β1' — бодит хэмжээ",rgba(PU,1),24,0,0,1)}
+    g.restore()}
+  const grow=seg(t,0,1.8),fadeP=1-seg(t,25,26.2);
+  if(fadeP>0){
+    g.save();g.globalAlpha=fadeP;
+    const low=[...B,...C],ray=(k,pts,tf,col)=>{if(k>0)pts.forEach(p=>line(p,tf(p),col,1.4,[6,7],k))};
+    if(t>=15&&t<17)ray(seg(t,15,15.8),low,fr,rgba(CV,.7));
+    if(t>=17&&t<19)ray(seg(t,17,17.8),low,tp,rgba(CHc,.8));
+    if(t>=19&&t<21)ray(seg(t,19,19.8),low,sd,rgba(CWc,.8));
+    if(t>=23&&t<26)ray(seg(t,23,23.8),C,c=>toP4(c,0),rgba(C4,.85));
+    g.restore();
+    const sy=grow;
+    if(t<2){const sc=p=>[p[0],Y0+(p[1]-Y0)*sy,p[2]];solid([...lowF,...topF].map(f=>({...f,h:0,pts:f.pts.map(sc)})).filter(f=>f.c!==VIO),1)}
+    else{
+      solid(lowF.map(f=>({...f,h:f.h&&t>5.5?1:0})),fadeP);
+      const lift=seg(t,7.5,9.3),ta=1-lift;
+      if(ta>0)solid(topF,ta*fadeP,[n3[0]*lift*3,n3[1]*lift*3,0]);
+      const ba=seg(t,3.5,5)*(1-seg(t,7.5,8.5));
+      if(ba>0){g.save();g.globalAlpha=ba;poly([[-R-1.8,cut(-R-1.8),-R-1.4],[R+1.8,cut(R+1.8),-R-1.4],[R+1.8,cut(R+1.8),R+1.4],[-R-1.8,cut(-R-1.8),R+1.4]],rgba(PU,.18),rgba(PU,.8),2.5);
+        label([R+1.4,cut(R+1.8)+.5,R+1.2],"β",rgba(PU,1),34);g.restore()}
+      const sa=seg(t,5.5,6.5)*(1-seg(t,7.5,8));
+      if(sa>0){g.save();g.globalAlpha=sa;poly(C,rgba(PU,.35),rgba(PU,1),5);g.restore()}
+    }
+  }
+}
+
+const STEPS=[
+ {n:"1. Призм",t:2.5,chip:"ТАНИЛЦ",col:"#4f6bff",title:"Зургаан өнцөгт призм",d:"Өндөр <b>h = 6 см</b>, суурийн диаметр <b>D = 5 см</b>. Хуруугаараа чирж эргүүлээрэй.",nb:"Призмийн 3 харагдацыг өмнөх хичээлээр санаарай: П2 — тэгш өнцөгт, П1 — зургаан өнцөгт, П3 — нарийн тэгш өнцөгт."},
+ {n:"2. Огтлол",t:7.2,chip:"ОГТЛОЛ",col:"#7c3aed",title:"β хавтгай ⊥ П2",d:"β хавтгай призмийн хажуугийн <b>6 ирмэгийг</b> огтолж, огтлолд <b>зургаан өнцөгт</b> үүснэ.",nb:"<b>Дэвтэрт:</b> огтлолын өндөр — зүүн ирмэг дээр <b>2 см</b>, баруун ирмэг дээр <b>5 см</b>."},
+ {n:"3. Огтлогдсон призм",t:9.4,chip:"ҮР ДҮН",col:"#4f6bff",title:"Огтлогдсон призм",d:"Дээд хэсгийг авч хаяхад огтлогдсон призм үлдэнэ. Огтлол нь ягаан зураасаар харагдана.",nb:"Призмийг эргүүлж, огтлол аль талаас харагдаж байгааг ажигла."},
+ {n:"4. П2",t:16.95,chip:"П2 · НҮҮРНИЙ",col:"#4f6bff",title:"Нүүрний проекц",d:"Огтлол <b>β''</b> нь налуу шулуун болж харагдана.",nb:"<b>Дэвтэрт:</b> 5 см суурь зур. Зүүн ирмэг 2 см, баруун ирмэг 5 см өндөр. Үзүүрүүдийг налуу β'' шулуунаар холбо. Дотор нь захаас 1,25 см зайд 2 босоо шугам — өндөр нь 2,75 ба 4,25 см."},
+ {n:"5. П1",t:18.95,chip:"П1 · ХЭВТЭЭ",col:"#10b981",title:"Хэвтээ проекц",d:"Огтлол <b>β'</b> нь суурийн зургаан өнцөгттэй давхцана.",nb:"<b>Дэвтэрт:</b> 2,5 см радиустай тойрог зурж, 6 хуваагаад зургаан өнцөгт байгуул. Дотор нь огтлолыг налуу зураасаар тэмдэглэ."},
+ {n:"6. П3",t:20.95,chip:"П3 · ХАЖУУГИЙН",col:"#ec4899",title:"Хажуугийн проекц",d:"Огтлол <b>β'''</b> нь гажсан зургаан өнцөгт болж харагдана.",nb:"<b>Дэвтэрт:</b> өргөн 4,33 см. Хоёр захын шугам 4,25 см, голын цэг 5 см өндөр. Огтлолын доод цэгүүд: голд 2 см, хоёр захад 2,75 см."},
+ {n:"7. 1-р арга",t:25,chip:"1-Р АРГА",col:"#ea580c",title:"Проекцын хавтгай солих",d:"<b>П4 ∥ β</b>, П4 ⊥ П2. Огтлол П4 дээр <b>бодит хэмжээгээрээ</b> буунa.",nb:"Огтлолын цэгүүдээс П4 руу перпендикуляр шугам татагдаж байгааг ажигла."},
+ {n:"8. Эпюр",t:33,chip:"1-Р АРГА · ЭПЮР",col:"#ea580c",title:"βIV — бодит хэмжээ",d:"П1 доош, П3 баруун тийш, П4 нь <b>x1</b> тэнхлэгээр эргэж нэг хавтгайд буулгагдана.",nb:"<b>Дэвтэрт:</b> x1-ийг β''-тэй параллель 1,5 см зайд тат. β''-ийн цэг бүрээс x1-д перпендикуляр шугам тат. П1 дээр цэгээс x тэнхлэг хүртэлх зайг хэмжиж, x1-ээс таслан ав. Цэгүүдийг холбоход βIV гарна."},
+ {n:"9. 2-р арга",t:46,chip:"2-Р АРГА",col:"#7c3aed",title:"Эргүүлэх арга",d:"<b>i ⊥ П2</b> тэнхлэгийг тойруулан β''-г хэвтээ болтол эргүүлнэ. П1 дээр <b>β1'</b> — бодит дүрс гарна.",nb:"<b>Дэвтэрт:</b> i цэгийг β''-ийн зүүн үзүүрт ав. Циркулиар цэг бүрийг хэвтээ шулуун дээр буулга. Шинэ цэгүүдээс доош босоо, β' цэгүүдээс хэвтээ шугам тат — огтлолцол нь β1'. Хариу: <b>5,83 × 4,33 см</b>."}];
+let step=0,t=0,target=STEPS[0].t,lastNow=performance.now(),dYaw=0,dPitch=0,zoom=1;
+const stepsEl=$("steps");
+STEPS.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s.n;b.onclick=()=>go(i);stepsEl.appendChild(b)});
+function card(){const s=STEPS[step];$("card").innerHTML=`<span class="chip" style="background:${s.col}">${s.chip}</span><div class="ct">${s.title}</div><div class="cd">${s.d}</div><div class="nb">✏️ ${s.nb}</div>`;
+  [...stepsEl.children].forEach((b,i)=>{b.className=i===step?"on":i<step?"done":""});
+  const sb=stepsEl.children[step];stepsEl.scrollTo({left:sb.offsetLeft-stepsEl.clientWidth/2+sb.offsetWidth/2,behavior:"smooth"});
+  $("prev").disabled=step===0;$("next").textContent=step===STEPS.length-1?"↺ Эхнээс":"Дараах →"}
+function go(i){if(i>0)$("hint").style.opacity=0;if(i<step&&i<2)t=Math.min(t,STEPS[i].t);step=i;target=STEPS[i].t;card()}
+$("next").onclick=()=>go(step===STEPS.length-1?0:step+1);$("prev").onclick=()=>go(Math.max(0,step-1));
+$("zin").onclick=()=>zoom=Math.min(2.5,zoom*1.2);$("zout").onclick=()=>zoom=Math.max(.5,zoom/1.2);
+let drag=null;
+cv.addEventListener("pointerdown",e=>{drag=[e.clientX,e.clientY];cv.setPointerCapture(e.pointerId);$("hint").style.opacity=0});
+cv.addEventListener("pointermove",e=>{if(!drag)return;dYaw+=(e.clientX-drag[0])*.008;dPitch+=(e.clientY-drag[1])*.006;drag=[e.clientX,e.clientY]});
+cv.addEventListener("pointerup",()=>drag=null);
+cv.addEventListener("dblclick",()=>{dYaw=0;dPitch=0;zoom=1});
+function wm(){g.save();g.setTransform(1,0,0,1,0,0);g.font="700 26px Inter,system-ui,sans-serif";g.fillStyle="rgba(31,42,68,.07)";g.textAlign="center";g.translate(CW/2,CH/2);g.rotate(-Math.PI/7);
+  for(let y=-700;y<=700;y+=170)for(let x=-900;x<=900;x+=420)g.fillText("© Д.Гэсэртуяа",x+(y/170%2?210:0),y);
+  g.restore();g.save();g.font="700 24px Inter,system-ui,sans-serif";g.fillStyle="rgba(31,42,68,.45)";g.textAlign="left";g.fillText("© Д.Гэсэртуяа · Зураг зүй",18,CH-18);g.restore()}
+function loop(now){const dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;
+  if(t<target)t=Math.min(target,t+dt*2.6);else if(t>target)t=Math.max(target,t-dt*8);
+  render(t);wm();requestAnimationFrame(loop)}
+card();requestAnimationFrame(loop);
+["contextmenu","copy","cut","dragstart","selectstart"].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+document.addEventListener("keydown",e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&["s","u","c","p","a"].includes(k)||k==="f12")e.preventDefault()});
+</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
