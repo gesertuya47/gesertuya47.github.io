@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="only light"><meta name="theme-color" content="#fdf8ea"><meta name="author" content="Д.Гэсэртуяа"><title>Хэмнэлээр зурцгаая</title>
+<meta name="description" content="Дүрслэх урлаг, хөгжмийн хосолсон хичээл: дүрсийг нотны хэмнэлээр ташиж, зурж сурна.">
+<style>
+:root{color-scheme:only light;--ink:#22383f;--soft:#5d7075;--line:#e0dfcf;--green:#3f8f69;--c:#3f8f69}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#fdf8ea;color:var(--ink);font:17px/1.5 "Trebuchet MS","Noto Sans",system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.banner{text-align:center;font-weight:700;font-size:14px;padding:9px 12px;background:#fff;border-bottom:2px dashed #e3d7b4;color:#6b4a2c}
+main{max-width:760px;margin:auto;padding:18px 16px 30px}
+h1{margin:0;font-size:clamp(28px,7vw,40px);line-height:1.15}
+h2{font-size:21px;margin:0 0 6px}
+p{margin:0 0 12px}.soft{color:var(--soft);font-size:15px}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+button{font:inherit;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:14px;min-height:48px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #d68d00;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+nav button[aria-selected=true],.main{background:var(--green);border-color:var(--green);color:#fff}
+.vids{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+figure{margin:0}figure .v{position:relative}video{width:100%;aspect-ratio:9/16;border-radius:16px;border:2px solid var(--line);background:#fdf8ea;display:block}
+.v span{position:absolute;right:10px;top:8px;font-size:11px;opacity:.55;pointer-events:none}
+figcaption{font-weight:700;padding:8px 2px;line-height:1.35}figcaption small{display:block;font-weight:400;color:var(--soft)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.cards button{padding:6px 4px;min-width:0}.cards button[aria-pressed=true]{border-color:var(--c);background:#fff;box-shadow:0 0 0 2px var(--c)}
+.cards svg{display:block;margin:auto;max-width:100%}.cards .s{width:54px;height:54px}.cards .n{width:100%;height:34px}
+.stage{background:#fff;border:3px solid var(--c);border-radius:20px;padding:12px;text-align:center;margin-bottom:12px}
+.stage .s{width:min(150px,42vw);height:auto}.stage .n{width:100%;max-width:420px;height:auto;display:block;margin:auto}
+.stage b{display:block;font-size:20px}
+.msg{min-height:30px;font-weight:700;margin:4px 0 0}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.row>*{flex:1 1 130px}
+#tap{width:100%;min-height:96px;font-size:23px;background:var(--c);border-color:var(--c);color:#fff;border-radius:24px;touch-action:none}
+#tap.on{transform:scale(.97);filter:brightness(.9)}
+.legend{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-size:14px;line-height:1.3;margin:0 0 16px}.legend svg{height:44px;display:block;margin:auto}
+.box{border-top:2px dashed #e3d7b4;margin-top:20px;padding-top:16px}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.slots div{height:74px;border:2px dashed #cfcab0;border-radius:14px;display:grid;place-items:center;background:#fffdf6}.slots svg{width:52px;height:52px}.slots .now{border:3px solid var(--green)}
+canvas{width:100%;aspect-ratio:1;background:#fff;border:3px solid var(--line);border-radius:18px;touch-action:none;display:block}
+.cols{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}.cols button{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #c9c6b3}.cols button[aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+footer{text-align:center;font-size:13px;color:var(--soft);padding:16px}
+.wm{position:fixed;inset:0;pointer-events:none;opacity:.045;overflow:hidden;z-index:9}.wm span{position:absolute;transform:rotate(-25deg);font-weight:700;font-size:22px;white-space:nowrap}
+@media(max-width:420px){.vids{gap:10px}nav button{font-size:15px;padding:6px}}
+</style></head><body>
+<div class="banner">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<main>
+<h1>Хэмнэлээр зурцгаая</h1>
+<p class="soft">Дүрслэх урлаг × Хөгжим · хосолсон хичээл</p>
+<nav role="tablist"><button role="tab" data-p="p1" aria-selected="true">1. Үз</button><button role="tab" data-p="p2" aria-selected="false">2. Таш</button><button role="tab" data-p="p3" aria-selected="false">3. Зур</button></nav>
+
+<section id="p1">
+<div class="vids">
+<figure><div class="v"><video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="video/zurgiin-hicheel-duu.jpg" src="video/zurgiin-hicheel-duu.mp4"></video><span>Д.Гэсэртуяа</span></div><figcaption>Дуугаа дагаад зурцгаая<small>Дүрсийг агаарт эсвэл дэвтэртээ зур.</small></figcaption></figure>
+<figure><div class="v"><video controls playsinline preload="none" controlslist="nodownload" disablepictureinpicture poster="video/zurgiin-hicheel-notnii-hemnel.jpg" src="video/zurgiin-hicheel-notnii-hemnel.mp4"></video><span>Д.Гэсэртуяа</span></div><figcaption>Нотны хэмнэлийг дагаад зуръя<small>Бөмбөлөг нот дээр очиход алга таш.</small></figcaption></figure>
+</div>
+<button class="main" style="width:100%" data-go="p2">Одоо өөрөө ташиж үзье</button>
+</section>
+
+<section id="p2" hidden>
+<p>Дүрсээ сонго. Эхлээд сонс, дараа нь өөрөө таш.</p>
+<div class="cards" id="cards"></div>
+<div class="stage" id="stage"><div id="shape"></div><b id="name"></b><div id="notes"></div><p class="msg" id="msg" aria-live="polite"></p></div>
+<div class="row"><button id="listen">Сонсох</button><button id="try" class="main">Ташиж эхлэх</button><button id="speed" aria-pressed="false">Хурд: энгийн</button></div>
+<button id="tap">АЛГА ТАШ</button>
+<div class="box"><h2>Нот хэр удаан үргэлжилдэг вэ?</h2><p class="soft">Дүрс бүрийн нотуудыг нэмбэл яг 2 цохилт болно.</p><div class="legend" id="legend"></div></div>
+<div class="box"><h2>Өөрийн хэмнэлээ зохио</h2><p class="soft">Дээрх картаас сонгоод «Нэмэх» дар. Дөрвөн дүрс багтана.</p><div class="slots" id="slots"></div><div class="row"><button id="add">Нэмэх</button><button id="playSeq" class="main">Тоглуулах</button><button id="clearSeq">Арилгах</button></div></div>
+</section>
+
+<section id="p3" hidden>
+<p>Дүрсээ сонгоод хэмнэлийг нь сонсонгоо зур. Дараа нь өөрийнхөө зургийг бүтээ.</p>
+<div class="cards" id="cards3"></div>
+<canvas id="cv" width="900" height="900" aria-label="Зургийн талбай"></canvas>
+<div class="cols" id="cols"></div>
+<div class="row"><button id="beat" class="main">Хэмнэлтэй зурах</button><button id="guide" aria-pressed="true">Загвар: харагдана</button><button id="undo">Буцаах</button><button id="wipe">Шинэ хуудас</button><button id="save">Зургаа хадгалах</button></div>
+</section>
+</main>
+<footer>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</footer>
+<div class="wm" id="wm"></div>
+<script>
+const $=id=>document.getElementById(id);
+// d: 2 цохилт дахь нотын үргэлжлэх хугацаа
+const F=[
+{n:'НАР',c:'#d99a00',d:[1,1],p:['M50 30a20 20 0 1 1-.1 0','M50 10v10M78 22l-7 7M90 50H80M78 78l-7-7M50 90V80M22 78l7-7M10 50h10M22 22l7 7']},
+{n:'УУЛ',c:'#3f97cc',d:[.5,.5,1],p:['M10 78L38 30L52 52L66 20L92 78Z']},
+{n:'ҮҮЛ',c:'#6aa5d8',d:[.5,.5,.5,.5],p:['M24 70C6 70 6 46 24 46C26 24 54 20 60 38C72 32 82 40 80 48C96 50 94 70 80 70Z']},
+{n:'МОД',c:'#3f9a6c',d:[1,.5,.5],p:['M50 10L28 38H38L20 64H43V90H57V64H80L62 38H72Z']},
+{n:'ЦЭЦЭГ',c:'#d9739c',d:[2],p:['M50 32a8 8 0 1 1-.1 0','M50 32C38 24 42 8 50 8C58 8 62 24 50 32M58 38C62 24 78 26 80 34C82 42 68 48 58 42M55 47C68 50 70 64 62 67C54 70 46 58 50 48M45 47C46 58 38 68 30 63C22 58 34 48 43 44M42 40C30 46 18 40 20 32C22 24 38 26 42 36','M50 56V94M50 82C62 82 68 76 70 70M50 88C38 88 32 82 30 76']},
+{n:'ГЭР',c:'#dd6f3c',d:[1.5,.5],p:['M8 50L50 14L92 50','M20 42V88H80V42','M42 88V62H60V88','M27 56H36V68H27Z']}];
+const svgShape=(f,cls='s')=>`<svg class="${cls}" viewBox="0 0 100 100" fill="none" stroke="${f.c}" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="50" cy="50" r="49" fill="${f.c}" fill-opacity=".13" stroke="none"/>${f.p.map(p=>`<path pathLength="1" d="${p}"/>`).join('')}</svg>`;
+const onsets=d=>{let t=0;return d.map(x=>{const o=t;t+=x;return o})};
+const X=t=>32+t*78;
+function svgNotes(d,cls='n',vb='0 0 200 74'){const o=onsets(d);let s='';
+ d.forEach((v,i)=>{const x=X(o[i]);let g=`<ellipse cx="${x}" cy="58" rx="8.5" ry="6" transform="rotate(-18 ${x} 58)" ${v===2?'fill="#fff" stroke="currentColor" stroke-width="3"':'fill="currentColor"'}/><path d="M${x+8} 56V22" stroke="currentColor" stroke-width="3"/>`;
+  if(v===1.5)g+=`<circle cx="${x+17}" cy="58" r="3" fill="currentColor"/>`;
+  if(v===.5){const first=o[i]%1===0&&d[i+1]===.5,second=o[i]%1!==0&&d[i-1]===.5;if(first)g+=`<path d="M${x+6.5} 23H${x+48.5}" stroke="currentColor" stroke-width="6"/>`;else if(!second)g+=`<path d="M${x+8} 23c2 9 13 10 9 22" fill="none" stroke="currentColor" stroke-width="3"/>`}
+  s+=`<g data-i="${i}" color="#22383f">${g}</g>`});
+ return `<svg class="${cls}" viewBox="${vb}" aria-hidden="true">${s}<circle class="ball" r="6" cx="-20" cy="10" fill="#e2574c"/></svg>`}
+let cur=0,seq=[],slow=false,run=null;
+const names=['Дөрөвний нот','Наймны нот','Хагас нот','Цэгтэй дөрөвний нот'],len=['1 цохилт','½ цохилт','2 цохилт','1½ цохилт'];
+$('legend').innerHTML=[1,.5,2,1.5].map((v,i)=>`<div>${svgNotes([v],'', '14 14 50 56')}<b>${names[i]}</b><br>${len[i]}</div>`).join('');
+function cards(){for(const id of['cards','cards3']){$(id).innerHTML=F.map((f,i)=>`<button style="--c:${f.c}" data-i="${i}" aria-pressed="${i===cur}">${svgShape(f)}${f.n}${id==='cards'?svgNotes(f.d):''}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;stop();cur=+b.dataset.i;cards();show(cur);redraw()}}}
+function show(i){const f=F[i];$('stage').style.setProperty('--c',f.c);$('tap').style.setProperty('--c',f.c);$('shape').innerHTML=svgShape(f);$('name').textContent=f.n;$('notes').innerHTML=svgNotes(f.d)}
+function say(t){$('msg').textContent=t}
+function slots(now=-1){$('slots').innerHTML=[0,1,2,3].map(k=>`<div class="${k===now?'now':''}">${seq[k]!=null?svgShape(F[seq[k]]):''}</div>`).join('')}
+// дуу
+let ac,noise;
+function audio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();noise=ac.createBuffer(1,ac.sampleRate*.12,ac.sampleRate);const a=noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*Math.exp(-i/(ac.sampleRate*.018))}return ac.resume()}
+function clap(t,bag){const s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noise;b.type='bandpass';b.frequency.value=1500;b.Q.value=.8;g.gain.value=1.6;s.connect(b).connect(g).connect(ac.destination);s.start(t);bag&&bag.push(s)}
+function tick(t,hi,bag){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=hi?1100:800;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.07);bag.push(o)}
+function stop(){if(run){cancelAnimationFrame(run.raf);run.bag.forEach(s=>{try{s.stop()}catch(e){}});const r=run;run=null;r.onstop&&r.onstop()}['listen','playSeq'].forEach(i=>$(i).disabled=false);$('try').textContent='Ташиж эхлэх';$('beat').textContent='Хэмнэлтэй зурах'}
+// list: дүрсний дараалал; count: тооллын цохилт; claps: хэмнэлийг дуугаргах эсэх
+async function play(list,{count=0,claps=true,onframe,onend,onstop}={}){stop();const me=run={bag:[],raf:0,onstop};await audio();if(run!==me)return;const beat=slow?1:.75,t0=ac.currentTime+.15+count*beat;me.t0=t0;me.beat=beat;me.taps=[];
+ for(let k=-count;k<list.length*2;k++)tick(t0+k*beat,k%2===0,me.bag);
+ if(claps)list.forEach((f,m)=>onsets(F[f].d).forEach(o=>clap(t0+(m*2+o)*beat,me.bag)));
+ (function fr(){if(run!==me)return;const b=(ac.currentTime-t0)/beat;if(b>=list.length*2+.25){stop();onend&&onend(me);return}onframe&&onframe(b);me.raf=requestAnimationFrame(fr)})()}
+let shown=-1;
+function anim(b,list){if(b<0)return;const m=Math.min(list.length-1,Math.floor(b/2));if(shown!==m){shown=m;show(list[m])}const q=Math.min(2,b-m*2),f=F[list[m]],o=onsets(f.d);
+ const ps=$('shape').querySelectorAll('path');ps.forEach((p,i)=>{const k=Math.max(0,Math.min(1,q/2*ps.length-i));p.style.strokeDasharray='1 2';p.style.strokeDashoffset=1-k;p.style.opacity=k?1:0});
+ let i=0;o.forEach((x,j)=>{if(q>=x)i=j});$('notes').querySelectorAll('g').forEach((g,j)=>g.style.color=j===i?f.c:'#22383f');
+ const a=o[i],e=a+f.d[i],r=Math.min(1,(q-a)/(e-a)),x1=X(a)+8,x2=X(e)+8,ball=$('notes').querySelector('.ball');ball.setAttribute('cx',x1+(x2-x1)*r);ball.setAttribute('cy',14-Math.sin(r*Math.PI)*8)}
+$('listen').onclick=()=>{const l=[cur,cur];shown=-1;say('Сонсоорой…');play(l,{count:2,onframe:b=>anim(b,l),onend:()=>{show(cur);say('Одоо өөрөө ташаарай.')}})};
+$('try').onclick=()=>{if(run){stop();show(cur);say('Зогсоолоо.');return}const l=[cur,cur];shown=-1;say('Бэлтгэ…');play(l,{count:4,claps:false,onframe:b=>{if(b<0)say(['1','2','1','2'][Math.max(0,Math.min(3,Math.floor(b+4)))]+' …');else{say('Таш!');anim(b,l)}},onend:judge});$('try').textContent='Зогсоох'};
+function score(exp,taps){ // утасны дууны хоцролтыг дундаж зөрүүгээр засна
+ const near=exp.map(e=>taps.map(t=>t-e).sort((a,b)=>Math.abs(a)-Math.abs(b))[0]).filter(x=>x!=null&&Math.abs(x)<.3).sort((a,b)=>a-b);
+ const off=near.length?Math.max(-.12,Math.min(.18,near[near.length>>1])):0,used=new Set();let hit=0;
+ exp.forEach(e=>{let bi=-1,bd=.17;taps.forEach((t,i)=>{const d=Math.abs(t-off-e);if(!used.has(i)&&d<bd){bd=d;bi=i}});if(bi>=0){used.add(bi);hit++}});
+ return{hit,extra:taps.length-used.size,total:exp.length}}
+function judge(r){show(cur);const f=F[cur],exp=[0,1].flatMap(m=>onsets(f.d).map(o=>(m*2+o)*r.beat));const s=score(exp,r.taps);
+ if(!r.taps.length){say('Доорх том товчийг нот бүр дээр дараарай.');return}
+ const v=(s.hit-s.extra*.5)/s.total,st=v>=.9?3:v>=.6?2:1;
+ say('★'.repeat(st)+'☆'.repeat(3-st)+'  '+s.total+' нотоос '+s.hit+' зөв. '+(st===3?'Мундаг байлаа!':s.extra>1?'Илүү ташилт '+s.extra+' байна. Нотоо тоолоорой.':'Дахиад нэг сонсоод үзээрэй.'))}
+async function tap(e){if(e){e.preventDefault()}$('tap').classList.add('on');setTimeout(()=>$('tap').classList.remove('on'),90);const t=run&&run.taps&&ac?ac.currentTime-run.t0:null;if(t!=null&&t>-.3)run.taps.push(t);if(!ac||ac.state!=='running')await audio();clap(ac.currentTime)}
+$('tap').addEventListener('pointerdown',tap);
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&!$('p2').hidden&&!e.repeat){if(run||document.activeElement===$('tap')){tap(e)}}});
+$('speed').onclick=()=>{stop();slow=!slow;$('speed').textContent='Хурд: '+(slow?'удаан':'энгийн');$('speed').setAttribute('aria-pressed',slow)};
+$('add').onclick=()=>{if(seq.length<4){seq.push(cur);slots()}else say('Дөрвөн дүрс дүүрсэн байна.')};
+$('clearSeq').onclick=()=>{stop();seq=[];slots()};
+$('playSeq').onclick=()=>{if(!seq.length)seq=[0,1,2,3];slots();const l=[...seq];shown=-1;say('Өөрийн хэмнэл');let last=-1;$('stage').scrollIntoView({behavior:'smooth',block:'center'});play(l,{count:2,onframe:b=>{anim(b,l);const m=Math.floor(b/2);if(b>=0&&m!==last&&m<l.length){last=m;slots(m)}},onstop:()=>slots(),onend:()=>{show(cur);say('Сайхан хэмнэл боллоо!')}})};
+// зурах
+const cv=$('cv'),cx=cv.getContext('2d');let strokes=[],pen='#22383f',guide=true,active=null;
+const C=['#22383f','#d99a00','#3f97cc','#3f9a6c','#d9739c','#dd6f3c','#c0392b','#7a5ab8'];
+$('cols').innerHTML=C.map((c,i)=>`<button style="background:${c}" data-c="${c}" aria-label="Өнгө ${i+1}" aria-pressed="${!i}"></button>`).join('');
+$('cols').onclick=e=>{const b=e.target.closest('button');if(!b)return;pen=b.dataset.c;$('cols').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};
+function redraw(g=guide){cx.fillStyle='#fff';cx.fillRect(0,0,900,900);cx.lineCap=cx.lineJoin='round';
+ if(g){cx.save();cx.translate(90,90);cx.scale(7.2,7.2);cx.strokeStyle='#c4c8bf';cx.lineWidth=1;cx.setLineDash([2.2,2.4]);F[cur].p.forEach(p=>cx.stroke(new Path2D(p)));cx.restore()}
+ strokes.forEach(s=>{cx.strokeStyle=cx.fillStyle=s.c;cx.lineWidth=14;cx.beginPath();s.p.forEach((q,i)=>i?cx.lineTo(...q):cx.moveTo(...q));if(s.p.length===1)cx.lineTo(s.p[0][0]+.1,s.p[0][1]);cx.stroke()})}
+const pt=e=>{const r=cv.getBoundingClientRect(),b=cv.clientLeft;return[(e.clientX-r.left-b)*900/cv.clientWidth,(e.clientY-r.top-b)*900/cv.clientHeight]};
+cv.addEventListener('pointerdown',e=>{if(active)return;e.preventDefault();cv.setPointerCapture(e.pointerId);active={id:e.pointerId,s:{c:pen,p:[pt(e)]}};strokes.push(active.s);redraw()});
+cv.addEventListener('pointermove',e=>{if(active&&active.id===e.pointerId){active.s.p.push(pt(e));redraw()}});
+['pointerup','pointercancel'].forEach(v=>cv.addEventListener(v,e=>{if(active&&active.id===e.pointerId)active=null}));
+$('undo').onclick=()=>{strokes.pop();redraw()};$('wipe').onclick=()=>{if(!strokes.length||confirm('Зургаа арилгаад шинээр эхлэх үү?')){strokes=[];redraw()}};
+$('guide').onclick=()=>{guide=!guide;$('guide').textContent='Загвар: '+(guide?'харагдана':'нуусан');$('guide').setAttribute('aria-pressed',guide);redraw()};
+$('beat').onclick=()=>{if(run){stop();return}play(Array(8).fill(cur),{count:2});$('beat').textContent='Хэмнэлийг зогсоох'};
+$('save').onclick=()=>{redraw(false);cv.toBlob(b=>{const a=document.createElement('a'),u=URL.createObjectURL(b);a.href=u;a.download='minii-zurag.png';a.click();setTimeout(()=>URL.revokeObjectURL(u),4000)});redraw()};
+function go(p){stop();document.querySelectorAll('video').forEach(v=>v.pause());['p1','p2','p3'].forEach(x=>$(x).hidden=x!==p);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.p===p));show(cur);say('')}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));document.querySelector('[data-go]').onclick=()=>{go('p2');scrollTo(0,0)};
+document.querySelectorAll('video').forEach(v=>v.addEventListener('play',()=>document.querySelectorAll('video').forEach(o=>o!==v&&o.pause())));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+cards();show(0);slots();redraw();
+for(let y=0;y<9;y++)for(let x=0;x<4;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.left=(x*30-4+(y%2)*14)+'%';s.style.top=y*12+'%';$('wm').append(s)}
+['contextmenu','copy','cut','dragstart','selectstart'].forEach(v=>document.addEventListener(v,e=>e.preventDefault()));
+document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['c','s','u','p','a'].includes(k)||e.key==='F12')e.preventDefault()});
+</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
