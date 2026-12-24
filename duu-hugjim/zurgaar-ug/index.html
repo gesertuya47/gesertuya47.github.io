@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>Зургаар үг сурах</title>
+<meta name="description" content="Зураг дээр дарж монгол нэрийг нь сурна.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--ink:light-dark(#1d1530,#fff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.3 Rubik,system-ui,sans-serif;transition:background .25s;overflow-x:clip;
+--bg:light-dark(#ffc83d,#6b4700);--tile:light-dark(#ffe08f,#8c610b)}
+body.food{--bg:light-dark(#ff9583,#7a2418);--tile:light-dark(#ffc0b4,#9c3b2c)}
+body.nature{--bg:light-dark(#6fc6ff,#0d4a78);--tile:light-dark(#abdfff,#1d669d)}
+body.things{--bg:light-dark(#5fdcb4,#0b5743);--tile:light-dark(#a3efd6,#1a755c)}
+body.body{--bg:light-dark(#ffa9cc,#7a2350);--tile:light-dark(#ffcfe3,#9b3a6b)}
+main{min-height:100%;max-width:720px;margin:auto;padding:12px 16px 16px;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+h1{font-size:18px;font-weight:800;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#mode{background:var(--ink);color:var(--bg);border-radius:22px;padding:0 20px;font-weight:800;flex:none}
+#stage{flex:1;min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center}
+#stage img{width:min(56vw,34vh,300px);height:auto;aspect-ratio:1;filter:drop-shadow(0 14px 10px #0003)}
+#word{font-size:clamp(44px,14vw,84px);font-weight:800;line-height:1.05;margin:0}
+#note{margin:0;min-height:1.3em}
+.pop{animation:pop .3s ease-out}@keyframes pop{from{transform:scale(.8)}60%{transform:scale(1.06)}}
+.no{animation:no .3s}@keyframes no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+#grid button{background:var(--tile);border-radius:20px;padding:10%;aspect-ratio:1;display:grid;place-items:center}
+#grid img{width:100%;height:auto;display:block}
+#grid [aria-pressed=true]{box-shadow:0 0 0 4px var(--ink)}
+#grid .out{opacity:.3}
+nav{display:flex;justify-content:space-evenly;font-size:15px}
+nav button{background:none;border-radius:22px;padding:0 9px;flex:none}
+nav [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#next{background:var(--ink);color:var(--bg);border-radius:26px;min-height:52px;padding:0 28px;font-weight:800}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<main><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:none">← Нүүр</a>
+<header><h1>Зургаар үг сурах</h1><button id="mode">Тоглох</button></header>
+<section id="stage" aria-live="polite"><img id="pic" alt="" width="256" height="256"><p id="word"></p><p id="note"></p><button id="next" hidden>Дахин тоглох</button></section>
+<div id="grid"></div>
+<nav id="tabs" aria-label="Сэдэв"></nav>
+</main>
+<script>
+{
+// Зураг: Microsoft Fluent Emoji (MIT). Үг нэмэхдээ [файлын нэр, үг] гэж бичнэ.
+const TOPICS=[
+['animals','Амьтан',[['1f40e','Адуу'],['1f411','Хонь'],['1f410','Ямаа'],['1f42b','Тэмээ'],['1f404','Үхэр'],['1f415','Нохой'],['1f408','Муур'],['1f43a','Чоно']]],
+['food','Хоол',[['1f34e','Алим'],['1f34c','Гадил'],['1f347','Усан үзэм'],['1f349','Тарвас'],['1f35e','Талх'],['1f95b','Сүү'],['1f95a','Өндөг'],['1f955','Лууван']]],
+['nature','Байгаль',[['2600','Нар'],['1f319','Сар'],['2b50','Од'],['2601','Үүл'],['1f327','Бороо'],['2744','Цас'],['1f337','Цэцэг'],['1f333','Мод']]],
+['things','Юмс',[['1f697','Машин'],['1f6b2','Дугуй'],['2708','Онгоц'],['1f4d6','Ном'],['1f511','Түлхүүр'],['1fa91','Сандал'],['270f','Харандаа'],['1f97e','Гутал']]],
+['body','Бие',[['1f441','Нүд'],['1f442','Чих'],['1f443','Хамар'],['1f444','Ам'],['1f445','Хэл'],['1f9b7','Шүд'],['270b','Гар'],['1f9b6','Хөл']]]];
+const $=i=>document.getElementById(i),src=f=>'img/'+f+'.webp';
+let s={t:0,i:0,quiz:false,order:[],n:0,right:0,miss:[],won:false},timer;
+const shuffle=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const play=(el,c)=>{el.classList.remove('pop','no');void el.offsetWidth;el.classList.add(c)};
+function draw(){
+  const [id,,words]=TOPICS[s.t],done=s.quiz&&s.n>=8,at=s.quiz?s.order[s.n]:s.i,w=words[at];
+  document.body.className=id;
+  $('mode').textContent=s.quiz?'Зураг үзэх':'Тоглох';
+  $('pic').hidden=s.quiz&&!s.won;
+  if(w){if(!$('pic').src.endsWith(src(w[0]))){const n=$('pic').cloneNode();n.src=src(w[0]);$('pic').replaceWith(n)} // шинэ элемент: хуучин зураг үлдэхгүй
+  $('word').textContent=w[1]}
+  if(done)$('word').textContent=s.right+' / 8';
+  $('note').textContent=!s.quiz?'':done?(s.right==8?'Бүгдийг зөв оллоо!':'Эхний оролдлогоор зөв олсон'):s.won?'Зөв!':s.miss.length?'Өөр зургийг дараад үзээрэй':'Аль зураг вэ?  '+(s.n+1)+' / 8';
+  $('next').hidden=!done;$('grid').hidden=done;
+  $('grid').innerHTML=words.map(([f,n],i)=>`<button data-i="${i}" aria-pressed="${s.quiz?s.won&&i==at:i==s.i}" class="${s.quiz&&(s.miss.includes(i)||s.won&&i!=at)?'out':''}" aria-label="${s.quiz?'Зураг '+(i+1):n}"><img src="${src(f)}" alt="" width="256" height="256"></button>`).join('');
+  $('tabs').innerHTML=TOPICS.map((t,i)=>`<button data-t="${i}" aria-pressed="${i==s.t}">${t[1]}</button>`).join('');
+}
+function start(quiz){clearTimeout(timer);Object.assign(s,{quiz,i:0,order:shuffle([0,1,2,3,4,5,6,7]),n:0,right:0,miss:[],won:false});draw()}
+function advance(){s.n++;s.miss=[];s.won=false;draw();play($('word'),'pop')}
+$('grid').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+  if(!s.quiz){s.i=i;draw();play($('pic'),'pop')}
+  else if(s.won||s.miss.includes(i))return;
+  else if(i==s.order[s.n]){s.won=true;if(!s.miss.length)s.right++;draw();play($('pic'),'pop');timer=setTimeout(advance,1400)}
+  else{s.miss.push(i);draw();play($('word'),'no')}
+  $('grid').children[i].focus({preventScroll:true});
+};
+$('tabs').onclick=e=>{const b=e.target.closest('button');if(b){s.t=+b.dataset.t;start(s.quiz);$('tabs').children[s.t].focus()}};
+$('mode').onclick=()=>start(!s.quiz);
+$('next').onclick=()=>start(true);
+for(const t of TOPICS)for(const w of t[2])new Image().src=src(w[0]);
+const boot=d=>{if(d&&TOPICS[d.t])s={...s,...d};draw();if(s.won)timer=setTimeout(advance,1400)};
+boot();
+}
+</script></body></html>

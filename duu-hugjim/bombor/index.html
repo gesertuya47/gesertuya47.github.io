@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Бөмбөрийн дасгал</title>
+<meta name="description" content="Бөмбөрийн 4 дасгал: дуу, нот, аялгуу, хурд тохируулга.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#12706c,#083f3e);--deep:light-dark(#0b5552,#052c2c);--ink:#fff;--paper:light-dark(#fffdf6,#e9e6da);--note:#1b1a17;--hit:#ffd23f;--red:#d8342c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+main,.how>div{max-width:620px;margin:auto;padding:16px}
+h1{font-size:30px;line-height:1.05;font-weight:800;margin:14px 0 2px}
+#pick,.two{display:grid;gap:8px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.two{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:10px}
+#pick button{min-height:48px}#pick [aria-pressed=true]{background:var(--paper);color:var(--note)}
+#sticks{transition:transform .1s;pointer-events:none}
+p{margin:0}
+svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none}
+svg text{font-family:Rubik,system-ui,sans-serif}
+#kit text{fill:#fff;font-size:15px;font-weight:600;text-anchor:middle;pointer-events:none}
+.d{cursor:pointer;-webkit-tap-highlight-color:transparent;outline-offset:3px}
+.d .top{transition:fill .22s}
+.d.hit .top{fill:var(--hit);transition:none}
+.stick{transform-box:fill-box;transition:transform .13s;pointer-events:none}
+#sR{transform-origin:100% 100%;transform:rotate(9deg)}#sL{transform-origin:0 100%;transform:rotate(-9deg)}
+#sR.dn,#sL.dn{transform:none;transition-duration:.03s}
+.sheet{background:var(--paper);border-radius:10px;padding:4px 8px;margin-top:4px}
+.ctl{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px 10px;align-items:center;margin-top:14px}
+button{font:600 17px Rubik,system-ui,sans-serif;min-height:52px;border:0;border-radius:10px;background:var(--deep);color:#fff;cursor:pointer}
+button:focus-visible,input:focus-visible,.d:focus-visible{outline:3px solid #fff}
+#play{grid-column:1/-1;background:var(--hit);color:#1b1a17;font-size:20px;font-weight:800;min-height:58px}
+#minus,#plus{font-size:26px}
+label.t{text-align:center;font-weight:600}label.t b{font-size:26px;font-weight:800}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--hit);display:block}
+.two button{display:grid;align-content:center;line-height:1.3}.two span+span{font-size:14px;font-weight:400}.two [aria-pressed=true] span+span{color:var(--hit)}
+.how{background:var(--deep)}.how h2{font-size:22px;line-height:1.2;margin:8px 0}
+.how ol{margin:0;padding-left:22px}.how li{margin:8px 0}
+.how p{margin:14px 0 8px}
+@media(prefers-reduced-motion:reduce){.stick,#sticks,.d .top{transition:none}}
+</style></head><body>
+<main><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600;text-decoration:none">← Нүүр</a>
+<div id="pick" role="group" aria-label="Fill сонгох"></div>
+<h1 id="name">Quarter note fill</h1>
+<p id="desc">Snare дээр тоо бүрд нэг цохино</p>
+<svg id="kit" viewBox="0 0 400 290" role="group" aria-label="Бөмбөрийн иж бүрдэл. Дарж дууг нь сонсоорой"></svg>
+<div class="sheet"><svg id="staff" viewBox="0 0 360 134" role="img" aria-label="Fill-ийн нот, 4/4 хэмнэл"></svg></div>
+<div class="ctl">
+<button id="play">Тоглуулах</button>
+<button id="minus" aria-label="Удаашруулах">−</button>
+<label class="t" for="bpm"><b id="val">80</b> BPM<input id="bpm" type="range" min="40" max="160" value="80"></label>
+<button id="plus" aria-label="Хурдлуулах">+</button>
+</div>
+<div class="two">
+<button id="music" aria-pressed="true"><span>Аялгуу</span><span id="ms">Асаалттай</span></button>
+<button id="click" aria-pressed="false"><span>Метроном</span><span id="cs">Унтраалттай</span></button>
+</div>
+</main>
+<section class="how"><div>
+<h2>Яаж дасгал хийх вэ</h2>
+<ol>
+<li>«Тоглуулах» дарахад эхлээд 4 удаа тоолж өгнө. Тооллогын дараа цохиж эхэлнэ.</li>
+<li>«Нэг, хоёр, гурав, дөрөв» гэж чангаар тоолно. Тоо бүрд 1/4 дээр нэг, 1/8 ба Build дээр хоёр, 1/16 дээр дөрвөн цохилт орно.</li>
+<li>Гараа ээлжилнэ. Нотны доорх Б нь баруун, З нь зүүн гар.</li>
+<li>Доошоо сүүлтэй нотыг хөлөөрөө, kick бөмбөр дээр цохино.</li>
+<li>Эхлээд 60 BPM дээр жигд цохиж сураад, дараа нь 80 хүртэл аажим нэмээрэй.</li>
+</ol>
+<p>Зураг дээрх бөмбөр бүрийг дарж дууг нь сонсож болно.</p>
+</div></section>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Each fill is one bar of 4/4. hits: drums in playing order, evenly spaced, div per beat; kick: beats (from 0) with the foot.
+const x=(d,n)=>Array(n).fill(d);
+const FILLS=[
+ {tab:'1/4',name:'Quarter note fill',desc:'Snare дээр тоо бүрд нэг цохино',div:1,hits:x('snare',4),kick:[]},
+ {tab:'1/8',name:'8th note fill',desc:'Бөмбөр бүр дээр хоёр цохиод шилжинэ',div:2,hits:[...x('snare',2),...x('tom1',2),...x('tom2',2),...x('floor',2)],kick:[0]},
+ {tab:'1/16',name:'16th note fill',desc:'Бөмбөр бүр дээр дөрөв цохиод шилжинэ',div:4,hits:[...x('snare',4),...x('tom1',4),...x('tom2',4),...x('floor',4)],kick:[0,1,2,3]},
+ {tab:'Build',name:'8th note build',desc:'Snare дээр 6, floor tom дээр 2 цохино',div:2,hits:[...x('snare',6),...x('floor',2)],kick:[0,2]}];
+// Notes as [beat from 0, drum id, hand]; the kick has no hand
+FILLS.forEach(f=>f.notes=[...f.hits.map((d,i)=>[i/f.div,d,i%2?'L':'R']),...f.kick.map(b=>[b,'kick'])].sort((a,b)=>a[0]-b[0]));
+let fill=0;
+// How far the sticks move from the snare to reach each drum
+const MOVE={snare:[0,0],tom1:[54,-88],tom2:[134,-88],floor:[198,-6]};
+// Vertical place of each drum's note on the staff
+const Y={tom1:55,tom2:60,snare:65,floor:75,kick:85};
+
+// ---------- drawing ----------
+const L=(d,w=4,c='#cfd6d6')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const g=(id,name,s)=>`<g class="d" id="${id}" role="button" tabindex="0" aria-label="${name}">${s}</g>`;
+const drum=(id,name,x,y,rx,ry,h)=>g(id,name,
+ `<path d="M${x-rx} ${y}v${h}a${rx} ${ry} 0 0 0 ${2*rx} 0v${-h}z" fill="var(--red)"/>
+  <path d="M${x+rx*.35} ${y}v${h+ry*.93}a${rx} ${ry} 0 0 0 ${rx*.65} ${-ry*.93}v${-h}z" fill="#a3211d"/>
+  <path d="M${x-rx*.78} ${y+ry*.6}v${h}" stroke="#f2776c" stroke-width="5"/>`+
+ [-.55,0,.55].map(k=>`<rect x="${x+rx*k-2.5}" y="${y+ry*Math.sqrt(1-k*k)+h*.3}" width="5" height="${h*.45}" rx="2.5" fill="#eef1f0"/>`).join('')+
+ `<path d="M${x-rx} ${y+h}a${rx} ${ry} 0 0 0 ${2*rx} 0" fill="none" stroke="#dfe5e4" stroke-width="5"/>
+  <ellipse cx="${x}" cy="${y+3}" rx="${rx+2}" ry="${ry+2}" fill="#8d9998"/>
+  <ellipse cx="${x}" cy="${y}" rx="${rx+2}" ry="${ry+2}" fill="#eef1f0"/>
+  <ellipse class="top" cx="${x}" cy="${y}" rx="${rx-3}" ry="${ry-3}" fill="#fffdf6"/>`);
+const cym=(id,name,x,y,rx,ry,r)=>g(id,name,`<g transform="rotate(${r} ${x} ${y})">
+  <ellipse cx="${x}" cy="${y+3}" rx="${rx}" ry="${ry}" fill="#8a5f12"/>
+  <ellipse class="top" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#dfa32c"/>
+  <ellipse cx="${x}" cy="${y}" rx="${rx*.68}" ry="${ry*.68}" fill="none" stroke="#b97f1a" stroke-width="1.5"/>
+  <ellipse cx="${x}" cy="${y-2}" rx="${rx*.22}" ry="${ry*.32}" fill="#f6cf6d"/></g>`);
+$('kit').innerHTML=
+ `<ellipse cx="200" cy="262" rx="196" ry="26" fill="var(--deep)"/>`+
+ L('M84 48V246M84 200L62 256M84 200L108 256')+L('M322 52V240M322 190L300 250M322 190L350 250')+
+ L('M36 122V240M36 205L18 256M36 205L56 256')+
+ g('kick','Kick',`<circle cx="200" cy="184" r="68" fill="#a3211d"/><circle cx="200" cy="184" r="63" fill="#eef1f0"/><circle class="top" cx="200" cy="184" r="56" fill="#fffdf6"/><circle cx="200" cy="184" r="40" fill="none" stroke="#d9d4c4" stroke-width="2"/>`)+
+ L('M200 205V240',5,'#5d6867')+`<circle cx="200" cy="203" r="9" fill="#3a4241"/><path d="M190 236h20l6 28h-32z" fill="#3a4241"/>`+
+ cym('crash','Crash',84,46,54,17,-6)+cym('ride','Ride',322,50,62,19,6)+
+ drum('tom1','Tom 1',160,82,38,17,32)+drum('tom2','Tom 2',240,82,38,17,32)+
+ cym('hat','Hi-hat',38,124,35,10,0)+
+ L('M106 210V250M106 226L82 262M106 226L130 262')+
+ L('M262 205V264M346 205V264',5)+
+ drum('floor','Floor tom',304,166,49,20,62)+
+ drum('snare','Snare',106,172,47,19,26)+
+ [['Crash',84,22],['Ride',326,22],['Tom 1',160,58],['Tom 2',240,58],['Hi-hat',36,107],['Floor tom',304,284],['Snare',106,284],['Kick',200,284]].map(t=>`<text x="${t[1]}" y="${t[2]}">${t[0]}</text>`).join('')+
+ `<g id="sticks"><g id="sL" class="stick">${L('M44 236L94 174',6,'#e9c48c')}</g><g id="sR" class="stick">${L('M168 236L118 174',6,'#e9c48c')}</g></g>`;
+
+const X=b=>(FILLS[fill].div==1?104:88)+b*63;
+const dot=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="6" ry="4.600" transform="rotate(-22 ${x} ${y})" fill="#1b1a17"/>`;
+const score=()=>{
+ const f=FILLS[fill],k=f.div,w=k==4?16:26,step=1/k;
+ $('staff').innerHTML=
+ `<rect id="cur" x="0" y="8" width="${w}" height="106" rx="4" fill="#ffd23f" opacity="0"/>`+
+ [50,60,70,80,90].map(y=>`<path d="M8 ${y}H352" stroke="#1b1a17"/>`).join('')+
+ `<path d="M20 60v20M29 60v20" stroke="#1b1a17" stroke-width="5"/>
+  <g font-size="27" font-weight="800" text-anchor="middle" fill="#1b1a17"><text x="56" y="69">4</text><text x="56" y="89.500">4</text></g>
+  <path d="M345 50v40" stroke="#1b1a17"/><path d="M351 50v40" stroke="#1b1a17" stroke-width="3"/>`+
+ f.notes.map(([b,d,h])=>{const x=X(b),y=Y[d];return dot(x,y)+(h?`<path d="M${x+5.3} ${y-2}V${k==1?y-42:14}" stroke="#1b1a17" stroke-width="1.600"/><text x="${x}" y="129" font-size="${k==4?12:15}" font-weight="600" text-anchor="middle" fill="#1b1a17">${h=='R'?'Б':'З'}</text>`:`<path d="M${x-5.3} ${y+2}V112" stroke="#1b1a17" stroke-width="1.600"/>`)}).join('')+
+ (k==1?'':[0,1,2,3].map(b=>[14,21].slice(0,k/2).map(y=>`<path d="M${X(b)+4.500} ${y}H${X(b+1-step)+6.100}" stroke="#1b1a17" stroke-width="4"/>`).join('')).join(''));
+};
+
+// ---------- sound ----------
+let ac,out,noise,band;
+const audio=()=>{
+ if(!ac){
+  ac=new (window.AudioContext||window.webkitAudioContext)();
+  out=ac.createDynamicsCompressor();out.connect(ac.destination);
+  band=ac.createGain();band.gain.value=mus?1:0;band.connect(out);
+  noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);
+  const n=noise.getChannelData(0);for(let i=0;i<n.length;i++)n[i]=Math.random()*2-1;
+ }
+ if(ac.state!='running')ac.resume();
+ return ac;
+};
+const env=(t,v,len)=>{const a=ac.createGain();a.gain.setValueAtTime(v,t);a.gain.exponentialRampToValueAtTime(.0005,t+len);a.connect(out);return a};
+const tone=(t,f1,f2,v,len,type='sine')=>{const o=ac.createOscillator();o.type=type;o.frequency.setValueAtTime(f1,t);o.frequency.exponentialRampToValueAtTime(f2,t+len*.4);o.connect(env(t,v,len));o.start(t);o.stop(t+len)};
+const hiss=(t,type,f,v,len)=>{const s=ac.createBufferSource(),q=ac.createBiquadFilter();s.buffer=noise;q.type=type;q.frequency.value=f;s.connect(q);q.connect(env(t,v,len));s.start(t,Math.random()*.4,len)};
+const S={
+ snare:t=>{tone(t,250,175,.55,.16,'triangle');hiss(t,'highpass',1600,.6,.2);hiss(t,'bandpass',900,.4,.09)},
+ kick:t=>{tone(t,150,48,1,.35);hiss(t,'lowpass',1800,.3,.03)},
+ tom1:t=>{tone(t,230,165,.8,.38);hiss(t,'bandpass',900,.25,.05)},
+ tom2:t=>{tone(t,185,130,.8,.45);hiss(t,'bandpass',800,.25,.05)},
+ floor:t=>{tone(t,125,82,.95,.6);hiss(t,'bandpass',600,.25,.06)},
+ hat:t=>hiss(t,'highpass',7500,.4,.09),
+ crash:t=>{hiss(t,'highpass',4500,.4,1.5);hiss(t,'bandpass',3200,.2,.5)},
+ ride:t=>{hiss(t,'highpass',6500,.2,.9);tone(t,3100,3080,.05,.6,'square')},
+ tick:(t,hi)=>tone(t,hi?1500:1050,hi?1500:1050,.35,.05,'square')};
+
+// Original backing tune: 4 bars, C major pentatonic. bass = root note, tune = [beat, MIDI note, length in beats]
+const TUNE=[
+ {bass:48,chord:[60,64,67],tune:[[0,76,1],[1,79,.5],[1.5,76,.5],[2,74,1],[3,72,1]]},
+ {bass:45,chord:[57,60,64],tune:[[0,69,1],[1,72,.5],[1.5,74,.5],[2,76,2]]},
+ {bass:41,chord:[57,60,65],tune:[[0,81,1],[1,79,.5],[1.5,76,.5],[2,79,1],[3,76,1]]},
+ {bass:43,chord:[55,59,62],tune:[[0,74,1],[1,76,.5],[1.5,74,.5],[2,67,1],[3,69,1]]}];
+const hz=m=>440*2**((m-69)/12);
+const note=(t,m,v,len,type)=>{const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.value=hz(m);
+ a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.012);a.gain.exponentialRampToValueAtTime(.0005,t+len);
+ o.connect(a);a.connect(band);o.start(t);o.stop(t+len+.02)};
+const music=(t,bar,b,d)=>{const c=TUNE[bar%4];
+ if(b%2==0){note(t,c.bass,.32,d*1.9,'triangle');c.chord.forEach(m=>note(t,m,.05,d*1.9,'triangle'))}
+ c.tune.filter(n=>Math.floor(n[0])==b).forEach(([p,m,l])=>{const w=t+(p-b)*d;note(w,m,.2,l*d*1.3,'triangle');note(w,m+12,.05,l*d*.6,'sine')})};
+
+// ---------- lights ----------
+const off={};
+const flash=(id,hand)=>{const e=$(id);e.classList.add('hit');clearTimeout(off[id]);off[id]=setTimeout(()=>e.classList.remove('hit'),170);
+ if(hand){$('sticks').style.transform=`translate(${MOVE[id].join('px,')}px)`;const s=$('s'+hand);s.classList.add('dn');setTimeout(()=>s.classList.remove('dn'),110)}};
+document.querySelectorAll('.d').forEach(e=>{
+ const go=()=>{const c=audio();S[e.id](c.currentTime+.01);flash(e.id)};
+ e.addEventListener('pointerdown',go);
+ e.addEventListener('keydown',k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();go()}});
+});
+
+// ---------- player: beats are scheduled ahead on the audio clock, the picture follows it ----------
+let on=false,bpm=80,met=false,mus=true,next=0,beat=0,q=[],now=null,timer,raf;
+const plan=()=>{
+ while(next<ac.currentTime+.15){
+  const d=60/bpm,b=beat%4,count=beat<4;
+  if(count||met)S.tick(next,b==0);
+  const hits=count?[]:FILLS[fill].notes.filter(n=>Math.floor(n[0])==b);
+  if(!count)music(next,(beat>>2)-1,b,d);
+  hits.forEach(n=>S[n[1]](next+(n[0]-b)*d));
+  q.push({t:next,d,b,count});
+  hits.forEach(n=>q.push({t:next+(n[0]-b)*d,n}));
+  next+=d;beat++;
+ }
+};
+const draw=()=>{
+ const t=ac.currentTime-(ac.outputLatency||0);
+ while(q.length&&q[0].t<=t){const e=q.shift();
+  if(e.n)flash(e.n[1],e.n[2]);
+  else{now=e;$('play').textContent=e.count?`Бэлдээрэй: ${e.b+1}`:'Зогсоох'}}
+ if(now&&!now.count){const c=$('cur');c.setAttribute('opacity',1);c.setAttribute('x',X(now.b+Math.min(1,(t-now.t)/now.d))-c.getAttribute('width')/2)}
+ raf=requestAnimationFrame(draw);
+};
+const stop=()=>{if(!on)return;on=false;clearInterval(timer);cancelAnimationFrame(raf);band.gain.setTargetAtTime(0,ac.currentTime,.03);q=[];now=null;$('cur').setAttribute('opacity',0);$('play').textContent='Тоглуулах'};
+const start=()=>{audio();on=true;beat=0;q=[];now=null;next=ac.currentTime+.12;band.gain.cancelScheduledValues(0);band.gain.setTargetAtTime(mus?1:0,ac.currentTime+.08,.01);$('play').textContent='Зогсоох';plan();timer=setInterval(plan,30);draw()};
+$('play').onclick=()=>on?stop():start();
+document.addEventListener('visibilitychange',()=>document.hidden&&stop());
+
+$('pick').innerHTML=FILLS.map((f,i)=>`<button data-i="${i}">${f.tab}</button>`).join('');
+const choose=i=>{const was=on;stop();fill=FILLS[i]?+i:0;const f=FILLS[fill];
+ $('name').textContent=f.name;$('desc').textContent=f.desc;$('sticks').style.transform='';score();
+ document.querySelectorAll('#pick button').forEach((b,j)=>b.setAttribute('aria-pressed',j==fill));
+ if(was)start()};
+$('pick').onclick=e=>{const b=e.target.closest('button');if(b){choose(b.dataset.i);save()}};
+choose(0);
+const save=()=>{try{localStorage.setItem('drum',JSON.stringify({bpm,met,mus,fill}))}catch(e){}};
+const tempo=v=>{bpm=Math.max(40,Math.min(160,+v||80));$('bpm').value=bpm;$('val').textContent=bpm;save()};
+const metro=v=>{met=v;$('click').setAttribute('aria-pressed',v);$('cs').textContent=v?'Асаалттай':'Унтраалттай';save()};
+const tune=v=>{mus=v;$('music').setAttribute('aria-pressed',v);$('ms').textContent=v?'Асаалттай':'Унтраалттай';if(on)band.gain.setTargetAtTime(v?1:0,ac.currentTime,.03);save()};
+$('bpm').oninput=e=>tempo(e.target.value);
+$('minus').onclick=()=>tempo(bpm-5);$('plus').onclick=()=>tempo(bpm+5);
+$('click').onclick=()=>metro(!met);$('music').onclick=()=>tune(!mus);
+try{const s=JSON.parse(localStorage.getItem('drum'));if(s){const m=s.met,u=s.mus,f=s.fill;choose(f||0);tempo(s.bpm);metro(!!m);tune(u!==false)}}catch(e){}
+}
+</script></body></html>
