@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>Гэр хайрцаг: 3D хэвлэх</title>
+<meta name="description" content="Дээвэр нь салдаг монгол гэр хайрцаг. Эргүүлж үзээд, 3D хэвлэх файлыг нь татна.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10243f;--sun:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:var(--sun);color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+header{padding:8px 16px 0;text-align:center}
+header a{display:flex;width:max-content;align-items:center;min-height:44px;color:inherit;font-weight:800;text-decoration:none}
+h1{font-size:clamp(34px,10vw,60px);font-weight:800;line-height:1.05;margin:0 0 4px}
+p{margin:0}
+#view{position:relative}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline-offset:-4px}
+#panel{background:#123f7a;color:#fff;padding:14px max(14px,calc(50vw - 340px)) 16px;display:grid;gap:10px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button,.row a{font:inherit;font-weight:800;border:0;border-radius:24px;min-height:48px;padding:0 8px;display:grid;place-items:center;text-align:center;text-decoration:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{background:#fff;color:var(--ink)}
+.row a{background:var(--sun);color:var(--ink)}
+#panel p{font-size:14px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(orientation:landscape) and (max-height:480px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 320px}#panel{grid-area:1/2/3/3;padding:12px;align-content:center;overflow:auto}h1{font-size:26px;margin-top:-34px}}
+</style></head><body>
+<header><a href="../">← Нүүр</a><h1>Гэр хайрцаг</h1><p id="note">Хуруугаараа эргүүлж үзээрэй</p></header>
+<div id="view"><canvas id="c" tabindex="0" role="img" aria-label="Дээвэр нь салдаг гэр хайрцгийн 3D загвар. Сумтай товчоор эргүүлнэ."></canvas></div>
+<div id="panel">
+<button id="lift">Дээвэр өргөх</button>
+<div class="row"><a href="ger-hairtsag-stl.zip" download>STL файл татах</a><a href="ger-hairtsag.3mf" download>3MF файл татах</a></div>
+<p>3D принтерээр хэвлэнэ. Өргөн 11.8 см, өндөр 7 см, 116 г орчим PLA. Тооно, хаалгыг цавуугаар наана.</p>
+<p>Туршиж хэвлээгүй загвар тул эхлээд мэргэжилтнээр шалгуулна. Жижиг хэсэгтэй, 3‑аас доош насны хүүхдэд өгөхгүй.</p>
+</div>
+<script src="../ger-3d/three.min.js"></script>
+<script>
+{
+// ger.bin: хэсэг бүрийн цэг (int16, 0.01 мм), дараа нь гурвалжин (uint16)
+const PARTS=[['base',13563,83502,'#f7f2e6'],['roof',9184,55104,'#fbf7ec'],['toono',1344,8244,'#e2581f'],['door',116,684,'#e2581f']];
+const $=i=>document.getElementById(i),T=THREE,cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const s={yaw:-.5,pitch:.42,zoom:1,lift:0},v={yaw:calm?-.5:-1.6,pitch:.42,zoom:1,lift:0};
+let gl;
+try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$('note').textContent='Энэ төхөөрөмж 3D зураг харуулж чадсангүй. Файлыг нь доороос татаж болно.'}
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,10,3000),top=new T.Group();scene.add(top);
+scene.add(new T.HemisphereLight('#ffffff','#d9a53a',1.15));
+const sun=new T.DirectionalLight('#fff6e6',1.9);sun.position.set(-120,220,120);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-110,right:110,top:130,bottom:-110,near:20,far:600});sun.shadow.normalBias=.4;scene.add(sun);
+const floor=new T.Mesh(new T.PlaneGeometry(900,900),new T.ShadowMaterial({opacity:.22}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+// Ирмэг нь хурц, муруй нь зөөлөн харагдах гэрэлтүүлэг
+function shape(pos,idx){
+  const n=idx.length,P=new Float32Array(n*3),N=new Float32Array(n*3),F=new Float32Array(n),at=new Map();
+  for(let i=0;i<n;i++){const a=idx[i]*3;P[i*3]=pos[a]/100;P[i*3+1]=pos[a+2]/100;P[i*3+2]=-pos[a+1]/100;
+    const l=at.get(idx[i]);l?l.push(i):at.set(idx[i],[i])}
+  for(let i=0;i<n;i+=3){const o=i*3,ax=P[o+3]-P[o],ay=P[o+4]-P[o+1],az=P[o+5]-P[o+2],bx=P[o+6]-P[o],by=P[o+7]-P[o+1],bz=P[o+8]-P[o+2];
+    const x=ay*bz-az*by,y=az*bx-ax*bz,z=ax*by-ay*bx,l=Math.hypot(x,y,z)||1;
+    for(let j=0;j<3;j++){N[o+j*3]=x/l;N[o+j*3+1]=y/l;N[o+j*3+2]=z/l;F[i+j]=l}}
+  const out=new Float32Array(n*3);
+  for(const l of at.values())for(const i of l){let x=0,y=0,z=0;
+    for(const j of l){if(N[i*3]*N[j*3]+N[i*3+1]*N[j*3+1]+N[i*3+2]*N[j*3+2]>.88){x+=N[j*3]*F[j];y+=N[j*3+1]*F[j];z+=N[j*3+2]*F[j]}}
+    const d=Math.hypot(x,y,z)||1;out[i*3]=x/d;out[i*3+1]=y/d;out[i*3+2]=z/d}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(P,3));g.setAttribute('normal',new T.BufferAttribute(out,3));return g;
+}
+async function load(){
+  const r=await fetch('ger.bin');if(!r.ok)throw 0;const b=await r.arrayBuffer();let o=0;
+  for(const [k,nv,ni,color] of PARTS){
+    const pos=new Int16Array(b,o,nv*3);o+=nv*6;const idx=new Uint16Array(b,o,ni);o+=ni*2;
+    const m=new T.Mesh(shape(pos,idx),new T.MeshStandardMaterial({color,roughness:.75}));m.castShadow=m.receiveShadow=true;
+    (k=='roof'||k=='toono'?top:scene).add(m)}
+}
+let last=0,running=false,drag=false;
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;let move=false;
+  for(const k in v){const e=s[k]-v[k];if(Math.abs(e)<.001||calm)v[k]=s[k];else{v[k]+=e*(1-Math.exp(-(drag?30:4)*dt));move=true}}
+  top.position.y=v.lift*52;
+  const w=cv.clientWidth,h=cv.clientHeight,t=Math.tan(cam.fov*Math.PI/360),y=35+v.lift*26,half=58+v.lift*26;
+  const d=(Math.max(half/t,66/(t*w/h))+30)/v.zoom;
+  cam.aspect=w/h;cam.updateProjectionMatrix();
+  cam.position.set(Math.sin(v.yaw)*Math.cos(v.pitch)*d,y+Math.sin(v.pitch)*d,Math.cos(v.yaw)*Math.cos(v.pitch)*d);cam.lookAt(0,y,0);
+  gl.render(scene,cam);if(move)requestAnimationFrame(tick);else running=false;
+}
+function wake(){if(gl&&!running){running=true;last=performance.now();requestAnimationFrame(tick)}}
+const tilt=(x,y)=>{s.yaw-=x;s.pitch=Math.min(1.3,Math.max(.05,s.pitch+y));wake()},zoom=z=>{s.zoom=Math.min(3,Math.max(.8,z));wake()};
+$('lift').onclick=()=>{s.lift=+!s.lift;$('lift').textContent=s.lift?'Дээвэр буулгах':'Дээвэр өргөх';wake()};
+const f=new Map();let gap=0;const span=()=>{const [a,b]=[...f.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);f.set(e.pointerId,{x:e.clientX,y:e.clientY});drag=true;if(f.size==2)gap=span()};
+cv.onpointermove=e=>{const p=f.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(f.size==2){const g=span();if(gap)zoom(s.zoom*g/gap);gap=g}else if(f.size==1)tilt(dx*.009,dy*.006)};
+cv.onpointerup=cv.onpointercancel=e=>{f.delete(e.pointerId);drag=f.size>0};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(s.zoom*Math.exp(-e.deltaY*.001))},{passive:false});
+cv.onkeydown=e=>{const m={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();tilt(...m)}};
+if(gl){gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
+  new ResizeObserver(()=>{gl.setPixelRatio(Math.min(2,devicePixelRatio));gl.setSize($('view').clientWidth,$('view').clientHeight,false);wake()}).observe($('view'));
+  load().then(wake,()=>{$('note').textContent='Загвар ачаалагдсангүй. Интернэтээ шалгаад дахин нээгээрэй.'})}
+}
+</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
