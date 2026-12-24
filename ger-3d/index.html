@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>3D монгол гэр</title>
+<meta name="description" content="Гэрийг эргүүлж, дээвэр, туургыг нь авч, хэсэг бүрийн монгол нэрийг сурна.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#10243f;--panel:#123f7a;--chip:#1f5aa3;--sun:#ffc83d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;overflow:hidden;background:linear-gradient(#5db9f5,#cdeafb 60%);color:var(--ink);font:500 16px/1.35 Rubik,system-ui,sans-serif;display:flex;flex-direction:column;justify-content:space-between}
+canvas{position:fixed;left:0;top:0;touch-action:none;cursor:grab;outline-offset:-4px}
+#top{position:relative;pointer-events:none;padding:12px 16px 0;text-align:center}
+#top a{pointer-events:auto}
+h1{font-size:18px;font-weight:800;margin:0;text-align:left}
+#word{font-size:clamp(42px,13vw,72px);font-weight:800;line-height:1.05;margin:4px 0 2px}
+#note{margin:0 auto;max-width:32ch;min-height:2.7em}
+#panel{position:relative;background:var(--panel);color:#fff;padding:12px max(12px,calc(50vw - 360px)) 14px;display:grid;gap:10px}
+.covers{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(min-width:640px){#parts{grid-template-columns:repeat(8,minmax(0,1fr))}}
+button{font:inherit;color:#fff;background:var(--chip);border:0;border-radius:14px;min-height:46px;padding:0 4px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.covers button{background:#fff;color:var(--ink);font-weight:800;border-radius:24px}
+#parts [aria-pressed=true]{background:var(--sun);color:var(--ink);font-weight:800}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media(orientation:landscape) and (max-height:480px){
+body{display:block}#panel{position:fixed;inset:0 0 0 auto;width:300px;padding:12px;align-content:center;overflow:auto}
+#parts{grid-template-columns:1fr 1fr}.covers{font-size:14px}#top{width:calc(100vw - 300px)}
+#word{font-size:34px;margin:0}#note{max-width:none;min-height:0}h1{position:absolute;font-size:14px}}
+</style></head><body>
+<canvas id="c" tabindex="0" role="img" aria-label="Монгол гэрийн 3D загвар. Сумтай товчоор эргүүлнэ."></canvas>
+<div id="top"><h1><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none">← Нүүр</a></h1><div aria-live="polite"><p id="word">Гэр</p><p id="note">Хуруугаараа эргүүлээрэй. Хэсэг дээр нь дарж нэрийг нь үзээрэй.</p></div></div>
+<div id="panel">
+<div class="covers"><button id="roofBtn">Дээвэр өргөх</button><button id="wallBtn">Туурга авах</button></div>
+<div id="parts"></div>
+</div>
+<script src="three.min.js"></script>
+<script>
+{
+// Хэсгүүд: нэр, тайлбар, доорх товчийг дарахад юу нээгдэх, аль өнцгөөс харах
+const PARTS={
+toono:{n:'Тооно',t:'Гэрийн оройн дугуй нүх. Гэрэл оруулж, утаа гаргана.',roof:1,pitch:.27},
+uni:{n:'Унь',t:'Тооно, хана хоёрыг холбосон урт моднууд.',roof:1,pitch:.24},
+hana:{n:'Хана',t:'Торлож хийсэн модон хана. Эвхэж болдог.',wall:1,pitch:.12},
+bagana:{n:'Багана',t:'Тооныг доороос нь тулж тогтооно.',roof:1,wall:1,pitch:.1,yaw:.5},
+haalga:{n:'Хаалга',t:'Гэрийн хаалга урагшаа хардаг.',pitch:.12,yaw:-.35},
+deever:{n:'Дээвэр',t:'Униний дээгүүр бүрсэн эсгий.',pitch:.3},
+tuurga:{n:'Туурга',t:'Ханыг гаднаас нь ороосон эсгий.',wall:0,pitch:.12,yaw:.7},
+zuuh:{n:'Зуух',t:'Гэрийг дулаацуулж, хоол хийнэ.',roof:1,wall:1,pitch:.14,yaw:.6}};
+const $=i=>document.getElementById(i),cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const s={sel:null,roof:0,wall:0,yaw:-.5,pitch:.2,zoom:1};         // хүссэн байдал
+const v={roof:0,wall:0,yaw:calm?-.5:-1.5,pitch:.2,zoom:1,door:0}; // одоо харагдаж буй байдал
+const YEL=new THREE.Color('#ffc81f'),R=3,H=1.7,GAP=.185,LIFT=2.5,PI=Math.PI,T=THREE;
+let gl;
+try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}
+catch(e){$('note').textContent='Энэ төхөөрөмж 3D зураг харуулж чадсангүй. Өөр хөтчөөр нээгээд үзээрэй.'}
+const scene=new T.Scene(),cam=new T.PerspectiveCamera(34,1,.5,400);
+scene.fog=new T.Fog('#cdeafb',30,110);
+scene.add(new T.HemisphereLight('#ffffff','#a8b878',2.1));
+const sun=new T.DirectionalLight('#fff1d6',2.6);sun.position.set(-7,12,9);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-7,right:7,top:8,bottom:-7,near:1,far:35});sun.shadow.normalBias=.03;scene.add(sun);
+
+const G={},mats={};
+for(const k in PARTS){G[k]=new T.Group();G[k].userData.k=k;scene.add(G[k]);mats[k]=[]}
+const mat=(k,color,o={})=>{const m=new T.MeshStandardMaterial({color,roughness:.85,...o});if(k){m.userData.c=m.color.clone();mats[k].push(m)}return m};
+const add=(p,g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o};
+// олон жижиг хэлбэрийг нэг болгоно, утсанд хөнгөн
+function merge(list){
+  const pos=[],nor=[],idx=[];let b=0;
+  for(const g of list){pos.push(...g.attributes.position.array);nor.push(...g.attributes.normal.array);
+    for(const i of g.index.array)idx.push(i+b);b+=g.attributes.position.count}
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('normal',new T.Float32BufferAttribute(nor,3));g.setIndex(idx);return g;
+}
+const at=(r,a,y)=>new T.Vector3(Math.sin(a)*r,y,Math.cos(a)*r);
+const tube=(pts,r,n=6,m=6)=>new T.TubeGeometry(new T.CatmullRomCurve3(pts),n,r,m);
+const pic=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=T.RepeatWrapping;t.anisotropy=4;return t};
+// алхан хээ
+const alkhan=(c,x,y,u)=>{c.beginPath();[[0,4],[0,0],[5,0],[5,3],[2.5,3],[2.5,2],[3.7,2],[3.7,1.1],[1.2,1.1],[1.2,4],[6.2,4],[6.2,4]].forEach(([a,b],i)=>c[i?'lineTo':'moveTo'](x+a*u,y+b*u));c.stroke()};
+
+// Газар, шал, толгод, үүл
+{
+const ground=add(scene,new T.CircleGeometry(160,48),mat(0,'#8fbf55'));ground.rotation.x=-PI/2;ground.castShadow=false;
+add(scene,new T.CylinderGeometry(3.2,3.25,.08,64),mat(0,'#b98a54'),0,.04);
+const hill=mat(0,'#6fa95a');
+for(const [a,d,w,h] of [[2.6,75,34,9],[3.3,85,42,13],[4,72,30,8],[1.9,82,36,11],[5,80,40,10],[.9,80,38,9],[0,85,44,11]]){
+  const o=add(scene,new T.SphereGeometry(1,32,12),hill);o.position.copy(at(d,a,-1));o.scale.set(w,h,w*.6);o.rotation.y=a;o.castShadow=o.receiveShadow=false}
+const tuft=[];let q=7;const rnd=()=>(q=q*16807%2147483647)/2147483647;
+for(let i=0;i<150;i++){const g=new T.ConeGeometry(.05,.16+rnd()*.16,4),p=at(4.3+rnd()*14,rnd()*7,.08);g.translate(p.x,p.y,p.z);tuft.push(g)}
+add(scene,merge(tuft),mat(0,'#6a9c3c'));
+}
+
+// Хана: хоёр зүг рүү налсан модон тор
+{
+const list=[],N=46,D=.5;
+for(const dir of [1,-1])for(let i=0;i<N;i++){
+  const a0=i/N*2*PI,pts=[];
+  for(let j=0;j<=16;j++){const a=a0+dir*D*j/16,w=((a%(2*PI))+2*PI)%(2*PI);
+    if(w>GAP&&w<2*PI-GAP)pts.push(at(R+dir*.022,a,.1+(H-.1)*j/16))}
+  if(pts.length>2)list.push(tube(pts,.026,8,5));
+}
+add(G.hana,merge(list),mat('hana','#c9773a'));
+}
+// Унь
+{
+const list=[];
+for(let i=0;i<64;i++){const a=(i+.5)/64*2*PI;list.push(tube([at(R+.05,a,1.66),at(1.9,a,2.16),at(.8,a,2.62)],.032,3,6))}
+add(G.uni,merge(list),mat('uni','#dd4f1f'));
+const tip=[];for(let i=0;i<64;i++){const a=(i+.5)/64*2*PI;tip.push(tube([at(1.3,a,2.413),at(1.15,a,2.474),at(1,a,2.536)],.037,2,6))}
+add(G.uni,merge(tip),mat('uni','#1d64b8'));
+}
+// Тооно
+{
+const wood=mat('toono','#e2581f'),blue=mat('toono','#1d64b8');
+const ring=(r,t,y,m)=>{const o=add(G.toono,new T.TorusGeometry(r,t,8,48),m,0,y);o.rotation.x=PI/2;return o};
+ring(.8,.085,2.64,wood);ring(.8,.05,2.72,blue);ring(.4,.035,2.84,wood);
+const sp=[];for(let i=0;i<8;i++){const a=(i+.5)*PI/4;sp.push(tube([at(.8,a,2.7),at(.4,a,2.84),at(0,a,2.9)],.035,8,6))}
+add(G.toono,merge(sp),wood);add(G.toono,new T.CylinderGeometry(.11,.11,.1,16),blue,0,2.9);
+}
+// Багана
+{
+const wood=mat('bagana','#e2581f'),blue=mat('bagana','#1d64b8'),gold=mat('bagana','#f4b92f');
+for(const x of [-.72,.72]){
+  add(G.bagana,new T.CylinderGeometry(.065,.075,2.4,8),wood,x,1.3);
+  add(G.bagana,new T.BoxGeometry(.26,.1,.26),blue,x,.13);
+  add(G.bagana,new T.CylinderGeometry(.09,.09,.12,8),gold,x,.95);add(G.bagana,new T.CylinderGeometry(.09,.09,.12,8),blue,x,1.6);
+  const top=add(G.bagana,tube([[-.34,2.56],[-.2,2.45],[0,2.4],[.2,2.45],[.34,2.56]].map(([z,y])=>new T.Vector3(0,y,z)),.06,12,8),blue,x);
+}
+}
+// Зуух, яндан
+{
+const iron=mat('zuuh','#4a5563',{roughness:.6}),fire=mat('zuuh','#ff8a2a');
+add(G.zuuh,new T.BoxGeometry(.56,.5,.72),iron,0,.45,.28);add(G.zuuh,new T.BoxGeometry(.64,.05,.8),iron,0,.72,.28);
+for(const x of [-.22,.22])for(const z of [-.02,.58])add(G.zuuh,new T.BoxGeometry(.06,.16,.06),iron,x,.14,z);
+add(G.zuuh,new T.BoxGeometry(.26,.2,.02),fire,0,.46,.65);
+add(G.zuuh,new T.CylinderGeometry(.065,.065,2.7,14),iron,0,2.05,.57);add(G.zuuh,new T.CylinderGeometry(.13,.13,.05,14),iron,0,3.42,.57);
+add(G.zuuh,new T.CylinderGeometry(.24,.17,.16,20),iron,0,.82,.16);
+}
+// Хаалга: хүрээ, гадагш онгойдог хавтас
+const leaf=new T.Group();
+{
+const red=mat('haalga','#c93a17'),z=R+.06;
+for(const x of [-.52,.52])add(G.haalga,new T.BoxGeometry(.13,1.62,.26),red,x,.86,z);
+add(G.haalga,new T.BoxGeometry(1.17,.13,.26),red,0,1.62,z);add(G.haalga,new T.BoxGeometry(1.17,.1,.26),red,0,.1,z);
+const face=pic(256,416,c=>{
+  c.fillStyle='#e8641f';c.fillRect(0,0,256,416);c.lineWidth=8;c.strokeStyle='#ffc83d';c.strokeRect(16,16,224,384);
+  c.fillStyle='#1d64b8';c.fillRect(38,40,180,150);c.fillRect(38,226,180,150);
+  c.lineWidth=9;c.strokeStyle='#ffc83d';c.lineJoin='round';
+  for(const y of [115,301]){for(const r of [22,46]){c.beginPath();c.moveTo(128,y-r);c.lineTo(128+r*1.35,y);c.lineTo(128,y+r);c.lineTo(128-r*1.35,y);c.closePath();c.stroke()}}
+});
+const wood=mat('haalga','#e8641f'),front=mat('haalga','#ffffff',{map:face});
+leaf.position.set(-.455,0,z+.07);G.haalga.add(leaf);
+add(leaf,new T.BoxGeometry(.9,1.4,.07),[wood,wood,wood,wood,front,front],.45,.85);
+add(leaf,new T.SphereGeometry(.04,12,8),mat('haalga','#ffe08a'),.82,.86,.06);
+}
+// Туурга: хаалганаас хойш хуйлагдана
+const SEG=96,sheets=[],rolls=[];
+{
+const cloth=pic(256,256,c=>{c.fillStyle='#fbf8ef';c.fillRect(0,0,256,256);c.fillStyle='#1d64b8';c.fillRect(0,196,256,60);
+  c.strokeStyle='#fff';c.lineWidth=6;for(let i=0;i<4;i++)alkhan(c,6+i*64,206,9.4)});
+cloth.repeat.x=14;
+const felt=mat('tuurga','#ffffff',{map:cloth,side:T.DoubleSide,roughness:1}),rope=mat('tuurga','#b98a54',{side:T.DoubleSide}),plain=mat('tuurga','#f4efe0');
+const band=(r,h,y,m)=>{const o=add(G.tuurga,new T.CylinderGeometry(r,r,h,SEG,1,true,GAP,2*PI-2*GAP),m,0,y);sheets.push(o)};
+band(R+.1,H-.06,.08+(H-.06)/2,felt);band(R+.125,.05,.75,rope);band(R+.125,.05,1.25,rope);
+for(let i=0;i<2;i++)rolls.push(add(G.tuurga,new T.CylinderGeometry(1,1,H-.06,24),plain,0,.08+(H-.06)/2));
+}
+// Дээвэр
+{
+const cloth=pic(256,512,c=>{c.fillStyle='#fffdf6';c.fillRect(0,0,256,512);c.fillStyle='#1d64b8';c.fillRect(0,452,256,60);c.fillRect(0,0,256,46);
+  c.strokeStyle='#fff';c.lineWidth=6;for(let i=0;i<4;i++)alkhan(c,6+i*64,462,9.4);
+  c.strokeStyle='#d9e2ea';c.lineWidth=4;c.beginPath();c.moveTo(2,46);c.lineTo(2,452);c.stroke()});
+cloth.repeat.x=14;
+const felt=mat('deever','#ffffff',{map:cloth,side:T.DoubleSide,roughness:1}),edge=mat('deever','#f4efe0');
+const p=[];for(let i=0;i<=10;i++){const t=i/10;p.push(new T.Vector2(3.24-2.36*t,1.64+1.09*t+.1*Math.sin(t*PI)))}
+add(G.deever,new T.LatheGeometry(p,SEG),felt);
+for(const [r,y] of [[3.24,1.64],[.88,2.73]])add(G.deever,new T.TorusGeometry(r,.035,6,80),edge,0,y).rotation.x=PI/2;
+}
+
+const meshes=[];for(const k in G)G[k].traverse(o=>{if(o.isMesh){o.userData.k=k;meshes.push(o)}});
+
+function pose(){
+  G.deever.position.y=v.roof*LIFT;
+  leaf.rotation.y=-v.door*1.25;
+  const cut=Math.round(v.wall*(SEG/2-3));
+  for(const o of sheets)o.geometry.setDrawRange(cut*6,(SEG-2*cut)*6);
+  const step=(2*PI-2*GAP)/SEG,r=Math.sqrt(.0016+v.wall*.055);
+  rolls.forEach((o,i)=>{const a=GAP+cut*step,p=at(R+.1+r*.9,i?-a:a,o.position.y);o.position.copy(p);o.scale.set(r,1,r);o.visible=v.wall>.01});
+  const w=W,h=HT,t=$('top').getBoundingClientRect().bottom,b=HT,free=Math.max(120,b-t);
+  const top=3.5+v.roof*(LIFT-.65),k=Math.tan(cam.fov*PI/360),half=top/2+.65;
+  const d=(Math.max(half*h/(k*free),3.55/(k*w/h))+2.2)/v.zoom;
+  const y=top/2-.05;
+  cam.aspect=w/h;cam.setViewOffset(w,h,0,h/2-(t+b)/2,w,h);
+  cam.position.set(Math.sin(v.yaw)*Math.cos(v.pitch)*d,Math.max(.3,y+Math.sin(v.pitch)*d),Math.cos(v.yaw)*Math.cos(v.pitch)*d);
+  cam.lookAt(0,y,0);scene.fog.near=d+8;scene.fog.far=d+125;
+}
+let W=1,HT=1; // зураг харагдах талбай: самбараас бусад хэсэг
+function size(){const b=$('panel').getBoundingClientRect();W=Math.round(b.left)||innerWidth;HT=Math.round(b.top)||innerHeight;
+  cv.style.width=W+'px';cv.style.height=HT+'px';gl.setPixelRatio(Math.min(2,devicePixelRatio));gl.setSize(W,HT,false);wake()}
+let last=0,running=false,glow=0;
+function tick(now){
+  const dt=Math.min(.05,(now-last)/1000);last=now;let move=false;
+  const go=(k,to,sp)=>{const e=to-v[k];if(Math.abs(e)<.0015||calm)v[k]=to;else{v[k]+=e*(1-Math.exp(-sp*dt));move=true}};
+  go('roof',s.roof,4);go('wall',s.wall,3.5);go('yaw',s.yaw,drag?30:4);go('pitch',s.pitch,drag?30:4);go('zoom',s.zoom,12);go('door',s.sel=='haalga'?1:0,4);
+  glow=Math.max(0,glow-dt);if(glow)move=true;
+  for(const k in mats){const on=k==s.sel,e=on?.25+(calm?0:.35*Math.abs(Math.sin(glow*4))*Math.min(1,glow*2)):0;
+    for(const m of mats[k]){m.color.copy(m.userData.c);if(on)m.color.lerp(YEL,m.map?.35:.8);m.emissive.set('#ffa800');m.emissiveIntensity=e}}
+  pose();gl.render(scene,cam);
+  if(move)requestAnimationFrame(tick);else running=false;
+}
+function wake(){if(gl&&!running){running=true;last=performance.now();requestAnimationFrame(tick)}}
+function ui(){
+  const p=PARTS[s.sel];
+  if(p){$('word').textContent=p.n;$('note').textContent=p.t}
+  $('roofBtn').textContent=s.roof?'Дээвэр буулгах':'Дээвэр өргөх';
+  $('wallBtn').textContent=s.wall?'Туурга тавих':'Туурга авах';
+  for(const b of $('parts').children)b.setAttribute('aria-pressed',b.dataset.k==s.sel);
+  wake();
+}
+function pick(k){s.sel=k;glow=1.6;ui()}
+$('parts').innerHTML=Object.entries(PARTS).map(([k,p])=>`<button data-k="${k}" aria-pressed="false">${p.n}</button>`).join('');
+$('parts').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;const p=PARTS[b.dataset.k];
+  if('roof' in p)s.roof=p.roof;if('wall' in p)s.wall=p.wall;
+  s.pitch=p.pitch;s.zoom=1;if('yaw' in p)s.yaw=p.yaw+2*PI*Math.round((s.yaw-p.yaw)/(2*PI));
+  pick(b.dataset.k);
+};
+$('roofBtn').onclick=()=>{s.roof=+!s.roof;ui()};
+$('wallBtn').onclick=()=>{s.wall=+!s.wall;ui()};
+
+// Хуруу: эргүүлэх, хоёр хуруугаар томруулах, дарж сонгох
+const ray=new T.Raycaster(),fingers=new Map();let drag=false,moved=0,gap=0;
+function hit(x,y){
+  const votes={};
+  for(let i=0;i<9;i++){
+    const a=i*PI/4,r=i?11:0,q=new T.Vector2((x+Math.cos(a)*r)/W*2-1,1-(y+Math.sin(a)*r)/HT*2);
+    ray.setFromCamera(q,cam);const h=ray.intersectObjects(meshes.filter(o=>o.visible),false)[0];
+    if(h){const k=h.object.userData.k;votes[k]=(votes[k]||0)+(i?1:4)}
+  }
+  return Object.keys(votes).sort((a,b)=>votes[b]-votes[a])[0];
+}
+const span=()=>{const [a,b]=[...fingers.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+const zoom=z=>{s.zoom=Math.min(2.6,Math.max(.8,z));wake()};
+const tilt=(dx,dy)=>{s.yaw-=dx;s.pitch=Math.min(1.1,Math.max(.03,s.pitch+dy));wake()};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);fingers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(fingers.size==1)moved=0;else{moved=99;gap=span()}drag=true};
+cv.onpointermove=e=>{const f=fingers.get(e.pointerId);if(!f)return;
+  const dx=e.clientX-f.x,dy=e.clientY-f.y;f.x=e.clientX;f.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);
+  if(fingers.size==2){const g=span();if(gap)zoom(s.zoom*g/gap);gap=g}
+  else if(moved>8)tilt(dx*.009,dy*.006)};
+const up=e=>{if(!fingers.delete(e.pointerId))return;drag=fingers.size>0;
+  if(e.type=='pointerup'&&!drag&&moved<=8&&gl){const k=hit(e.clientX,e.clientY);if(k)pick(k)}};
+cv.onpointerup=up;cv.onpointercancel=up;
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(s.zoom*Math.exp(-e.deltaY*.001))},{passive:false});
+cv.onkeydown=e=>{const m={ArrowLeft:[.2,0],ArrowRight:[-.2,0],ArrowUp:[0,.1],ArrowDown:[0,-.1]}[e.key];if(m){e.preventDefault();tilt(...m)}};
+
+if(gl){gl.shadowMap.enabled=true;gl.shadowMap.type=T.PCFSoftShadowMap;
+  addEventListener('resize',size);size();document.fonts?.ready.then(size)}
+const boot=d=>{if(d&&'yaw' in d)Object.assign(s,d);ui()};
+boot();
+}
+</script><script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
