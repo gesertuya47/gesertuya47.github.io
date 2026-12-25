@@ -27,13 +27,28 @@ button{font:inherit;color:#fff;background:var(--chip);border:0;border-radius:14p
 body{display:block}#panel{position:fixed;inset:0 0 0 auto;width:300px;padding:12px;align-content:center;overflow:auto}
 #parts{grid-template-columns:1fr 1fr}.covers{font-size:14px}#top{width:calc(100vw - 300px)}
 #word{font-size:34px;margin:0}#note{max-width:none;min-height:0}h1{position:absolute;font-size:14px}}
-</style></head><body>
+</style><style>
+/* Нэр, © мөр, усан тэмдэг */
+.nm{margin:0;padding:0 0 2px;font-size:13px;line-height:1.3;font-weight:800;text-align:center}
+.cp{margin:0;font-size:12px!important;line-height:1.35;text-align:center;opacity:.9}
+.wm{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4;opacity:.1;color:#10243f}
+.wm span{position:absolute;white-space:nowrap;font-weight:800;font-size:22px;transform:rotate(-24deg)}
+#panel{z-index:5}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</head><body>
 <canvas id="c" tabindex="0" role="img" aria-label="Монгол гэрийн 3D загвар. Сумтай товчоор эргүүлнэ."></canvas>
-<div id="top"><h1><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none">← Нүүр</a></h1><div aria-live="polite"><p id="word">Гэр</p><p id="note">Хуруугаараа эргүүлээрэй. Хэсэг дээр нь дарж нэрийг нь үзээрэй.</p></div></div>
+<div id="top"><p class="nm">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</p><h1><a href="../" style="display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none">← Нүүр</a></h1><div aria-live="polite"><p id="word">Гэр</p><p id="note">Хуруугаараа эргүүлээрэй. Хэсэг дээр нь дарж нэрийг нь үзээрэй.</p></div></div>
 <div id="panel">
 <div class="covers"><button id="roofBtn">Дээвэр өргөх</button><button id="wallBtn">Туурга авах</button></div>
 <div id="parts"></div>
+<p class="cp">© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
 </div>
+<div class="wm" id="wm" aria-hidden="true"></div>
+<script>
+{const w=document.getElementById('wm');for(let y=0;y<14;y++)for(let x=0;x<8;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.cssText='top:'+(y*130+30)+'px;left:'+(x*260+(y%2)*130-40)+'px';w.append(s)}
+for(const e of ['contextmenu','copy','cut','dragstart'])document.addEventListener(e,v=>v.preventDefault())}
+</script>
 <script src="three.min.js"></script>
 <script>
 {

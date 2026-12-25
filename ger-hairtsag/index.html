@@ -23,15 +23,30 @@ button{background:#fff;color:var(--ink)}
 #panel p{font-size:14px}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
 @media(orientation:landscape) and (max-height:480px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 320px}#panel{grid-area:1/2/3/3;padding:12px;align-content:center;overflow:auto}h1{font-size:26px;margin-top:-34px}}
-</style></head><body>
-<header><a href="../">← Нүүр</a><h1>Гэр хайрцаг</h1><p id="note">Хуруугаараа эргүүлж үзээрэй</p></header>
+</style><style>
+/* Нэр, © мөр, усан тэмдэг */
+.nm{margin:0;padding:0 0 2px;font-size:13px;line-height:1.3;font-weight:800;text-align:center}
+.cp{margin:0;font-size:12px!important;line-height:1.35;text-align:center;opacity:.9}
+.wm{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:4;opacity:.1;color:#10243f}
+.wm span{position:absolute;white-space:nowrap;font-weight:800;font-size:22px;transform:rotate(-24deg)}
+#panel{z-index:5}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+</style>
+</head><body>
+<header><p class="nm">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</p><a href="../">← Нүүр</a><h1>Гэр хайрцаг</h1><p id="note">Хуруугаараа эргүүлж үзээрэй</p></header>
 <div id="view"><canvas id="c" tabindex="0" role="img" aria-label="Дээвэр нь салдаг гэр хайрцгийн 3D загвар. Сумтай товчоор эргүүлнэ."></canvas></div>
 <div id="panel">
 <button id="lift">Дээвэр өргөх</button>
 <div class="row"><a href="ger-hairtsag-stl.zip" download>STL файл татах</a><a href="ger-hairtsag.3mf" download>3MF файл татах</a></div>
 <p>3D принтерээр хэвлэнэ. Өргөн 11.8 см, өндөр 7 см, 116 г орчим PLA. Тооно, хаалгыг цавуугаар наана.</p>
 <p>Туршиж хэвлээгүй загвар тул эхлээд мэргэжилтнээр шалгуулна. Жижиг хэсэгтэй, 3‑аас доош насны хүүхдэд өгөхгүй.</p>
+<p class="cp">© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
 </div>
+<div class="wm" id="wm" aria-hidden="true"></div>
+<script>
+{const w=document.getElementById('wm');for(let y=0;y<14;y++)for(let x=0;x<8;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.cssText='top:'+(y*130+30)+'px;left:'+(x*260+(y%2)*130-40)+'px';w.append(s)}
+for(const e of ['contextmenu','copy','cut','dragstart'])document.addEventListener(e,v=>v.preventDefault())}
+</script>
 <script src="../ger-3d/three.min.js"></script>
 <script>
 {
