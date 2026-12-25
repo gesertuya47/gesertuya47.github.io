@@ -68,6 +68,10 @@ li a{display:block}
 li a:active .pic{opacity:.8}
 @media(hover:hover){li a:hover .pic img,li a:hover .pic>svg{transform:scale(1.04)}li a:hover b{color:var(--blue)}}
 @media(max-width:699px){.t b{font-size:16px}.wide li:first-child{grid-column:1/-1}.wide li:first-child b{font-size:22px}}
+.soon{display:flex;align-items:center;gap:20px;padding:20px 22px;border-radius:12px;background:#EEF0FD;color:var(--blue)}
+.soon svg{flex:none;width:64px;height:64px}
+.soon b{display:block;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.soon span span{display:block;color:var(--soft);margin-top:3px}
 .empty{display:none;font-size:18px;padding:40px 0}
 footer{margin-top:72px;background:var(--blue);color:#fff;padding-block:36px 40px;font-size:15px;line-height:1.65}
 footer strong{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
@@ -136,6 +140,8 @@ const S=[
  ['Англи хэл · хосолсон хичээл','<small>ДУ · МТ</small>',[
   ['Дүрслэх урлагийн багаж хэрэгсэл англиар — видео','Англи хэл · ДУ · дуудлага + «Нэрлээд үз!» сорил',G+'video/urlagiin-bagaj-angli-du.mp4','▶','#3f8a5b'],
   ['Компьютерийн төхөөрөмж англиар — видео','Англи хэл · МТ · дуудлага + «Нэрлээд үз!» сорил',G+'video/computer-tohooromj-angli-mt.mp4','▶','#2d6aa3']]],
+ ['Төсөлт хичээлүүд','',[]], // хоосон [] бол «Удахгүй» гэж харагдана
+ ['Хөтөлбөр, төлөвлөгөө','',[]],
  ['Хэрэгсэл','<small>Шинэ жил</small>',[
   ['Нууц Өвлийн өвгөн','Бэлэг солилцооны сугалаа · эргэдэг хүрд',G+'nuuts-ovgon.html','✱','#b8232f']]],
  ['Тест, маягт','',[
@@ -191,11 +197,12 @@ const pic=(u,ic)=>{const s=IMG[u.replace(G,'')];if(s)return `<img src="data:imag
   const k=Object.keys(LINE).find(k=>u.includes(k));
   return `<svg viewBox="0 0 120 90" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${k?LINE[k]:`<text x="60" y="56" text-anchor="middle" font-size="32" fill="#fff" stroke="none">${ic}</text>`}</svg>`};
 const PLAY='<span class="play"><svg viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><path d="M1 0 13 7 1 14Z"/></svg></span>';
+const SOON=h=>`<div class="soon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${h.startsWith('Төсөлт')?'<path d="M23 40Q15 34 15 25A17 17 0 0 1 49 25Q49 34 41 40V46H23ZM25 53H39M32 46V31M26 26 32 31 38 26"/>':'<rect x="12" y="15" width="40" height="37" rx="5"/><path d="M12 26H52M22 10V19M42 10V19M21 36 24 39 30 33M36 36H44M21 45H44"/>'}</svg><span><b>Удахгүй</b><span>Энэ бүлэг бэлтгэгдэж байна.</span></span></div>`;
 const list=document.getElementById('list'),nav=document.getElementById('nav');
 S.forEach(([h,sm,items],i)=>{
   const sec=document.createElement('section');sec.id='b'+(i+1);if(!i)sec.className='wide';
-  sec.innerHTML=`<h2>${h} ${sm}</h2><ul>`+items.map(([t,d,u,ic])=>{const v=u.endsWith('.mp4');
-    return `<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${v?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`}).join('')+'</ul>';
+  sec.innerHTML=`<h2>${h} ${sm}</h2>`+(!items.length?SOON(h):'<ul>'+items.map(([t,d,u,ic])=>{const v=u.endsWith('.mp4');
+    return `<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${v?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`}).join('')+'</ul>');
   list.append(sec);
   nav.insertAdjacentHTML('beforeend',`<a href="#${sec.id}">${h.split(' · ')[0]}</a>`);
 });
@@ -204,7 +211,7 @@ const mark=()=>{let k=-1;secs.forEach((s,i)=>{if(s.offsetParent&&s.getBoundingCl
   [...nav.children].forEach((a,i)=>a.classList.toggle('on',i===k));const a=nav.children[Math.max(k,0)];nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})};
 addEventListener('scroll',mark,{passive:true});mark();
 const q=document.getElementById('q');
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;secs.forEach(s=>{let m=0;s.querySelectorAll('li').forEach(li=>{const ok=!v||li.dataset.k.includes(v);li.style.display=ok?'':'none';if(ok)m++});s.style.display=m?'':'none';n+=m});document.getElementById('none').style.display=n?'none':'block'});
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;secs.forEach(s=>{let m=0;s.querySelectorAll('li').forEach(li=>{const ok=!v||li.dataset.k.includes(v);li.style.display=ok?'':'none';if(ok)m++});s.style.display=m||!v?'':'none';n+=m});document.getElementById('none').style.display=n?'none':'block'});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){q.blur();document.querySelector('main').scrollIntoView()}});
 nav.addEventListener('click',()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input'))}});
 (function(){const w=document.getElementById('wm');for(let y=0;y<14;y++)for(let x=0;x<5;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.left=(x*25-6+(y%2)*12)+'%';s.style.top=(y*8)+'%';w.append(s)}})();
