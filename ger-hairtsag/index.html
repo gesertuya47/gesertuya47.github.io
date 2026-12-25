@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="mn"><head><meta charset="utf-8">
 <title>Гэр хайрцаг: 3D хэвлэх</title>
-<meta name="description" content="Дээвэр нь салдаг монгол гэр хайрцаг. Эргүүлж үзээд, 3D хэвлэх файлыг нь татна.">
+<meta name="description" content="Дээвэр нь салдаг монгол гэр хайрцаг. Эргүүлж, дээврийг нь өргөж үзээрэй.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;800&display=swap">
 <style>
@@ -37,8 +37,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 <div id="view"><canvas id="c" tabindex="0" role="img" aria-label="Дээвэр нь салдаг гэр хайрцгийн 3D загвар. Сумтай товчоор эргүүлнэ."></canvas></div>
 <div id="panel">
 <button id="lift">Дээвэр өргөх</button>
-<div class="row"><a href="ger-hairtsag-stl.zip" download>STL файл татах</a><a href="ger-hairtsag.3mf" download>3MF файл татах</a></div>
-<p>3D принтерээр хэвлэнэ. Өргөн 11.8 см, өндөр 7 см, 116 г орчим PLA. Тооно, хаалгыг цавуугаар наана.</p>
+<p>3D принтерээр хэвлэхэд зориулсан загвар. Өргөн 11.8 см, өндөр 7 см, 116 г орчим PLA. Тооно, хаалгыг цавуугаар наана.</p>
 <p>Туршиж хэвлээгүй загвар тул эхлээд мэргэжилтнээр шалгуулна. Жижиг хэсэгтэй, 3‑аас доош насны хүүхдэд өгөхгүй.</p>
 <p class="cp">© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
 </div>
@@ -55,7 +54,7 @@ const PARTS=[['base',13563,83502,'#f7f2e6'],['roof',9184,55104,'#fbf7ec'],['toon
 const $=i=>document.getElementById(i),T=THREE,cv=$('c'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const s={yaw:-.5,pitch:.42,zoom:1,lift:0},v={yaw:calm?-.5:-1.6,pitch:.42,zoom:1,lift:0};
 let gl;
-try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$('note').textContent='Энэ төхөөрөмж 3D зураг харуулж чадсангүй. Файлыг нь доороос татаж болно.'}
+try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$('note').textContent='Энэ төхөөрөмж 3D зураг харуулж чадсангүй. Өөр хөтчөөр нээгээд үзээрэй.'}
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(30,1,10,3000),top=new T.Group();scene.add(top);
 scene.add(new T.HemisphereLight('#ffffff','#d9a53a',1.15));
 const sun=new T.DirectionalLight('#fff6e6',1.9);sun.position.set(-120,220,120);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
