@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>Байрны план 3D</title>
+<meta name="description" content="Зураг зүйн интерактив хичээл: хоёр өрөө байрны план зургаас хана, тавилга нь босож 3D загвар болно. Сурагч хуруугаараа эргүүлж, ханыг дурын өндөрт таслан зүсэлтийг харж, дээрээс, урдаас, зүүнээс харагдацыг сольж, 6 даалгавар гүйцэтгэнэ. Цэнхэр зургийн дэвсгэртэй. Interactive floor plan to 3D dollhouse, technical drawing lesson.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans+Condensed:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--blue:#2359a8;--panel:light-dark(#fff,#10284d);--ink:light-dark(#12264a,#eef4ff);--soft:light-dark(#e6eefb,#1d3c6e);--mut:light-dark(#475a7d,#b4c6e6);--red:#d8322a;--ok:light-dark(#11703f,#7fe0a8);--no:light-dark(#b3231c,#ffa59e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:500 1rem/1.4 "Fira Sans Condensed","Roboto Condensed",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+#stage{position:relative;flex:1;min-height:0;overflow:hidden;color:#fff;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none;outline-offset:-4px}
+header{position:absolute;inset:0 0 auto;padding:.75rem 1rem;pointer-events:none}
+h1{margin:0;font-size:1.6rem;line-height:1.05;font-weight:800}
+#who{position:absolute;left:1rem;bottom:.6rem;display:flex;align-items:center;gap:.5rem;pointer-events:none;font-size:.9rem;line-height:1.15}#who img{width:2.8rem;height:2.8rem}
+header p{margin:.2rem 0 0;font-size:.95rem;max-width:26rem}
+.tag{position:absolute;left:0;top:0;pointer-events:none;text-align:center;font-size:.85rem;line-height:1.1;font-weight:700;white-space:nowrap;background:#fff;color:#12264a;padding:.2rem .4rem;border-radius:.25rem;will-change:transform}
+.tag.flat{background:none;color:#fff}
+.tag.h{background:#ffd9d6;color:#7d1610}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:2rem;font-size:1.1rem}
+#panel{background:var(--panel);padding:.75rem 1rem max(.75rem,env(safe-area-inset-bottom));display:grid;gap:.6rem;align-content:start;overflow-y:auto}
+.row{display:flex;gap:.5rem}.row>*{flex:1 1 0}
+button{font:inherit;font-weight:700;color:var(--ink);background:var(--soft);border:0;border-radius:.4rem;min-height:2.75rem;padding:.3rem .5rem;cursor:pointer;line-height:1.15}
+button[aria-pressed=true]{background:var(--blue);color:#fff}
+button.main{background:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:.18rem solid var(--red);outline-offset:.12rem}
+button.good{background:#11703f;color:#fff}button.bad{background:#b3231c;color:#fff}
+button:disabled{cursor:default}
+label{display:flex;justify-content:space-between;font-weight:700;gap:.5rem}
+output{font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:2rem;margin:0;touch-action:pan-y;appearance:none;-webkit-appearance:none;background:none}
+input::-webkit-slider-runnable-track{height:.5rem;border-radius:.25rem;background:var(--soft)}input::-moz-range-track{height:.5rem;border-radius:.25rem;background:var(--soft)}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:1.7rem;height:1.7rem;margin-top:-.6rem;border-radius:50%;background:var(--red)}input::-moz-range-thumb{width:1.7rem;height:1.7rem;border:0;border-radius:50%;background:var(--red)}
+#note{margin:0;min-height:4.2em;color:var(--mut)}
+#q{margin:0;font-size:1.15rem;line-height:1.25;font-weight:700}
+#fb{margin:0;min-height:2.8em}#fb.y{color:var(--ok)}#fb.n{color:var(--no)}
+.opts{display:grid;gap:.4rem}.opts button{text-align:left;padding-inline:.8rem}
+[hidden]{display:none!important}
+@media(min-aspect-ratio:1/1){body{flex-direction:row}#panel{width:22rem;padding:1.1rem;gap:.8rem}}
+</style></head><body>
+<main id="stage"><canvas id="c" tabindex="0" aria-label="Байрны 3D загвар. Сумтай товчоор эргүүлнэ."></canvas><div id="tags"></div>
+<header><h1>Байрны план 3D</h1><p id="sub">Хуруугаар эргүүл, томруул, өрөөн дээр дар.</p></header><div id="who"><img src="data:image/webp;base64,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" alt="GDDG лого" width="160" height="160"><span><b>Д.Гэсэртуяа</b><br>НЕБ-ын Сэтгэмж сургууль</span></div><div id="msg">3D загварыг ачаалж байна…</div></main>
+<section id="panel">
+<div id="look" style="display:contents">
+<button class="main" id="play">3D болгож босгох</button>
+<div><label for="cut"><span>Ханыг таслах өндөр</span><output id="hv" for="cut"></output></label><input type="range" id="cut" min="0" max="2.7" step="0.05" value="0"></div>
+<div class="row" id="views"></div>
+<div class="row"><button id="fur" aria-pressed="true">Тавилга</button><button id="dim" aria-pressed="true">Хэмжээс</button><button id="quiz">Даалгавар</button></div>
+<p id="note" aria-live="polite"></p>
+</div>
+<div id="task" style="display:contents" hidden>
+<label><span id="qn"></span><span id="sc"></span></label><p id="q"></p><div class="opts" id="opts"></div><p id="fb" aria-live="polite"></p>
+<div class="row"><button id="back">Загвар руу буцах</button><button class="main" id="next">Дараагийн</button></div>
+</div>
+</section>
+<script src="three.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),R=document.documentElement;
+// Зарим утасны хөтөч босоо үед ч компьютерийн өргөнөөр нээдэг: тэр үед бүх хэмжээг томруулна.
+const fitText=()=>{const w=innerWidth,h=innerHeight,touch=navigator.maxTouchPoints>0;
+  let k=1;if(touch&&w>600&&h/w>1.5)k=w/400;else if(touch&&w>=900&&screen.width&&Math.min(screen.width,screen.height)<500&&w>h)k=Math.max(1,h/420);
+  R.style.fontSize=16*k+'px'};
+fitText();
+
+// ---------- Байрны өгөгдөл (метр). x: зүүнээс баруун, z: дээрээс доош (план дээр) ----------
+const W=9,D=7,T=.3,H=2.7;
+const rooms=[
+ {id:'kit',n:'Гал тогоо',x:0,z:0,w:3.6,d:3,c:'#e9dcc3'},
+ {id:'hall',n:'Коридор',x:3.7,z:0,w:3,d:3,c:'#d9c3a0'},
+ {id:'bath',n:'Угаалгын өрөө',x:6.8,z:0,w:2.2,d:3,c:'#bfe0e6'},
+ {id:'liv',n:'Зочны өрөө',x:0,z:3.1,w:5.2,d:3.9,c:'#d8b184'},
+ {id:'bed',n:'Унтлагын өрөө',x:5.3,z:3.1,w:3.7,d:3.9,c:'#d8b184'}];
+const m2=r=>(r.w*r.d).toFixed(1);
+// Хана: тэнхлэг, эхлэл-төгсгөл, зузааны хязгаар, нүх [a,b,төрөл], аль тал
+const walls=[
+ {ax:'x',a:-T,b:W+T,p:-T,q:0,side:'n',o:[[4.7,5.6,'d']]},
+ {ax:'x',a:-T,b:W+T,p:D,q:D+T,side:'s',o:[[1.4,3.6,'w'],[6.3,8.1,'w']]},
+ {ax:'z',a:0,b:D,p:-T,q:0,side:'w',o:[[.8,2.2,'w']]},
+ {ax:'z',a:0,b:D,p:W,q:W+T,side:'e',o:[]},
+ {ax:'x',a:0,b:W,p:3,q:3.1,o:[[4,4.9,'d'],[5.5,6.3,'d']]},
+ {ax:'z',a:0,b:3,p:3.6,q:3.7,o:[[1.4,2.2,'d']]},
+ {ax:'z',a:0,b:3,p:6.7,q:6.8,o:[[1.6,2.3,'d']]},
+ {ax:'z',a:3.1,b:D,p:5.2,q:5.3,o:[]}];
+// Хаалга: нугас, өргөн, хаалттай чиглэл, нээлттэй чиглэл
+const doors=[[4.7,0,.9,1,0,0,1],[4.9,3.1,.9,-1,0,0,1],[5.5,3.1,.8,1,0,0,1],[3.6,1.4,.8,0,1,-1,0],[6.8,2.3,.7,0,-1,1,0]];
+const wood='#a9743f',dark='#3c4658',wh='#f7f7f4',grey='#c9d0d8',teal='#2f8f8b',red='#d8574b',sand='#efe3cd',green='#4c9a55';
+// Тавилга: өрөө, x,z,w,d, доод, дээд өндөр, өнгө, 1 = планд зурахгүй
+const furn=[
+ ['kit',0,0,2.9,.6,0,.86,wh],['kit',0,0,2.9,.62,.86,.9,dark,1],['kit',.7,.1,.6,.4,.9,.92,grey],['kit',1.9,.06,.6,.5,.9,.93,'#1b1f27'],['kit',2.95,0,.62,.62,0,1.9,grey],['kit',0,0,.6,.33,1.45,2.15,teal,1],['kit',1.4,0,1.5,.33,1.45,2.15,teal,1],
+ ['kit',.55,1.55,1.2,.75,.71,.75,wood],['kit',.62,1.62,.07,.07,0,.71,wood,1],['kit',1.61,1.62,.07,.07,0,.71,wood,1],['kit',.62,2.16,.07,.07,0,.71,wood,1],['kit',1.61,2.16,.07,.07,0,.71,wood,1],
+ ['kit',.65,1.1,.4,.38,0,.45,red],['kit',1.25,1.1,.4,.38,0,.45,red],['kit',.65,2.38,.4,.38,0,.45,red],['kit',1.25,2.38,.4,.38,0,.45,red],
+ ['hall',5.85,.03,.82,.6,0,2.2,wood],['hall',3.75,.1,.38,1,0,.45,teal],
+ ['bath',8.2,.05,.75,1.7,0,.56,wh],['bath',8.28,.13,.59,1.54,.56,.57,'#8fd0e0'],['bath',7.58,.03,.42,.2,0,.8,wh],['bath',7.6,.23,.38,.48,0,.42,wh],['bath',6.85,.05,.6,.6,0,.85,grey],['bath',8.3,2.5,.65,.47,.6,.85,wh],['bath',8.42,2.58,.41,.28,.85,.86,'#8fd0e0'],
+ ['liv',1.25,3.95,2.3,2.4,0,.02,sand],['liv',.08,3.95,.95,2.4,0,.42,teal],['liv',.08,3.95,.25,2.4,.42,.82,teal],['liv',.33,3.95,.7,.2,.42,.62,teal],['liv',.33,6.15,.7,.2,.42,.62,teal],['liv',1.75,4.6,.65,1.1,.32,.38,wood],['liv',1.95,4.8,.25,.7,.02,.32,dark,1],['liv',4.72,4.4,.44,1.7,0,.45,wood],['liv',5.08,4.65,.06,1.2,.6,1.25,'#1b1f27'],['liv',.35,3.13,1.3,.34,0,2,wood],['liv',.12,6.5,.36,.36,0,.35,red],['liv',.05,6.43,.5,.5,.35,1.2,green],
+ ['bed',6.9,4.35,2.05,1.65,0,.32,wood],['bed',6.95,4.38,1.95,1.59,.32,.5,wh],['bed',6.94,4.36,1.35,1.63,.5,.55,red],['bed',8.4,4.5,.42,.6,.5,.62,sand],['bed',8.4,5.24,.42,.6,.5,.62,sand],['bed',8.92,4.35,.07,1.65,0,1.05,wood,1],['bed',8.55,3.88,.42,.4,0,.5,wood],['bed',8.55,6.08,.42,.4,0,.5,wood],['bed',6.9,3.13,2.05,.55,0,2.2,wood],
+ ['bed',5.33,5.2,.6,1.3,.71,.75,wood],['bed',5.35,5.22,.5,.06,0,.71,wood,1],['bed',5.35,6.42,.5,.06,0,.71,wood,1],['bed',6,5.62,.42,.42,0,.45,teal]];
+
+const init=()=>{
+if(!window.THREE){$('msg').textContent='3D сан ачаалагдсангүй. Интернэтээ шалгаад хуудсаа дахин нээнэ үү.';return}
+const cv=$('c');let gl;
+try{gl=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){$('msg').textContent='Энэ хөтөч 3D (WebGL) дэмжихгүй байна. Chrome хөтчөөр нээгээд үзнэ үү.';return}
+gl.setClearColor('#2359a8');gl.shadowMap.enabled=true;gl.shadowMap.type=THREE.PCFSoftShadowMap;gl.shadowMap.autoUpdate=false;
+const sc=new THREE.Scene(),cam=new THREE.OrthographicCamera(-1,1,1,-1,.1,100);
+sc.add(new THREE.HemisphereLight('#ffffff','#b9c4dc',.72));
+const sun=new THREE.DirectionalLight('#fff4e0',.5);sun.position.set(-3,14,12);sun.target.position.set(4.5,0,3.5);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.02;
+Object.assign(sun.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:35});sc.add(sun,sun.target);
+
+// ---------- План зураг (canvas текстур) ----------
+const PX=150,x0=-2.1,z0=-1.6,PW=12.6,PD=10.8;
+const planTex=(what,flip)=>{const k=document.createElement('canvas');k.width=PW*PX;k.height=PD*PX;const g=k.getContext('2d');
+ const X=x=>(x-x0)*PX,Z=z=>(z-z0)*PX;g.strokeStyle=g.fillStyle='#fff';g.lineCap='square';
+ const ln=(a,b,c,d,w=2.5)=>{g.lineWidth=w;g.beginPath();g.moveTo(X(a),Z(b));g.lineTo(X(c),Z(d));g.stroke()};
+ if(what=='fur'){furn.forEach(f=>{if(f[8])return;g.lineWidth=2.5;g.fillStyle='#2359a8';g.fillRect(X(f[1]),Z(f[2]),f[3]*PX,f[4]*PX);g.strokeRect(X(f[1]),Z(f[2]),f[3]*PX,f[4]*PX)})}
+ if(what=='base'){
+  walls.forEach(w=>w.o.forEach(([a,b,t])=>{if(t=='w')[w.p,(w.p+w.q)/2,w.q].forEach(v=>w.ax=='x'?ln(a,v,b,v):ln(v,a,v,b))}));
+  doors.forEach(([x,z,w,cx,cz,ox,oz])=>{ln(x,z,x+ox*w,z+oz*w,6);const a=Math.atan2(cz,cx),b=Math.atan2(oz,ox);g.lineWidth=2;g.beginPath();g.arc(X(x),Z(z),w*PX,a,b,Math.sin(b-a)<0);g.stroke()})}
+ if(what=='dim'){
+  g.font='700 42px "Fira Sans Condensed",sans-serif';g.textAlign='center';g.textBaseline='bottom';
+  const tick=(x,z)=>ln(x-.09,z+.09,x+.09,z-.09,5);
+  const hd=(xs,z,from)=>{ln(xs[0]-.15,z,xs[xs.length-1]+.15,z);xs.forEach(x=>{ln(x,from,x,z+(z>from?.12:-.12),1.5);tick(x,z)});for(let i=1;i<xs.length;i++){const l=xs[i]-xs[i-1];if(l>.35)g.fillText(Math.round(l*1000),X((xs[i]+xs[i-1])/2),Z(z)-6)}};
+  const vd=(zs,x,from)=>{ln(x,zs[0]-.15,x,zs[zs.length-1]+.15);zs.forEach(z=>{ln(from,z,x-.12,z,1.5);tick(x,z)});for(let i=1;i<zs.length;i++){const l=zs[i]-zs[i-1];if(l>.35){g.save();g.translate(X(x)+(flip?6:-6),Z((zs[i]+zs[i-1])/2));g.rotate(flip?Math.PI/2:-Math.PI/2);g.fillText(Math.round(l*1000),0,0);g.restore()}}};
+  hd([0,3.6,3.7,6.7,6.8,9],-.8,-.35);
+  hd([0,5.2,5.3,9],7.95,7.35);hd([-.3,9.3],8.6,7.35);
+  vd([0,3,3.1,7],-.8,-.35);vd([-.3,7.3],-1.45,-.35)}
+ const t=new THREE.CanvasTexture(k);t.anisotropy=gl.capabilities.getMaxAnisotropy();return t};
+const flat=(w,d,x,z,y,mat)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat);m.rotation.x=-Math.PI/2;m.position.set(x+w/2,y,z+d/2);sc.add(m);return m};
+const sheet=(what,y,o)=>{const m=flat(PW,PD,x0,z0,y,new THREE.MeshBasicMaterial({map:planTex(what),transparent:true,depthWrite:false}));m.renderOrder=o;return m};
+const shadow=flat(40,40,-15,-16,-.02,new THREE.ShadowMaterial({opacity:.22}));shadow.receiveShadow=true;
+const floors=rooms.map((r,i)=>{const k=document.createElement('canvas');k.width=k.height=256;const g=k.getContext('2d');g.fillStyle=r.c;g.fillRect(0,0,256,256);
+ g.strokeStyle='rgba(60,40,20,.22)';g.lineWidth=2;const tile=r.id=='kit'||r.id=='bath',n=tile?2:4;for(let j=0;j<n;j++){const v=j*256/n+1;g.beginPath();g.moveTo(0,v);g.lineTo(256,v);if(tile){g.moveTo(v,0);g.lineTo(v,256)}else{const s=(j*97)%256;g.moveTo(s,v);g.lineTo(s,v+64)}g.stroke()}
+ const t=new THREE.CanvasTexture(k);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(r.w/.8,r.d/.8);
+ const m=flat(r.w+.1,r.d+.1,r.x-.05,r.z-.05,0,new THREE.MeshLambertMaterial({map:t,transparent:true,opacity:0}));m.receiveShadow=true;m.renderOrder=1;return m});
+const base=sheet('base',.006,2),furLine=sheet('fur',.004,2),dims=sheet('dim',.004,2);
+let dimA=dims.material.map,dimB=planTex('dim',true);
+const hi=flat(1,1,0,0,.012,new THREE.MeshBasicMaterial({color:'#ff6a5e',transparent:true,opacity:.6,depthWrite:false}));hi.renderOrder=3;hi.visible=false;
+
+// ---------- Хана ----------
+const box=new THREE.BoxGeometry(1,1,1),segs=[],sideMats={};
+const mats=s=>sideMats[s]||(sideMats[s]={body:new THREE.MeshLambertMaterial({color:'#f4f3ee',transparent:true}),cap:new THREE.MeshBasicMaterial({color:'#fff',transparent:true}),glass:new THREE.MeshLambertMaterial({color:'#9fd8f2',transparent:true,opacity:.5,depthWrite:false}),frame:new THREE.MeshLambertMaterial({color:'#ffffff',transparent:true})});
+const seg=(w,a,b,y0,y1,kind)=>{const M=mats(w.side||'in'),mid=(w.p+w.q)/2,thin=kind=='glass'?.03:kind=='frame'?.1:0,p=thin?mid-thin/2:w.p,q=thin?mid+thin/2:w.q;
+ const b1=kind=='glass'?M.glass:kind=='frame'?M.frame:M.body,mesh=new THREE.Mesh(box,kind=='wall'?[b1,b1,M.cap,b1,b1,b1]:b1);
+ const g=w.ax=='x'?[a,b,p,q]:[p,q,a,b];mesh.position.set((g[0]+g[1])/2,0,(g[2]+g[3])/2);mesh.scale.set(g[1]-g[0],1,g[3]-g[2]);
+ mesh.castShadow=kind=='wall';mesh.receiveShadow=true;sc.add(mesh);segs.push({mesh,y0,y1,full:y0==0&&y1==H})};
+walls.forEach(w=>{let s=w.a;w.o.forEach(([a,b,t])=>{seg(w,s,a,0,H,'wall');
+  if(t=='w'){seg(w,a,b,0,.9,'wall');seg(w,a,b,.9,2.4,'glass');seg(w,a,b,2.4,H,'wall');[a,(a+b)/2-.03,b-.06].forEach(v=>seg(w,v,v+.06,.9,2.4,'frame'));seg(w,a,b,.9,.96,'frame');seg(w,a,b,2.34,2.4,'frame')}
+  else seg(w,a,b,2.1,H,'wall');s=b});seg(w,s,w.b,0,H,'wall')});
+const doorMat=new THREE.MeshLambertMaterial({color:'#b98552'});
+doors.forEach(([x,z,w,,,ox,oz])=>{const m=new THREE.Mesh(box,doorMat),t=.05;m.scale.set(ox?w:t,1,oz?w:t);m.position.set(x+ox*w/2,0,z+oz*w/2);m.castShadow=m.receiveShadow=true;sc.add(m);segs.push({mesh:m,y0:0,y1:2.1})});
+const FG=new THREE.Group();sc.add(FG);const fm={};
+furn.forEach(([room,x,z,w,d,a,b,c])=>{const m=new THREE.Mesh(box,fm[c]||(fm[c]=new THREE.MeshLambertMaterial({color:c})));m.scale.set(w,b-a,d);m.position.set(x+w/2,(a+b)/2,z+d/2);m.castShadow=m.receiveShadow=true;m.userData.room=room;FG.add(m)});
+const pole=new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(0,0,0),new THREE.Vector3(0,1,0)]),new THREE.LineBasicMaterial({color:'#ffb3ad'}));pole.position.set(9.85,0,7.85);sc.add(pole);
+
+// ---------- Төлөв, камер ----------
+const ISO=Math.acos(1/Math.sqrt(3)),VIEWS={top:[0,0,'Дээрээс'],front:[0,Math.PI/2,'Урдаас'],left:[-Math.PI/2,Math.PI/2,'Зүүнээс'],iso:[-Math.PI/4,ISO,'Изометр']};
+const S=window.planState={h:0,az:0,po:0,zoom:1,fur:true,dim:true,sel:null,view:'top',quiz:-1,score:0,done:false};
+const tags=rooms.map(r=>{const e=document.createElement('div');e.className='tag';e.innerHTML=r.n.replace(/^(Угаалгын|Унтлагын) /,'$1<br>')+'<br>'+m2(r)+' м²';$('tags').append(e);return e});
+const hTag=document.createElement('div');hTag.className='tag h';$('tags').append(hTag);
+const v=new THREE.Vector3(),ctr=new THREE.Vector3(4.5,0,3.5),dir=new THREE.Vector3(),up=new THREE.Vector3(),rt=new THREE.Vector3();
+let vw=1,vh=1,need=false,anim=null;
+const ask=()=>{if(!need){need=true;requestAnimationFrame(draw)}};
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const draw=now=>{need=false;
+ if(anim){const t=anim.d?Math.min(1,(now-anim.t)/anim.d):1,e=t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;for(const k in anim.to)S[k]=anim.from[k]+(anim.to[k]-anim.from[k])*e;if(t<1)ask();else{anim=null;note()}}
+ const h=S.h,grow=smooth(0,1.1,h),elev=S.po<1.5;
+ segs.forEach(s=>{const y1=Math.min(h,s.y1),t=s.full?Math.max(y1,.012):y1;s.mesh.visible=t-s.y0>.004;if(s.mesh.visible){s.mesh.scale.y=t-s.y0;s.mesh.position.y=(t+s.y0)/2}});
+ FG.visible=S.fur&&grow>.01;FG.scale.y=Math.max(grow,.001);
+ furLine.visible=S.fur&&grow<.99;furLine.material.opacity=1-grow;
+ floors.forEach(f=>{f.visible=grow>.01;f.material.opacity=grow});base.material.opacity=1-smooth(.1,.9,h)*.75;
+ base.visible=elev;dims.visible=S.dim&&elev;dims.material.map=S.po>.5&&Math.sin(S.az)<-.35?dimB:dimA;
+ dir.set(Math.sin(S.po)*Math.sin(S.az),Math.cos(S.po),Math.sin(S.po)*Math.cos(S.az));
+ up.set(-Math.cos(S.po)*Math.sin(S.az),Math.sin(S.po),-Math.cos(S.po)*Math.cos(S.az));rt.crossVectors(up,dir);
+ // Харагч руу харсан гадна ханыг тунгалаг болгоно (өндрийн харагдацад биш)
+ const nrm={n:[0,-1],s:[0,1],w:[-1,0],e:[1,0]},tilt=smooth(.35,.8,S.po)*(elev?1:0)*smooth(.6,1.2,h);
+ const cutc=h>.05&&h<H-.01;
+ for(const k in sideMats){const M=sideMats[k],n=nrm[k],f=n?smooth(.1,.35,n[0]*dir.x+n[1]*dir.z)*tilt:0,o=1-.8*f;
+  for(const p of['body','cap','frame']){M[p].opacity=o;M[p].depthWrite=o>.95}M.glass.opacity=.5*(1-.6*f);M.cap.color.set(cutc?'#e8453b':'#ffffff')}
+ // Зургийг дэлгэцэнд багтаах
+ const d=S.dim&&elev,b=S.po>.3?(d?[-1.8,10.3,-1.4,8.8]:[-.6,10.3,-.6,8.5]):d?[-1.8,9.6,-1.4,8.8]:[-.6,9.6,-.6,7.6];let L=1e9,Rr=-1e9,B=1e9,Tt=-1e9;
+ for(const x of[b[0],b[1]])for(const z of[b[2],b[3]])for(const y of[0,Math.max(h,.3)]){v.set(x,y,z).sub(ctr);const a=v.dot(rt),c=v.dot(up);L=Math.min(L,a);Rr=Math.max(Rr,a);B=Math.min(B,c);Tt=Math.max(Tt,c)}
+ const rem=parseFloat(R.style.fontSize),headPx=Math.min(vh*.3,rem*4.6),pad=rem*.6,s=Math.min((vw-2*pad)/(Rr-L),(vh-headPx-pad)/(Tt-B))*S.zoom;
+ const cx=(L+Rr)/2,cy=(B+Tt)/2+(headPx-pad)/2/s;
+ cam.left=cx-vw/2/s;cam.right=cx+vw/2/s;cam.bottom=cy-vh/2/s;cam.top=cy+vh/2/s;
+ cam.position.copy(ctr).addScaledVector(dir,40);cam.up.copy(up);cam.lookAt(ctr);cam.updateProjectionMatrix();cam.updateMatrixWorld();
+ const r=rooms.find(r=>r.id==S.sel);hi.visible=!!r&&elev;if(r){hi.scale.set(r.w,r.d,1);hi.position.set(r.x+r.w/2,.012,r.z+r.d/2)}
+ const ph=Math.max(h,.001);pole.visible=S.po>.3&&h>.05;pole.scale.y=ph;
+ const put=(e,x,y,z,on)=>{e.hidden=!on;if(on){v.set(x,y,z).project(cam);e.style.transform=`translate(${(v.x+1)/2*vw}px,${(1-v.y)/2*vh}px) translate(-50%,-50%)`}};
+ rooms.forEach((r,i)=>{tags[i].classList.toggle('flat',!S.fur&&h<.1);put(tags[i],r.x+r.w/2,r.id=='kit'?0:.02,r.z+r.d/2+(r.id=='kit'?-.02:.0),S.quiz<0&&(S.po<.4||(S.sel==r.id&&S.po<1.35)))});
+ put(hTag,9.85,h+.3,7.85,pole.visible);hTag.textContent=h.toFixed(2)+' м';
+ $('hv').textContent=h.toFixed(2)+' м';if(document.activeElement!=$('cut')||anim)$('cut').value=h;
+ gl.shadowMap.needsUpdate=true;gl.render(sc,cam)};
+const go=(to,ms=900)=>{if('az'in to){const full=2*Math.PI;S.az-=Math.round((S.az-to.az)/full)*full}
+ anim={t:performance.now(),d:matchMedia('(prefers-reduced-motion:reduce)').matches?0:ms,from:Object.fromEntries(Object.keys(to).map(k=>[k,S[k]])),to};ask()};
+
+const note=()=>{const h=S.h,r=rooms.find(r=>r.id==S.sel);let t;
+ if(r)t=`${r.n}: ${r.w.toFixed(1)} м × ${r.d.toFixed(1)} м = ${m2(r)} м².`;
+ else if(S.view=='front'||S.view=='left')t=(S.view=='front'?'Урдаас харахад байрны өргөн, өндөр':'Зүүнээс харахад байрны гүн, өндөр')+' харагдана. Цонхны тавцан 0.90 м, дээд ирмэг 2.40 м.';
+ else if(h<.05)t='План бол байрыг хэвтээ хавтгайгаар зүсээд дээрээс нь харсан зураг. Хэмжээсийг миллиметрээр бичсэн.';
+ else if(h<.9)t='Энэ түвшинд хана, хаалга зүсэгдэнэ. Цонх хараахан зүсэгдээгүй, тавцан нь 0.90 м-ээс эхэлнэ.';
+ else if(h<2.1)t='Улаан гадаргуу бол зүсэлт. Хана, хаалга, цонх гурвуулаа зүсэгдэж байна. Барилгын планыг ийм түвшинд зүсэж зурдаг.';
+ else if(h<2.4)t='Хаалганы дээд ирмэг 2.10 м өнгөрсөн. Одоо зөвхөн хана, цонх зүсэгдэж байна.';
+ else if(h<H-.01)t='Цонхны дээд ирмэг 2.40 м өнгөрсөн. Зөвхөн хана зүсэгдэж байна.';
+ else t='Хана бүрэн өндрөө авлаа: 2.70 м. Харагч руу харсан гадна ханыг дотор талыг нь харуулахын тулд тунгалаг болгосон.';
+ $('note').textContent=t;$('play').textContent=h>.05?'План руу буцаах':'3D болгож босгох';
+ for(const b of $('views').children)b.setAttribute('aria-pressed',b.dataset.v==S.view)};
+const view=(k,extra={},ms)=>{S.view=k;S.sel=S.quiz<0?null:S.sel;const q=VIEWS[k];go({az:q[0],po:q[1],zoom:1,...extra},ms);note()};
+$('views').innerHTML=Object.entries(VIEWS).map(([k,q])=>`<button data-v="${k}">${q[2]}</button>`).join('');
+$('views').onclick=e=>{const k=e.target.dataset.v;if(k)view(k,(k=='front'||k=='left')&&S.h<.1?{h:H}:{})};
+$('play').onclick=()=>S.h>.05?view('top',{h:0},1800):view('iso',{h:H},2600);
+$('cut').oninput=e=>{S.sel=null;S.h=+e.target.value;if(anim){delete anim.to.h;delete anim.from.h}
+ if(S.po<.3&&S.view=='top'&&S.h>.05)view('iso');note();ask()};
+const tog=(id,k)=>$(id).onclick=()=>{S[k]=!S[k];$(id).setAttribute('aria-pressed',S[k]);ask()};tog('fur','fur');tog('dim','dim');
+
+// ---------- Хуруу, хулгана ----------
+const P=new Map();let moved=0,pinch=0;const ray=new THREE.Raycaster();
+const hit=e=>{const q=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-q.left)/q.width*2-1,y:1-(e.clientY-q.top)/q.height*2},cam);
+ if(FG.visible){const o=ray.intersectObjects(FG.children)[0];if(o)return o.object.userData.room}
+ const o=ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0,1,0),0),v);const r=o&&rooms.find(r=>o.x>=r.x&&o.x<=r.x+r.w&&o.z>=r.z&&o.z<=r.z+r.d);return r&&r.id};
+const gap=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size==1)moved=0;if(P.size==2){pinch=gap();moved=99}};
+cv.onpointermove=e=>{const p=P.get(e.pointerId);if(!p)return;const dx=e.clientX-p.x,dy=e.clientY-p.y;
+ if(P.size==1){moved+=Math.hypot(dx,dy);if(moved<parseFloat(R.style.fontSize)*.45){p.x=e.clientX;p.y=e.clientY;return}anim=anim&&'h'in anim.to?{...anim,from:{h:anim.from.h},to:{h:anim.to.h}}:null;S.az-=dx/vw*4;S.po=Math.min(Math.PI/2,Math.max(0,S.po-dy/vw*3));if(S.view){S.view=null;note()}}
+ p.x=e.clientX;p.y=e.clientY;if(P.size==2){const g=gap();if(pinch>0)zoom(g/pinch);pinch=g}ask()};
+const zoom=k=>{S.zoom=Math.min(4,Math.max(.6,S.zoom*k));ask()};
+cv.onpointerup=e=>{const tap=P.size==1&&moved<parseFloat(R.style.fontSize)*.45;P.delete(e.pointerId);if(tap&&S.po<1.45){const id=hit(e);if(S.quiz>=0)answer(id);else{S.sel=id==S.sel?null:id||null;note();ask()}}};
+cv.onpointercancel=e=>P.delete(e.pointerId);
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0012))},{passive:false});
+cv.onkeydown=e=>{const k={ArrowLeft:[.12,0],ArrowRight:[-.12,0],ArrowUp:[0,-.1],ArrowDown:[0,.1]}[e.key];if(k){e.preventDefault();S.az+=k[0];S.po=Math.min(Math.PI/2,Math.max(0,S.po+k[1]));S.view=null;note();ask()}else if(e.key=='+'||e.key=='=')zoom(1.15);else if(e.key=='-')zoom(.87)};
+
+// ---------- Даалгавар ----------
+const Q=[
+ {q:'Планаас угаалгын өрөөг олоод дээр нь дар.',tap:'bath',v:'top',h:0,y:'Зөв. Ванн, суултуур, угаалтуурын тэмдэглэгээгээр нь танина.',n:'Ванн, суултуур хаана зурагдсаныг хараарай.'},
+ {q:'Планд хаалганы дэргэдэх дөрөвний нэг нум юуг заадаг вэ?',o:['Хаалга аль тийш онгойхыг','Хананы зузааныг','Цонхны хэлбэрийг'],a:0,v:'top',h:0,y:'Зөв. Нум нь хаалганы хавтас онгойхдоо явах замыг заана.',n:'Нум хаалганы нугаснаас эхэлж байгааг анзаараарай.'},
+ {q:'Гал тогооны дотор хэмжээ 3600 × 3000 мм. Талбай нь хэд вэ?',o:['6.6 м²','10.8 м²','108 м²'],a:1,v:'top',h:0,y:'Зөв. 3.6 м × 3.0 м = 10.8 м².',n:'Эхлээд миллиметрийг метр болгоод, дараа нь үржүүлээрэй.'},
+ {q:'Байрыг 0.50 м өндөрт зүсвэл цонх зүсэгдэх үү?',o:['Тийм, зүсэгдэнэ','Үгүй, цонх түүнээс дээр байгаа'],a:1,v:'iso',h:.5,y:'Зөв. Цонхны тавцан 0.90 м өндөрт байгаа.',n:'Загварыг хараарай: цонхны оронд хана л зүсэгдсэн байна.'},
+ {q:'Урдаас харсан зургаас аль хэмжээг мэдэх боломжгүй вэ?',o:['Байрны өргөн','Байрны өндөр','Байрны гүн'],a:2,v:'front',h:H,y:'Зөв. Гүнийг дээрээс эсвэл зүүнээс харж мэднэ.',n:'Энэ зурагт хэвтээ болон босоо чиглэл хоёулаа харагдаж байна. Аль нь үлдэв?'},
+ {q:'Хамгийн том талбайтай өрөөг олоод дээр нь дар.',tap:'liv',v:'iso',h:1.5,y:'Зөв. Зочны өрөө 5.2 м × 3.9 м = 20.3 м².',n:'Хэмжээсийг нь үржүүлж харьцуулаарай.'}];
+let tried=false;
+const step=i=>{S.quiz=i;S.done=false;tried=false;S.sel=null;const q=Q[i];$('look').hidden=true;$('look').style.display='none';$('task').hidden=false;$('fb').textContent='';$('fb').className='';
+ $('next').disabled=false;
+ if(!q){$('qn').textContent='Дууслаа';$('sc').textContent='';$('q').textContent=`${Q.length} даалгавраас ${S.score}-г анхны оролдлогоор зөв хийлээ.`;$('opts').innerHTML='';$('next').hidden=false;$('next').textContent='Дахин хийх';view('iso',{h:H},1200);return}
+ $('qn').textContent=`Даалгавар ${i+1} / ${Q.length}`;$('sc').textContent=`Зөв: ${S.score}`;$('q').textContent=q.q;$('opts').innerHTML=(q.o||[]).map((t,k)=>`<button data-k="${k}">${t}</button>`).join('');
+ $('next').hidden=true;$('next').textContent=i==Q.length-1?'Дүн харах':'Дараагийн';view(q.v,{h:q.h},1000)};
+const answer=(k,btn)=>{const q=Q[S.quiz];if(!q||S.done||k==null||(!btn&&!q.tap))return;const ok=q.tap?k==q.tap:k==q.a;
+ if(q.tap)S.sel=k;if(ok){S.done=true;if(!tried)S.score++;$('next').hidden=false;$('sc').textContent=`Зөв: ${S.score}`;for(const b of $('opts').children)b.disabled=true}tried=true;
+ if(btn)btn.className=ok?'good':'bad';$('fb').className=ok?'y':'n';$('fb').textContent=ok?q.y:(q.tap?`Энэ бол ${rooms.find(r=>r.id==k).n.toLowerCase()}. `:'Дахин бодоорой. ')+q.n;ask()};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(b)answer(+b.dataset.k,b)};
+$('quiz').onclick=()=>{S.score=0;if(!S.fur)$('fur').click();if(!S.dim)$('dim').click();step(0)};
+$('next').onclick=()=>{if(S.quiz>=Q.length){S.score=0;step(0)}else step(S.quiz+1)};
+$('back').onclick=()=>{S.quiz=-1;S.sel=null;$('look').hidden=false;$('look').style.display='contents';$('task').hidden=true;note();ask()};
+
+const size=()=>{fitText();const q=$('stage').getBoundingClientRect();vw=q.width;vh=q.height;gl.setPixelRatio(Math.min(devicePixelRatio,2));gl.setSize(vw,vh,false);draw(performance.now())};
+const ro=new ResizeObserver(size);ro.observe($('stage'));addEventListener('resize',size);
+$('msg').remove();note();size();
+if(document.fonts)document.fonts.load('700 42px "Fira Sans Condensed"','0123').then(()=>{dimA=planTex('dim');dimB=planTex('dim',true);ask()}).catch(()=>{});
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot){hot.snapshot(()=>({h:S.h,az:S.az,po:S.po,view:S.view,quiz:S.quiz,score:S.score}));
+ const back=d=>{if(!d||d.h==null)return;if(d.quiz>=0){S.score=d.score||0;step(d.quiz)}else{S.h=d.h;S.az=d.az;S.po=d.po;S.view=d.view;note();ask()}};hot.ready?hot.ready(back):back(hot.data)}
+};
+init();
+}</script><script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="/toolo.js" defer></script>
+</body></html>
