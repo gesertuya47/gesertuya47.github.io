@@ -118,10 +118,10 @@ const years=[...new Set(D.map(d=>d[1].slice(0,4)))],inYear=y=>D.filter(d=>d[1].s
 const sheet=(x,y,r,n)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M5 7h112l26 26v155H5z" fill="#123675"/><path d="M0 0h112l26 26v155H0z" fill="#fff"/><path d="M112 0v26h26z" fill="#b9cdf2"/><text x="14" y="42" font-size="25" font-weight="700" fill="#1d4fae">${n}</text><path d="M14 64h108M14 82h108M14 100h92M14 118h108M14 136h64" stroke="#c4d3ee" stroke-width="7"/></g>`;
 const P=[`<h1>Боловсролын салбарт хэрэгжиж буй тушаал, шийдвэрүүд</h1>
 <svg viewBox="0 0 340 250" aria-hidden="true">${sheet(18,56,-11,'А/181')}${sheet(180,30,10,'А/52')}${sheet(98,32,-1,'А/100')}<path d="M190 32h24v82l-12-13-12 13z" fill="#d92f3a"/></svg>
-<p>2018–2026 оны 33 тушаал, шийдвэр</p><p>Нэгтгэсэн сургалтын менежер Д.Жаргалтуяа</p><button data-go="1">Номыг нээх</button>`,
+<p>2018–2026 оны 33 тушаал, шийдвэр</p><button data-go="1">Номыг нээх</button>`,
 `<h2>Гарчиг</h2><div>${years.map(y=>`<button class="yr" data-go="${pageOf(D.findIndex(d=>d[1].startsWith(y)))}" aria-label="${y} он, ${inYear(y)} тушаал"><span>${y}</span><i style="width:${inYear(y)/max*100}%"></i><span>${inYear(y)}</span></button>`).join('')}</div><p>Он дээр дарахад тухайн оны эхний тушаал бүхий хуудас нээгдэнэ.</p>`];
 for(let a=0;a<D.length;a+=PER)P.push(D.slice(a,a+PER).map((d,k)=>`<article id="r${a+k}"><div class="no"><b>${d[0]}</b><span>№${a+k+1}, ${d[1]}</span></div><h3>${d[3]}</h3><p>${d[2]}</p></article>`).join(''));
-P.push(`<h2 style="padding-top:10px">Номын тухай</h2><p>Энэ номд тушаал, шийдвэрийн дугаар, огноо, хаанаас гарсан, зориулалтыг эх хүснэгтийн дарааллаар оруулсан. Тушаалын бүрэн эх ороогүй.</p><p>Нэгтгэсэн сургалтын менежер Д.Жаргалтуяа</p><button data-go="1">Гарчиг руу буцах</button><p style="margin-top:18px"><a href="../#tuluvluguu" style="color:#fff">Багшийн хичээлийн сайт руу очих</a></p>`);
+P.push(`<h2 style="padding-top:10px">Номын тухай</h2><p>Энэ номд тушаал, шийдвэрийн дугаар, огноо, хаанаас гарсан, зориулалтыг эх хүснэгтийн дарааллаар оруулсан. Тушаалын бүрэн эх ороогүй.</p><button data-go="1">Гарчиг руу буцах</button><p style="margin-top:18px"><a href="../#tuluvluguu" style="color:#fff">Багшийн хичээлийн сайт руу очих</a></p>`);
 book.innerHTML=P.map((h,i)=>`<section class="pg${i==0||i==P.length-1?' cover':''}" hidden>${h}${i&&i<P.length-1?`<footer>${i+1}</footer>`:''}</section>`).join('');
 const pg=[...book.children],calm=matchMedia('(prefers-reduced-motion:reduce)');
 let cur=0,run=null;
