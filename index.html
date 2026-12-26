@@ -110,7 +110,7 @@ footer p{margin:18px 0 0}
 <input class="search" id="q" type="search" placeholder="Хайх: огтлол, өнгө, лого…" aria-label="Хайх" autocomplete="off"></label></div>
 </div></div></header>
 <nav aria-label="Бүлгүүд"><div class="in" id="nav"></div></nav>
-<div class="home shop"><div class="in"><h2>Багшийн бэлэн слайд</h2><p>Бичвэрээ солиод л хичээлдээ ороорой. Слайд бүрийг үнэгүй үзээд, PowerPoint файлыг нь тусад нь захиална.</p><ul id="shop"></ul></div></div>
+<div class="home shop"><div class="in"><h2>Багшийн бэлэн слайд</h2><p>Бичвэрээ солиод л хичээлдээ ороорой. Хавтас дээр нь дарж слайдуудыг үнэгүй үзээд, PowerPoint файлыг нь тусад нь захиална.</p><ul id="shop"></ul></div></div>
 <div class="home shop nom"><div class="in"><h2>Цахим ном</h2><p>Багш нарт зориулсан цахим ном. PDF файлыг имэйлээр илгээнэ.</p><ul id="shopnom"></ul></div></div>
 <main class="in"><section class="home"><h2>Бүлгээр үзэх</h2><ul class="cats" id="cats"></ul></section>
 <a class="back" href="#nuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6 5 12 11 18"/></svg>Бүх бүлэг</a>
@@ -119,6 +119,7 @@ footer p{margin:18px 0 0}
 <footer><div class="in"><strong>Д.Гэсэртуяа</strong>Дүрслэх урлаг, Зураг зүйн багш, Сэтгэмж сургууль
 <p>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p></div></footer>
 <div class="wm" id="wm" aria-hidden="true"></div>
+<script src="/slaid-nom.js"></script>
 <script>
 // ХИЧЭЭЛ НЭМЭХ: доорх жагсаалтад нэг мөр нэмнэ.
 // Слайдад 6 дахь утга нэмнэ: захиалгын маягт (tally Vp8OYE) дахь сонголтын нэр, яг адилхан бичнэ.
@@ -277,8 +278,11 @@ const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','р�
 const PAID='Слайдууд'; // энэ бүлэг нүүрний «Багшийн бэлэн слайд» хэсэгт гарна
 const ORDER='https://tally.so/r/Vp8OYE?slaid=';
 const cats=document.getElementById('cats'),shop=document.getElementById('shop'),shopnom=document.getElementById('shopnom'),secs=[];let num=0;
-const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
-const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a href="${u}"><span class="pic">${pic(u,ic)}</span><span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o?'':'<span class="price"><em>Захиалах</em></span>'}</a>${o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a href="${u}">Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
+const deck=u=>(u.match(/slaid-(\w+)\.html/)||[])[1]; // слайд бол ном шиг хавтастай (slaid-nom.js)
+const face=(u,ic)=>deck(u)?slaidNom.cover(deck(u)):`<span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span>`;
+const go=u=>`href="${u}"${deck(u)?` data-slaid="${deck(u)}"`:''}`;
+const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
+const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o?'':'<span class="price"><em>Захиалах</em></span>'}</a>${o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a ${go(u)}>Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
 nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
   const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
