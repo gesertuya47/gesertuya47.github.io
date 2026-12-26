@@ -86,7 +86,9 @@ li a:active .pic{opacity:.8}
 .price strong{font-weight:600;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
 .price em{font-style:normal;font-weight:600;font-size:15px;line-height:1;color:#fff;background:var(--blue);padding:10px 14px;border-radius:9px}
 .shop{background:#EEF0FD;padding-block:36px 44px}.shop h2{margin-bottom:6px}.shop p{margin:0 0 22px;color:var(--soft);max-width:60ch}
-.shop li,.shop li a{height:100%}.shop li a{display:flex;flex-direction:column}.shop .t{flex:1}
+.shop li{display:flex;flex-direction:column}.shop li>a{display:flex;flex-direction:column;flex:1}.shop .t{flex:1}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.acts a{flex:1 1 auto;min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 12px;border-radius:9px;font-weight:600;font-size:15px;color:var(--blue);box-shadow:inset 0 0 0 1.5px var(--blue)}.acts .buy{color:#fff;background:var(--blue)}
+.shop.nom{background:#fff;padding-block:40px 0}
 .cats b{font-size:19px}
 .empty{display:none;font-size:18px;padding:40px 0}
 footer{margin-top:72px;background:var(--blue);color:#fff;padding-block:36px 40px;font-size:15px;line-height:1.65}
@@ -108,7 +110,8 @@ footer p{margin:18px 0 0}
 <input class="search" id="q" type="search" placeholder="Хайх: огтлол, өнгө, лого…" aria-label="Хайх" autocomplete="off"></label></div>
 </div></div></header>
 <nav aria-label="Бүлгүүд"><div class="in" id="nav"></div></nav>
-<div class="home shop"><div class="in"><h2>Бэлэн материал захиалах</h2><p>Багш нарт зориулсан слайд, цахим ном. Дэлгэрэнгүйг нь үзээд захиална уу.</p><ul id="shop"></ul></div></div>
+<div class="home shop"><div class="in"><h2>Багшийн бэлэн слайд</h2><p>Бичвэрээ солиод л хичээлдээ ороорой. Слайд бүрийг үнэгүй үзээд, PowerPoint файлыг нь тусад нь захиална.</p><ul id="shop"></ul></div></div>
+<div class="home shop nom"><div class="in"><h2>Цахим ном</h2><p>Багш нарт зориулсан цахим ном. PDF файлыг имэйлээр илгээнэ.</p><ul id="shopnom"></ul></div></div>
 <main class="in"><section class="home"><h2>Бүлгээр үзэх</h2><ul class="cats" id="cats"></ul></section>
 <a class="back" href="#nuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6 5 12 11 18"/></svg>Бүх бүлэг</a>
 <div id="list"></div>
@@ -118,6 +121,7 @@ footer p{margin:18px 0 0}
 <div class="wm" id="wm" aria-hidden="true"></div>
 <script>
 // ХИЧЭЭЛ НЭМЭХ: доорх жагсаалтад нэг мөр нэмнэ.
+// Слайдад 6 дахь утга нэмнэ: захиалгын маягт (tally Vp8OYE) дахь сонголтын нэр, яг адилхан бичнэ.
 // ['Гарчиг','Тайлбар',холбоос,'тэмдэг','#өнгө'] — зургийг файлын төгсгөл дэх IMG-ээс холбоосоор нь олно; байхгүй бол тэмдгийг харуулна.
 const G='https://gesertuya47.github.io/';
 const S=[
@@ -188,9 +192,9 @@ const S=[
   ['90° тохойн цаасан дэлгээс','11-р анги · Зураг зүй, хайчилж наах',G+'material/tohoi-90-tsaasan-delgees.pdf','✂','#2b2622'],
   ['Зургаан өнцөгт призм','10–12-р анги · Зураг зүй, изометр',G+'material/zurgaan-ontsogt-prizm-ajliin-huudas.pdf','⬡','#2b2622']]],
  ['Слайдууд','<small>Багшийн загвар, захиалгаар</small>',[
-  ['Өнгөний ертөнц — бэлэн хичээл','13 слайд · Дүрслэх урлаг, өнгө · 4,000₮',G+'slaid-ongo.html','▭','#d6003f'],
-  ['Ботготой аялъя — слайдын загвар','20 слайд · Цаасан эвлүүлгийн маяг · 5,000₮',G+'slaid-botgo.html','▭','#cf5f43'],
-  ['Цахим хичээлийн слайдын загвар','7 слайд · Гараар зурсан маяг · 3,000₮',G+'slaid-tsahim.html','▭','#3f9a96']]],
+  ['Өнгөний ертөнц — бэлэн хичээл','13 слайд · Дүрслэх урлаг, өнгө · 4,000₮',G+'slaid-ongo.html','▭','#d6003f','Өнгөний ертөнц · 4000₮'],
+  ['Ботготой аялъя — слайдын загвар','20 слайд · Цаасан эвлүүлгийн маяг · 5,000₮',G+'slaid-botgo.html','▭','#cf5f43','Ботготой аялъя · 5000₮'],
+  ['Цахим хичээлийн слайдын загвар','7 слайд · Гараар зурсан маяг · 3,000₮',G+'slaid-tsahim.html','▭','#3f9a96','Цахим хичээл · 3000₮']]],
  ['Хөтөлбөр, төлөвлөгөө','',[
   ['Тушаал, шийдвэрийн цахим ном','Боловсролын салбарт хэрэгжиж буй 33 тушаал · Хайлттай',G+'tushaal-nom/','§','#1F2FD8']]],
  ['Хэрэгсэл','<small>Шинэ жил</small>',[
@@ -270,10 +274,11 @@ const list=document.getElementById('list'),nav=document.getElementById('nav');
 const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','рийл'],'Зураг зүй':['zurag-zui','хичээл','ogtlogdson-prizm.html'],'Дүрслэх урлаг':['durslekh-urlag','хичээл','oi/'],
  'Хөгжим':['hugjim','хичээл'],'Англи хэл':['angli-hel','хичээл'],'Төсөлт хичээлүүд':['tusult','хичээл'],'Ажлын хуудас':['ajliin-huudas','хуудас'],'Слайдууд':['slaid','слайд'],
  'Хөтөлбөр, төлөвлөгөө':['tuluvluguu','файл'],'Хэрэгсэл':['heregsel','хэрэгсэл'],'Тест, маягт':['test','маягт'],'Ном, суваг':['nom-suvag','холбоос']};
-const PAID='Слайдууд'; // энэ бүлэг нүүрний «Бэлэн материал захиалах» хэсэгт гарна
-const cats=document.getElementById('cats'),shop=document.getElementById('shop'),secs=[];let num=0;
+const PAID='Слайдууд'; // энэ бүлэг нүүрний «Багшийн бэлэн слайд» хэсэгт гарна
+const ORDER='https://tally.so/r/Vp8OYE?slaid=';
+const cats=document.getElementById('cats'),shop=document.getElementById('shop'),shopnom=document.getElementById('shopnom'),secs=[];let num=0;
 const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
-const sell=([t,d,u,ic])=>{const m=d.match(/[\d,]+₮/);return `<li><a href="${u}"><span class="pic">${pic(u,ic)}</span><span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span><span class="price">${m?`<strong>${m[0]}</strong>`:''}<em>${m?'Үзэх':'Захиалах'}</em></span></a></li>`};
+const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a href="${u}"><span class="pic">${pic(u,ic)}</span><span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o?'':'<span class="price"><em>Захиалах</em></span>'}</a>${o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a href="${u}">Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
 nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
   const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
@@ -285,7 +290,7 @@ S.forEach(([h,sm,items],i)=>{
   const c=items.find(x=>x[2]===G+cov)||items.find(x=>x[2].includes('/reel/')||IMG[x[2].replace(G,'')])||items[0];
   cats.insertAdjacentHTML('beforeend',`<li><a href="#${slug}"><span class="pic">${c?pic(c[2],c[3]):pic('kbEkxo','')}</span><span class="t"><b>${name}</b><i>${items.length?items.length+' '+unit:'Удахгүй'}</i></span></a></li>`);
 });
-S.flatMap(s=>s[2]).filter(x=>x[2].includes('kbEkxo')).forEach(x=>shop.insertAdjacentHTML('beforeend',sell(x)));
+S.flatMap(s=>s[2]).filter(x=>x[2].includes('kbEkxo')).forEach(x=>shopnom.insertAdjacentHTML('beforeend',sell(x)));
 // Бүлэг рүү орох, буцах
 const q=document.getElementById('q'),none=document.getElementById('none');let homeY=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';

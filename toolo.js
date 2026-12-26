@@ -44,7 +44,7 @@
     'zuselt-1-18.html': ['Нүүрний зүсэлт 1.18', {'#play': 'тоглуулсан', '#next': 'дараагийн алхам үзсэн'}]
   };
   var FORMS = {
-    kbEkxo: 'ChatGPT ном захиалах дарсан', '7Xxp50': 'бүтээл илгээх дарсан', '4aj4MB': 'даалгавар бөглөх дарсан',
+    kbEkxo: 'ChatGPT ном захиалах дарсан', Vp8OYE: 'слайд захиалах дарсан', '7Xxp50': 'бүтээл илгээх дарсан', '4aj4MB': 'даалгавар бөглөх дарсан',
     e5RYPl: 'хичээлийн дүгнэлт нээсэн', '2jPD5e': 'онлайн тест нээсэн', OQA8A8: 'санал асуулга нээсэн'
   };
 
@@ -114,7 +114,7 @@
     if (form) count(FORMS[form[1]] || 'маягт нээсэн');
     else if (/\.(pdf|docx?|pptx?|xlsx?|zip|png|jpe?g)([?#]|$)/i.test(url)) count('татсан, нээсэн «' + label + '»');
     else if (/\.mp4([?#]|$)/i.test(url)) count('видео үзсэн «' + label + '»');
-    else if (/facebook\.com/.test(url)) count(/^slaid-/.test(key) ? 'захиалах дарсан' : 'Facebook нээсэн');
+    else if (/facebook\.com/.test(url)) count('Facebook нээсэн');
     else if (/youtube\.com|youtu\.be/.test(url)) count('YouTube нээсэн');
     else if (a.host !== location.host && /^http/.test(url)) count('өөр сайт нээсэн «' + label + '»');
   }

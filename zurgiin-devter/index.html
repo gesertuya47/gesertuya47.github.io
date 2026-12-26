@@ -473,10 +473,17 @@ footer ul{list-style:none;padding:0;margin:0}
     <div class="blob" style="background:var(--green)"></div>
     <span class="kicker">Багш, эцэг эхэд</span>
     <h2 class="h2" style="color:var(--green)">Ном, гарын авлага, үйлчилгээ</h2>
-    <p class="lead">Цахим ном, хэвлэж ашиглах ажлын хуудас, багш нарт зориулсан захиалгат видео хичээл.</p>
+    <p class="lead">Цахим ном, бэлэн слайд, хэвлэж ашиглах ажлын хуудас, багш нарт зориулсан захиалгат видео хичээл.</p>
   </div>
   <div class="wrap">
     <div class="books" id="books"></div>
+
+    <section style="padding-bottom:0">
+      <span class="kicker">Багш нарт · Захиалгаар</span>
+      <h2 class="h2">Багшийн бэлэн слайд</h2>
+      <p class="lead">Бичвэрээ солиод л хичээлдээ ороорой. Слайд бүрийг үнэгүй үзээд, PowerPoint файлыг нь тусад нь захиална.</p>
+      <div class="books" id="slaids"></div>
+    </section>
 
     <section style="padding-bottom:0">
       <span class="kicker">Багш нарт · GDDG</span>
@@ -726,6 +733,11 @@ var A=[
   src:'https://en.wikipedia.org/wiki/Wassily_Kandinsky'}
 ];
 
+var SLAIDS=[
+ {t:'Өнгөний ертөнц',pr:'4,000₮',d:'13 слайд. «Өнгө» сэдвийн 40 минутын бэлэн хичээл.',i:'/slaid/ongo-1.webp',v:'/slaid-ongo.html',u:'https://tally.so/r/Vp8OYE?slaid=%D3%A8%D0%BD%D0%B3%D3%A9%D0%BD%D0%B8%D0%B9%20%D0%B5%D1%80%D1%82%D3%A9%D0%BD%D1%86%20%C2%B7%204000%E2%82%AE'},
+ {t:'Ботготой аялъя',pr:'5,000₮',d:'20 слайд. Ямар ч сэдэвт тохирох загвар.',i:'/slaid/botgo-1.webp',v:'/slaid-botgo.html',u:'https://tally.so/r/Vp8OYE?slaid=%D0%91%D0%BE%D1%82%D0%B3%D0%BE%D1%82%D0%BE%D0%B9%20%D0%B0%D1%8F%D0%BB%D1%8A%D1%8F%20%C2%B7%205000%E2%82%AE'},
+ {t:'Цахим хичээл',pr:'3,000₮',d:'7 слайд. Гараар зурсан маягийн загвар.',i:'/slaid/tsahim-1.webp',v:'/slaid-tsahim.html',u:'https://tally.so/r/Vp8OYE?slaid=%D0%A6%D0%B0%D1%85%D0%B8%D0%BC%20%D1%85%D0%B8%D1%87%D1%8D%D1%8D%D0%BB%20%C2%B7%203000%E2%82%AE'}
+];
 var BOOKS=[
  {t:'ChatGPT-г багшийн ажилд ашиглах нь',k:'Цахим ном · PDF',c:'#E63946',pr:'11,900₮',d:'Хичээлийн төлөвлөлт, тест, үнэлгээ, сурагчтай ажиллахад ХОУ ашиглах бэлэн промпт, жишээнүүд.',b:'Захиалах',u:'https://tally.so/r/kbEkxo'},
  {t:'Зураг зүй 10 — видеотой цахим ном',k:'Эргүүлдэг ном · удахгүй',c:'#2D5BE3',pr:'Удахгүй',d:'Хуудас бүр нэг видео хичээлтэй. Жилийн 36 цагийн хичээлийг багцаар.',b:'Мэдэгдэл авах',u:'https://www.facebook.com/share/1EK61kw3Qi/'},
@@ -915,6 +927,7 @@ document.addEventListener('click',function(e){var c=e.target.closest('[data-af]'
 drawArtists();
 
 /* ---------------- BOOKS ---------------- */
+$('#slaids').innerHTML=SLAIDS.map(function(b){return '<div class="book"><a href="'+b.v+'"><img src="'+b.i+'" alt="'+esc(b.t)+', нүүр слайд" width="1200" height="675" loading="lazy" style="display:block;width:100%;height:auto;border:2.5px solid var(--ink);border-radius:10px"></a><b style="font:800 19px/1.2 Rubik">'+esc(b.t)+'</b><span class="price">'+b.pr+'</span><p style="margin:0;font-weight:700;color:var(--ink2)">'+esc(b.d)+'</p><div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:auto"><a class="btn green sm" href="'+b.u+'" target="_blank" rel="noopener">Захиалах</a><a class="btn sm" href="'+b.v+'">Үзэх</a></div></div>'}).join('');
 $('#books').innerHTML=BOOKS.map(function(b){return '<div class="book"><div class="cover" style="background:'+b.c+'"><small>'+esc(b.k)+'</small><b>'+esc(b.t)+'</b><small>Д.Гэсэртуяа</small></div><span class="price">'+b.pr+'</span><p style="margin:0;font-weight:700;color:var(--ink2)">'+esc(b.d)+'</p><a class="btn green sm" style="margin-top:auto;width:max-content" href="'+b.u+'" target="_blank" rel="noopener">'+b.b+'</a></div>'}).join('');
 
 /* ---------------- GLOBAL CLICKS ---------------- */
