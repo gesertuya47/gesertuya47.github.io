@@ -19,7 +19,7 @@
 
 :root{color-scheme:only light;--blue:#1F2FD8;--ink:#111322;--soft:#5C6072;--line:#E4E5EC;--red:#FF4A26}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:74px}
+html{scroll-padding-top:74px}
 body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.5 Onest,Roboto,Arial,sans-serif;-webkit-user-select:none;user-select:none;overflow-x:clip}
 .in{max-width:1200px;margin:auto;padding-inline:max(18px,3.5vw)}
 a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
@@ -75,16 +75,29 @@ li a:active .pic{opacity:.8}
 .soon svg{flex:none;width:64px;height:64px}
 .soon b{display:block;font-weight:600;font-size:22px;line-height:1.2;letter-spacing:-.02em}
 .soon span span{display:block;color:var(--soft);margin-top:3px}
+#list section{display:none}#list section.on{display:block}
+.home,.back{display:none}[data-v=home] .home{display:block}[data-v=cat] .back{display:inline-flex}
+[data-v=cat] .hero h1,[data-v=cat] .hero>img,[data-v=cat] .sub{display:none}
+[data-v=cat] .hero{display:block;padding-bottom:18px}[data-v=cat] .hero .txt{margin:0}
+[data-v=cat] #list section{padding-top:14px}
+.back{align-items:center;gap:8px;height:44px;margin-top:20px;font-weight:600;font-size:16px;color:var(--blue)}
+.back svg{width:20px;height:20px}
+.price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:10px}
+.price strong{font-weight:600;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.price em{font-style:normal;font-weight:600;font-size:15px;line-height:1;color:#fff;background:var(--blue);padding:10px 14px;border-radius:9px}
+.shop{background:#EEF0FD;padding-block:36px 44px}.shop h2{margin-bottom:6px}.shop p{margin:0 0 22px;color:var(--soft);max-width:60ch}
+.shop li,.shop li a{height:100%}.shop li a{display:flex;flex-direction:column}.shop .t{flex:1}
+.cats b{font-size:19px}
 .empty{display:none;font-size:18px;padding:40px 0}
 footer{margin-top:72px;background:var(--blue);color:#fff;padding-block:36px 40px;font-size:15px;line-height:1.65}
 footer strong{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
 footer p{margin:18px 0 0}
 .wm{position:fixed;inset:0;pointer-events:none;opacity:.03;overflow:hidden;z-index:9}
 .wm span{position:absolute;transform:rotate(-25deg);font-weight:600;font-size:24px;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pic img,.pic>svg{transition:none}}
+@media(prefers-reduced-motion:reduce){.pic img,.pic>svg{transition:none}}
 </style>
 </head>
-<body>
+<body data-v="home">
 <header><div class="in">
 <div class="top"><b>Д.Гэсэртуяа</b><span>Сэтгэмж сургууль</span></div>
 <div class="hero">
@@ -95,7 +108,10 @@ footer p{margin:18px 0 0}
 <input class="search" id="q" type="search" placeholder="Хайх: огтлол, өнгө, лого…" aria-label="Хайх" autocomplete="off"></label></div>
 </div></div></header>
 <nav aria-label="Бүлгүүд"><div class="in" id="nav"></div></nav>
-<main class="in"><div id="list"></div>
+<div class="home shop"><div class="in"><h2>Бэлэн материал захиалах</h2><p>Багш нарт зориулсан слайд, цахим ном. Дэлгэрэнгүйг нь үзээд захиална уу.</p><ul id="shop"></ul></div></div>
+<main class="in"><section class="home"><h2>Бүлгээр үзэх</h2><ul class="cats" id="cats"></ul></section>
+<a class="back" href="#nuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6 5 12 11 18"/></svg>Бүх бүлэг</a>
+<div id="list"></div>
 <p class="empty" id="none">Олдсонгүй. Өөр үгээр хайгаарай.</p></main>
 <footer><div class="in"><strong>Д.Гэсэртуяа</strong>Дүрслэх урлаг, Зураг зүйн багш, Сэтгэмж сургууль
 <p>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p></div></footer>
@@ -233,22 +249,44 @@ const pic=(u,ic)=>{if(u.includes('/reel/'))return `<img src="${u.replace(G,'').r
 const PLAY='<span class="play"><svg viewBox="0 0 14 14" fill="#fff" aria-hidden="true"><path d="M1 0 13 7 1 14Z"/></svg></span>';
 const SOON=h=>`<div class="soon"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${h.startsWith('Төсөлт')?'<path d="M23 40Q15 34 15 25A17 17 0 0 1 49 25Q49 34 41 40V46H23ZM25 53H39M32 46V31M26 26 32 31 38 26"/>':'<rect x="12" y="15" width="40" height="37" rx="5"/><path d="M12 26H52M22 10V19M42 10V19M21 36 24 39 30 33M36 36H44M21 45H44"/>'}</svg><span><b>Удахгүй</b><span>Энэ бүлэг бэлтгэгдэж байна.</span></span></div>`;
 const list=document.getElementById('list'),nav=document.getElementById('nav');
-let num=0;
+// Бүлэг бүрийн хаяг (#...), тоолох нэр, нүүрний зураг. Шинэ бүлэгт заавал бичих шаардлагагүй.
+const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','рийл'],'Зураг зүй':['zurag-zui','хичээл','ogtlogdson-prizm.html'],'Дүрслэх урлаг':['durslekh-urlag','хичээл','oi/'],
+ 'Хөгжим':['hugjim','хичээл'],'Англи хэл':['angli-hel','хичээл'],'Төсөлт хичээлүүд':['tusult','хичээл'],'Ажлын хуудас':['ajliin-huudas','хуудас'],'Слайдууд':['slaid','слайд'],
+ 'Хөтөлбөр, төлөвлөгөө':['tuluvluguu','файл'],'Хэрэгсэл':['heregsel','хэрэгсэл'],'Тест, маягт':['test','маягт'],'Ном, суваг':['nom-suvag','холбоос']};
+const PAID='Слайдууд'; // энэ бүлэг нүүрний «Бэлэн материал захиалах» хэсэгт гарна
+const cats=document.getElementById('cats'),shop=document.getElementById('shop'),secs=[];let num=0;
+const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
+const sell=([t,d,u,ic])=>{const m=d.match(/[\d,]+₮/);return `<li><a href="${u}"><span class="pic">${pic(u,ic)}</span><span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span><span class="price">${m?`<strong>${m[0]}</strong>`:''}<em>${m?'Үзэх':'Захиалах'}</em></span></a></li>`};
+nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
-  const sec=document.createElement('section');const reel=h==='Рийлүүд';sec.id=reel?'reel':'b'+(++num);if(!i)sec.className='wide';if(reel)sec.className='reels';
-  sec.innerHTML=`<h2>${h} ${sm}</h2>`+(!items.length?SOON(h):'<ul>'+items.map(([t,d,u,ic])=>{const v=u.endsWith('.mp4');
-    return `<li data-k="${(t+' '+d).toLowerCase()}"><a href="${u}"><span class="pic">${pic(u,ic)}${v?PLAY:''}</span><span class="t"><b>${t}</b><i>${d}</i></span></a></li>`}).join('')+'</ul>');
-  list.append(sec);
-  nav.insertAdjacentHTML('beforeend',`<a href="#${sec.id}">${h.split(' · ')[0]}</a>`);
+  const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
+  const sec=document.createElement('section');sec.id='s-'+slug;sec.dataset.slug=slug;sec.dataset.old=reel?'reel':'b'+(++num);if(!i)sec.className='wide';if(reel)sec.className='reels';
+  sec.innerHTML=`<h2>${h} ${sm}</h2>`+(items.length?'<ul>'+items.map(card).join('')+'</ul>':SOON(h));
+  list.append(sec);secs.push(sec);
+  nav.insertAdjacentHTML('beforeend',`<a href="#${slug}">${name}</a>`);
+  if(name===PAID){shop.insertAdjacentHTML('beforeend',items.map(sell).join(''))}
+  const c=items.find(x=>x[2]===G+cov)||items.find(x=>x[2].includes('/reel/')||IMG[x[2].replace(G,'')])||items[0];
+  cats.insertAdjacentHTML('beforeend',`<li><a href="#${slug}"><span class="pic">${c?pic(c[2],c[3]):pic('kbEkxo','')}</span><span class="t"><b>${name}</b><i>${items.length?items.length+' '+unit:'Удахгүй'}</i></span></a></li>`);
 });
-const secs=[...document.querySelectorAll('section')];let cur=-1;
-const mark=()=>{let k=-1;secs.forEach((s,i)=>{if(s.offsetParent&&s.getBoundingClientRect().top<140)k=i});if(k===cur)return;cur=k;
-  [...nav.children].forEach((a,i)=>a.classList.toggle('on',i===k));const a=nav.children[Math.max(k,0)];nav.scrollTo({left:a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})};
-addEventListener('scroll',mark,{passive:true});mark();
-const q=document.getElementById('q');
-q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();let n=0;secs.forEach(s=>{let m=0;s.querySelectorAll('li').forEach(li=>{const ok=!v||li.dataset.k.includes(v);li.style.display=ok?'':'none';if(ok)m++});s.style.display=m||!v?'':'none';n+=m});document.getElementById('none').style.display=n?'none':'block'});
+S.flatMap(s=>s[2]).filter(x=>x[2].includes('kbEkxo')).forEach(x=>shop.insertAdjacentHTML('beforeend',sell(x)));
+// Бүлэг рүү орох, буцах
+const q=document.getElementById('q'),none=document.getElementById('none');let homeY=0;
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+const lis=()=>list.querySelectorAll('li');
+function show(){
+  const h=location.hash.slice(1),s=secs.find(s=>h&&(s.dataset.slug===h||s.dataset.old===h)),v=document.body.dataset.v;
+  if(v==='home'&&s)homeY=scrollY;
+  document.body.dataset.v=s?'cat':'home';q.value='';none.style.display='none';
+  secs.forEach(x=>x.classList.toggle('on',x===s));lis().forEach(li=>li.style.display='');
+  const k=s?secs.indexOf(s)+1:0,a=nav.children[k];[...nav.children].forEach(x=>x.classList.toggle('on',x===a));
+  nav.scrollLeft=a.offsetLeft-nav.clientWidth/2+a.offsetWidth/2;
+  scrollTo(0,s?0:v==='cat'?homeY:0);
+}
+addEventListener('hashchange',show);show();
+nav.addEventListener('click',e=>{const a=e.target.closest('a');if(!a)return;if(a.hash==='#nuur')homeY=0;if(a.hash===(location.hash||'#nuur')){e.preventDefault();show();scrollTo(0,0)}});
+q.addEventListener('input',()=>{const v=q.value.trim().toLowerCase();if(!v)return show();
+  document.body.dataset.v='find';let n=0;secs.forEach(s=>{let m=0;s.querySelectorAll('li').forEach(li=>{const ok=li.dataset.k.includes(v);li.style.display=ok?'':'none';if(ok)m++});s.classList.toggle('on',m>0);n+=m});none.style.display=n?'none':'block'});
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){q.blur();document.querySelector('main').scrollIntoView()}});
-nav.addEventListener('click',()=>{if(q.value){q.value='';q.dispatchEvent(new Event('input'))}});
 (function(){const w=document.getElementById('wm');for(let y=0;y<14;y++)for(let x=0;x<5;x++){const s=document.createElement('span');s.textContent='Д.Гэсэртуяа';s.style.left=(x*25-6+(y%2)*12)+'%';s.style.top=(y*8)+'%';w.append(s)}})();
 ['contextmenu','copy','cut','dragstart'].forEach(ev=>document.addEventListener(ev,e=>{if(e.target.id!=='q')e.preventDefault()}));
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['u','s','p'].includes(k)||e.key==='F12')e.preventDefault()});
