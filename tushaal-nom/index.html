@@ -62,10 +62,9 @@ nav button:disabled{opacity:.4;cursor:default}
 #res{overflow-y:auto;flex:1}
 #res button{display:block;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--edge);border-radius:0}
 #res b{color:var(--blue);margin-right:10px}
-@media(min-width:860px){
-#app{max-width:1120px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;padding:18px}
-#panel{display:flex;position:static;grid-row:1/3;border-radius:9px}
-#shut,#find{display:none}nav{justify-content:center;gap:20px}}
+.wide #app{max-width:1120px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;padding:18px}
+.wide #panel{display:flex;position:static;grid-row:1/3;border-radius:9px}
+.wide #shut,.wide #find{display:none}.wide nav{justify-content:center;gap:20px}
 </style></head><body>
 <div id="app">
 <section id="panel" aria-label="Хайлт">
@@ -113,6 +112,11 @@ const D=[
 ['А/277','2026.08.31',B,'1-р анги "Дасан зохицох" БҮА хэрэгжүүлэх чиглэл'],
 ['А/276','2026.08.31',B,'Гэрийн даалгаврын талаар чиглэл'],
 ['А/52','2026.09.04',T,'Сургуульд бэлтгэгдсэн бэлэн байдлын үнэлгээ']];
+// Хэвтээ том дэлгэцэд хоёр багана. Босоо дэлгэц өргөн гэж мэдээлбэл (утасны "Desktop site" горим) номыг томруулна.
+let seenW=0;const fit=()=>{const w=innerWidth,h=innerHeight;if(w==seenW)return;seenW=w; // гар гарч ирэхэд зөвхөн өндөр өөрчлөгдөнө
+ const wide=w>=860&&w>h;document.documentElement.classList.toggle('wide',wide);
+ document.body.style.zoom=!wide&&w>=600&&h>w?w/(h>1.6*w?430:620):''};
+fit();addEventListener('resize',fit);
 const $=i=>document.getElementById(i),book=$('book'),PER=3,pageOf=i=>2+Math.floor(i/PER);
 const years=[...new Set(D.map(d=>d[1].slice(0,4)))],inYear=y=>D.filter(d=>d[1].startsWith(y)).length,max=Math.max(...years.map(inYear));
 const sheet=(x,y,r,n)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M5 7h112l26 26v155H5z" fill="#123675"/><path d="M0 0h112l26 26v155H0z" fill="#fff"/><path d="M112 0v26h26z" fill="#b9cdf2"/><text x="14" y="42" font-size="25" font-weight="700" fill="#1d4fae">${n}</text><path d="M14 64h108M14 82h108M14 100h92M14 118h108M14 136h64" stroke="#c4d3ee" stroke-width="7"/></g>`;
