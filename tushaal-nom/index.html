@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>Тушаал, шийдвэрийн ном</title>
+<meta name="claude:search" content="Монгол хэл дээрх цахим ном: боловсролын салбарт хэрэгжиж буй 33 тушаал, шийдвэрийн жагсаалт. Хуудсыг шударч эргүүлж уншина, дугаар, он, үгээр хайж олно. Цэнхэр хавтастай, эргэдэг хуудастай. A flipbook directory of education orders with search and year filters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta property="og:title" content="Боловсролын салбарт хэрэгжиж буй тушаал, шийдвэрүүд">
+<meta property="og:description" content="33 тушаал, шийдвэрийн жагсаалт, хайлттай цахим ном.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#c9dbf7,#0c1730);--ink:light-dark(#14213d,#e9effb);--soft:light-dark(#4b5a78,#a9b7d3);--paper:light-dark(#fff,#1a2743);--edge:light-dark(#dfe6f2,#31415f);--blue:light-dark(#1d4fae,#8fb6ff);--cloth:#1d4fae;--mark:light-dark(#ffe58a,#5a4a10);--red:#d92f3a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.45 "Source Sans 3",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;line-height:1.12;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border:0;border-radius:8px;background:none}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto;max-width:620px;margin:auto}
+#book{position:relative;margin:14px 22px 6px 16px;perspective:1800px}
+#book::before{content:"";position:absolute;inset:4px -7px -5px 0;background:repeating-linear-gradient(90deg,var(--paper) 0 1px,var(--edge) 1px 3px);border-radius:3px 9px 9px 3px;box-shadow:0 10px 22px #0a1a3d55}
+.pg{position:absolute;inset:0;background:var(--paper);border-radius:3px 9px 9px 3px;padding:20px 20px 14px 28px;overflow-y:auto;transform-origin:0 50%;backface-visibility:hidden;touch-action:pan-y;display:flex;flex-direction:column;box-shadow:inset 16px 0 16px -14px #0a1a3d44}
+.pg footer{margin-top:auto;padding-top:10px;color:var(--soft);font-size:14px;text-align:right}
+.cover{background:var(--cloth);color:#fff;box-shadow:inset 16px 0 0 #163f8d}
+.cover h1{font-size:clamp(32px,9vw,44px);padding-top:10px}
+.cover svg{flex:1 1 0;min-height:150px;width:100%;margin:14px 0}
+.cover p{margin:0 0 6px}
+.cover button{background:#fff;color:#14213d;font-weight:700;padding:0 20px;margin-top:10px;align-self:start}
+article{padding:14px 0;border-bottom:1px solid var(--edge)}
+article:first-of-type{padding-top:0}article:last-of-type{border:0}
+article.hit{background:var(--mark);box-shadow:0 0 0 8px var(--mark);border-radius:2px}
+article h3{font-size:21px;margin:4px 0 6px}
+article p{margin:0;color:var(--soft);font-size:16px}
+article.hit p{color:var(--ink)}
+.no{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline;justify-content:space-between}
+.no b{font-size:19px;color:var(--blue)}
+h2{font-size:32px;margin-bottom:12px}
+.yr{display:grid;grid-template-columns:52px minmax(0,1fr) 28px;gap:10px;align-items:center;width:100%;text-align:left;font-weight:700;padding:0}
+.yr i{height:20px;background:var(--blue);border-radius:2px}
+.yr span:last-child{text-align:right}
+nav{display:flex;gap:8px;justify-content:space-between;align-items:center;padding:12px 16px max(12px,env(safe-area-inset-bottom))}
+nav button,#shut{background:var(--paper);padding:0 16px;font-weight:600}
+nav button:disabled{opacity:.4;cursor:default}
+#find{background:var(--cloth);color:#fff}
+#panel{position:fixed;inset:0;z-index:9;background:var(--paper);padding:16px;display:none;flex-direction:column;gap:12px}
+#panel.open{display:flex}
+#panel header{display:flex;gap:8px}
+#q{flex:1;height:48px;padding:0 14px;border:2px solid var(--blue);border-radius:8px;background:var(--paper);font-size:17px}
+#shut{border:1px solid var(--edge)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{padding:0 12px;border:1px solid var(--edge);font-size:16px}
+.chips [aria-pressed=true]{background:var(--cloth);color:#fff}
+#cnt{margin:0;color:var(--soft)}
+#res{overflow-y:auto;flex:1}
+#res button{display:block;width:100%;text-align:left;padding:10px 4px;border-bottom:1px solid var(--edge);border-radius:0}
+#res b{color:var(--blue);margin-right:10px}
+@media(min-width:860px){
+#app{max-width:1120px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:28px;padding:18px}
+#panel{display:flex;position:static;grid-row:1/3;border-radius:9px}
+#shut,#find{display:none}nav{justify-content:center;gap:20px}}
+</style></head><body>
+<div id="app">
+<section id="panel" aria-label="Хайлт">
+<header><input id="q" type="search" placeholder="Дугаар, он эсвэл үг" aria-label="Тушаал хайх" autocomplete="off"><button id="shut">Хаах</button></header>
+<div class="chips" id="years"></div>
+<p id="cnt" aria-live="polite"></p><div id="res"></div>
+</section>
+<main id="book"></main>
+<nav aria-label="Хуудас эргүүлэх"><button id="prev">Өмнөх</button><button id="find">Хайх</button><span id="pos" aria-live="polite"></span><button id="next">Дараах</button></nav>
+</div>
+<script>{
+const S='Боловсрол, соёл, шинжлэх ухаан, спортын сайдын',U='Боловсрол, шинжлэх ухааны сайдын',B='Боловсролын сайдын',G='БЕГ-н даргын',T='БҮТ-н даргын';
+// [дугаар, огноо, хаанаас, зориулалт], мөрийн дараалал эх хүснэгтийнхээр
+const D=[
+['А/181','2018.04.16',S,'Аюулгүй амьдрах ухааны сургалтын хөтөлбөр'],
+['А/425','2018.06.29',S,'Ерөнхий боловсролын сургуулийн суралцагчийн болон сургалтын чанарын үнэлгээ'],
+['А/659','2019.10.18',S,'ЕБС-д секц дугуйлан зохион байгуулах санхүүжүүлэх аргачлал'],
+['А/35, А/10/1','2021.02.01','Боловсрол, шинжлэх ухааны сайд, хөдөлмөр, нийгэмийн хамгааллын сайд, сангийн сайдын хамтарсан','Цэцэрлэг, ерөнхий боловсролын сургуулийн багш, зарим албан тушаалтанд ур чадварын нэмэгдэл олгох журам'],
+['А/545','2022.12.20',U,'СӨБ, ЕБС-н Багш ажилтны мэргэжлийн ёс зүйн дүрэм'],
+['А/263','2023.07.25',U,'Сургалтын менежерийн албан тушаалд тавигдах шаардлага'],
+['А/350','2023.08.30',U,'Бага, дунд ангийн сургалтын төлөвлөгөө'],
+['А/386','2023.09.13',U,'Мэргэжлийн багшийн хангалтыг нэмэгдүүлэх зарим арга хэмжээний тухай'],
+['А/398','2023.09.26',U,'Ахлах ангийн сургалтын төлөвлөгөө'],
+['А/386','2023.11.20',G,'Кабинет'],
+['А/26','2024.01.29',U,'Үлгэрчилсэн хөтөлбөр шинэчлэн батлах тухай'],
+['А/100','2024.03.01',U,'Ерөнхий боловсролын сургуулийн үлгэрчилсэн дүрэм'],
+['А/262','2024.05.29',U,'Төрөлжсөн сургалтын журам'],
+['А/187','2024.06.12',G,'Дүйцүүлэх'],
+['А/81','2024.09.10',B,'ХБСуралцагчдын ганцаарчилсан сургалт зохион байгуулах журам'],
+['А/95','2024.09.19',B,'Мэргэжлийн зэрэг'],
+['А/279','2024.12.31',B,'Хичээл сургалтын үйл ажиллагааны зардал төлөвлөх, хуваарилах заавар'],
+['А/37','2025.01.29',T,'Өөрийн болон хөндлөнгийн үнэлгээ'],
+['А/25','2025.01.22',B,'Багш, ажилтны МХБ-н үйл ажиллагааны журам'],
+['А/17','2026.04.22',B,'Сургуулийн хоол үйлдвэрлэл, үйлчилгээний дотоод хяналтын журам'],
+['А/27','2026.04.27',B,'Сургалтын байгууллага, багшийн ажлын гүйцэтгэлийн үнэлгээ'],
+['А/62','2026.05.18',B,'1, 2 дугаар ангийн сургалтын төлөвлөгөө'],
+['А/103','2026.06.03',B,'Ерөнхий боловсролын хэвлэмэл сурах бичигт тавих шаардлага батлах тухай'],
+['А/152','2026.06.12',B,'Хөгжлийн бэрхшээлтэй хүүхдийн боловсролыг дэмжих зарим арга хэмжээ авах тухай'],
+['А/211','2026.07.08',B,'Хичээлийн жилийн бүтэц шинэчлэн батлах'],
+['А/131, А/236','2026.08.03','ХЗДХС, БС-н хамтарсан тушаал','Хүүхдийн гэмт хэрэг, зөрчлөөс урьдчилан сэргийлэх зарим арга хэмжээний тухай'],
+['А/246','2026.08.12',B,'Ахлах сургуулийг төрөлжүүлэн хөгжүүлэх талаар баримтлах чиглэл батлах тухай'],
+['А/255, А/254','2026.08.18','ЭМС, БС-н хамтарсан тушаал','СӨБ, ЕБС-д суурилсан ЭМ-н урьдчилан сэргийлэх Эрт илрүүлэх үзлэг /1,6,9-р анги/'],
+['А/257','2026.08.20',B,'Сургалтын төлөвлөгөө шинэчлэн батлах /1-р анги/'],
+['А/272','2026.08.28',B,'Их нүүдэл шатрын хөтөлбөр'],
+['А/277','2026.08.31',B,'1-р анги "Дасан зохицох" БҮА хэрэгжүүлэх чиглэл'],
+['А/276','2026.08.31',B,'Гэрийн даалгаврын талаар чиглэл'],
+['А/52','2026.09.04',T,'Сургуульд бэлтгэгдсэн бэлэн байдлын үнэлгээ']];
+const $=i=>document.getElementById(i),book=$('book'),PER=3,pageOf=i=>2+Math.floor(i/PER);
+const years=[...new Set(D.map(d=>d[1].slice(0,4)))],inYear=y=>D.filter(d=>d[1].startsWith(y)).length,max=Math.max(...years.map(inYear));
+const sheet=(x,y,r,n)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M5 7h112l26 26v155H5z" fill="#123675"/><path d="M0 0h112l26 26v155H0z" fill="#fff"/><path d="M112 0v26h26z" fill="#b9cdf2"/><text x="14" y="42" font-size="25" font-weight="700" fill="#1d4fae">${n}</text><path d="M14 64h108M14 82h108M14 100h92M14 118h108M14 136h64" stroke="#c4d3ee" stroke-width="7"/></g>`;
+const P=[`<h1>Боловсролын салбарт хэрэгжиж буй тушаал, шийдвэрүүд</h1>
+<svg viewBox="0 0 340 250" aria-hidden="true">${sheet(18,56,-11,'А/181')}${sheet(180,30,10,'А/52')}${sheet(98,32,-1,'А/100')}<path d="M190 32h24v82l-12-13-12 13z" fill="#d92f3a"/></svg>
+<p>2018–2026 оны 33 тушаал, шийдвэр</p><p>Нэгтгэсэн сургалтын менежер Д.Жаргалтуяа</p><button data-go="1">Номыг нээх</button>`,
+`<h2>Гарчиг</h2><div>${years.map(y=>`<button class="yr" data-go="${pageOf(D.findIndex(d=>d[1].startsWith(y)))}" aria-label="${y} он, ${inYear(y)} тушаал"><span>${y}</span><i style="width:${inYear(y)/max*100}%"></i><span>${inYear(y)}</span></button>`).join('')}</div><p>Он дээр дарахад тухайн оны эхний тушаал бүхий хуудас нээгдэнэ.</p>`];
+for(let a=0;a<D.length;a+=PER)P.push(D.slice(a,a+PER).map((d,k)=>`<article id="r${a+k}"><div class="no"><b>${d[0]}</b><span>№${a+k+1}, ${d[1]}</span></div><h3>${d[3]}</h3><p>${d[2]}</p></article>`).join(''));
+P.push(`<h2 style="padding-top:10px">Номын тухай</h2><p>Энэ номд тушаал, шийдвэрийн дугаар, огноо, хаанаас гарсан, зориулалтыг эх хүснэгтийн дарааллаар оруулсан. Тушаалын бүрэн эх ороогүй.</p><p>Нэгтгэсэн сургалтын менежер Д.Жаргалтуяа</p><button data-go="1">Гарчиг руу буцах</button><p style="margin-top:18px"><a href="../#tuluvluguu" style="color:#fff">Багшийн хичээлийн сайт руу очих</a></p>`);
+book.innerHTML=P.map((h,i)=>`<section class="pg${i==0||i==P.length-1?' cover':''}" hidden>${h}${i&&i<P.length-1?`<footer>${i+1}</footer>`:''}</section>`).join('');
+const pg=[...book.children],calm=matchMedia('(prefers-reduced-motion:reduce)');
+let cur=0,run=null;
+const label=()=>{$('pos').textContent=`${cur+1} / ${pg.length}`;$('prev').disabled=!cur;$('next').disabled=cur==pg.length-1};
+function go(n,quiet){
+ n=Math.max(0,Math.min(pg.length-1,n));if(n==cur)return;
+ if(run)run.finish(),settle();
+ const fwd=n>cur,leaf=pg[fwd?cur:n],under=pg[fwd?n:cur];
+ pg[n].hidden=false;pg[n].scrollTop=0;cur=n;label();
+ if(!quiet)try{history.replaceState(null,'','#p'+(n+1))}catch{}
+ leaf.style.zIndex=2;under.style.zIndex=1;
+ const f=[{transform:'rotateY(0)',filter:'none'},{transform:'rotateY(-91deg)'}].map(o=>({transform:o.transform}));
+ run=leaf.animate(fwd?f:f.reverse(),{duration:calm.matches||quiet?0:480,easing:fwd?'cubic-bezier(.45,0,.8,.6)':'cubic-bezier(.2,.4,.55,1)',fill:'both'});
+ const mine=run;run.onfinish=()=>{if(run==mine)settle()};
+}
+function settle(){if(run){const r=run;run=null;r.onfinish=null;r.cancel()}pg.forEach((p,i)=>{p.hidden=i!=cur;p.style.zIndex=''})}
+function show(i){document.querySelector('.hit')?.classList.remove('hit');const e=$('r'+i);e.classList.add('hit');$('panel').classList.remove('open');go(pageOf(i));e.scrollIntoView({block:'nearest'})}
+// Ө/О, Ү/У, Ё/Е болон латин A-г ижилд тооцно
+const fold=s=>s.toLowerCase().replace(/ө/g,'о').replace(/ү/g,'у').replace(/ё/g,'е').replace(/a/g,'а').replace(/[-–]/g,'.');
+const keys=D.map(d=>fold(d.join(' ')));let yr='';
+function search(){
+ const w=fold($('q').value).split(/\s+/).filter(Boolean),hit=D.map((d,i)=>i).filter(i=>(!yr||D[i][1].startsWith(yr))&&w.every(x=>keys[i].includes(x)));
+ $('years').innerHTML=['',...years].map(y=>`<button data-y="${y}" aria-pressed="${y==yr}">${y||'Бүгд'}</button>`).join('');
+ $('cnt').textContent=hit.length?`${hit.length} тушаал олдлоо`:'Тохирох тушаал олдсонгүй. Өөр үг эсвэл "Бүгд"-ийг сонгоно уу.';
+ $('res').innerHTML=hit.map(i=>`<button data-r="${i}"><b>${D[i][0]}</b>${D[i][1]}<br>${D[i][3]}</button>`).join('');
+}
+$('q').addEventListener('input',search);
+$('years').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=b.dataset.y;search();$('res').scrollTop=0;$('years').querySelector(`[data-y="${yr}"]`).focus()}});
+$('res').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)show(+b.dataset.r)});
+book.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(+b.dataset.go)});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+$('find').onclick=()=>{$('panel').classList.add('open');$('q').focus()};
+const shut=()=>{$('panel').classList.remove('open');$('find').focus()};$('shut').onclick=shut;
+addEventListener('keydown',e=>{if(e.key=='Escape'&&$('panel').classList.contains('open'))return shut();if(e.target.id=='q')return;if(e.key=='ArrowRight')go(cur+1);if(e.key=='ArrowLeft')go(cur-1)});
+let x0,y0;
+book.addEventListener('touchstart',e=>{x0=e.touches.length==1?e.touches[0].clientX:null;y0=e.touches[0].clientY},{passive:true});
+book.addEventListener('touchend',e=>{if(x0==null)return;const t=e.changedTouches[0],x=t.clientX-x0,y=t.clientY-y0;x0=null;if(Math.abs(x)>45&&Math.abs(x)>1.5*Math.abs(y))go(cur+(x<0?1:-1))});
+const route=q=>{const m=/^#p(\d+)$/.exec(location.hash);if(m)go(m[1]-1,q)};
+pg[0].hidden=false;label();search();route(true);addEventListener('hashchange',()=>route());
+}</script>
+<script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
