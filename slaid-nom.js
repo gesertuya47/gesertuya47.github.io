@@ -6,7 +6,7 @@
   'use strict';
   var BOOKS = {
     chatgpt: {t: 'ChatGPT-г багшийн ажилд ашиглах нь', n: 2, nom: 1, c: '#1a1e5c', buy: 'https://tally.so/r/kbEkxo'},
-    temdeglel: {t: 'AI-тай хамт бүтээе', n: 2, nom: 1, c: '#b5432f'}
+    temdeglel: {t: 'AI-тай хамт бүтээе', n: 2, nom: 1, c: '#232a80'}
   };
   var DECKS = {
     ongo: {t: 'Өнгөний ертөнц', n: 13, c: '#d6003f', s: ['#ffc928', '#18a0dc'], order: 'Өнгөний ертөнц · 4000₮'},
