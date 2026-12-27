@@ -111,7 +111,7 @@ footer p{margin:18px 0 0}
 </div></div></header>
 <nav aria-label="Бүлгүүд"><div class="in" id="nav"></div></nav>
 <div class="home shop"><div class="in"><h2>Багшийн бэлэн слайд</h2><p>Бичвэрээ солиод л хичээлдээ ороорой. Хавтас дээр нь дарж слайдуудыг үнэгүй үзээд, PowerPoint файлыг нь тусад нь захиална.</p><ul id="shop"></ul></div></div>
-<div class="home shop nom"><div class="in"><h2>Цахим ном</h2><p>Багш нарт зориулсан цахим ном. PDF файлыг имэйлээр илгээнэ.</p><ul id="shopnom"></ul></div></div>
+<div class="home shop nom"><div class="in"><h2>Цахим ном</h2><p>Хавтас дээр нь дарж эхний 2 хуудсыг үнэгүй үзээрэй. PDF файлыг имэйлээр илгээнэ.</p><ul id="shopnom"></ul></div></div>
 <main class="in"><section class="home"><h2>Бүлгээр үзэх</h2><ul class="cats" id="cats"></ul></section>
 <a class="back" href="#nuur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H5M11 6 5 12 11 18"/></svg>Бүх бүлэг</a>
 <div id="list"></div>
@@ -119,7 +119,7 @@ footer p{margin:18px 0 0}
 <footer><div class="in"><strong>Д.Гэсэртуяа</strong>Дүрслэх урлаг, Зураг зүйн багш, Сэтгэмж сургууль
 <p>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p></div></footer>
 <div class="wm" id="wm" aria-hidden="true"></div>
-<script src="/slaid-nom.js"></script>
+<script src="/slaid-nom.js?v=2"></script>
 <script>
 // ХИЧЭЭЛ НЭМЭХ: доорх жагсаалтад нэг мөр нэмнэ.
 // Слайдад 6 дахь утга нэмнэ: захиалгын маягт (tally Vp8OYE) дахь сонголтын нэр, яг адилхан бичнэ.
@@ -206,7 +206,7 @@ const S=[
   ['Бүтээлээ илгээх','Зургаа илгээгээрэй','https://tally.so/r/7Xxp50','✎','#d2503b']]],
  ['Ном, суваг','',[
   ['YouTube суваг — GD DG','Видео хичээлүүд','https://www.youtube.com/@gddg18','▶','#c4302b'],
-  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном захиалах','https://tally.so/r/kbEkxo','📘','#2d6aa3']]]
+  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном · 17 бүлэг','https://tally.so/r/kbEkxo','📘','#2d6aa3']]]
 ];
 // Зураггүй картын шугаман дүрс
 const LINE={
@@ -278,11 +278,13 @@ const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','р�
 const PAID='Слайдууд'; // энэ бүлэг нүүрний «Багшийн бэлэн слайд» хэсэгт гарна
 const ORDER='https://tally.so/r/Vp8OYE?slaid=';
 const cats=document.getElementById('cats'),shop=document.getElementById('shop'),shopnom=document.getElementById('shopnom'),secs=[];let num=0;
-const deck=u=>(u.match(/slaid-(\w+)\.html/)||[])[1]; // слайд бол ном шиг хавтастай (slaid-nom.js)
+const NOM={kbEkxo:'chatgpt'}; // жинхэнэ ном: холбоосын хэсэг → slaid-nom.js дэх BOOKS-ийн нэр
+const nomOf=u=>NOM[Object.keys(NOM).find(k=>u.includes(k))];
+const deck=u=>(u.match(/slaid-(\w+)\.html/)||[])[1]||nomOf(u); // слайд, ном бол дарахад ном шиг нээгдэнэ (slaid-nom.js)
 const face=(u,ic)=>deck(u)?slaidNom.cover(deck(u)):`<span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span>`;
 const go=u=>`href="${u}"${deck(u)?` data-slaid="${deck(u)}"`:''}`;
 const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
-const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o?'':'<span class="price"><em>Захиалах</em></span>'}</a>${o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a ${go(u)}>Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
+const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o||nomOf(u)?'':'<span class="price"><em>Захиалах</em></span>'}</a>${nomOf(u)?`<span class="acts"><a ${go(u)}>Үзэх</a>${/tally/.test(u)?`<a class="buy" href="${u}">Захиалах</a>`:''}</span>`:o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a ${go(u)}>Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
 nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
   const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
@@ -294,7 +296,7 @@ S.forEach(([h,sm,items],i)=>{
   const c=items.find(x=>x[2]===G+cov)||items.find(x=>x[2].includes('/reel/')||IMG[x[2].replace(G,'')])||items[0];
   cats.insertAdjacentHTML('beforeend',`<li><a href="#${slug}"><span class="pic">${c?pic(c[2],c[3]):pic('kbEkxo','')}</span><span class="t"><b>${name}</b><i>${items.length?items.length+' '+unit:'Удахгүй'}</i></span></a></li>`);
 });
-S.flatMap(s=>s[2]).filter(x=>x[2].includes('kbEkxo')).forEach(x=>shopnom.insertAdjacentHTML('beforeend',sell(x)));
+S.flatMap(s=>s[2]).filter(x=>nomOf(x[2])).forEach(x=>shopnom.insertAdjacentHTML('beforeend',sell(x)));
 // Бүлэг рүү орох, буцах
 const q=document.getElementById('q'),none=document.getElementById('none');let homeY=0;
 if('scrollRestoration' in history)history.scrollRestoration='manual';
