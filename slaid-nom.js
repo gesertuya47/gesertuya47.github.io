@@ -13,6 +13,7 @@
     botgo: {t: 'Ботготой аялъя', n: 20, c: '#7b2a9e', s: ['#ff8a2b', '#ffd23f'], order: 'Ботготой аялъя · 5000₮'},
     tsahim: {t: 'Цахим хичээл', n: 7, c: '#1b7a3d', s: ['#ffc928', '#ff5a7a'], order: 'Цахим хичээл · 3000₮'}
   };
+  var UZEH = 3; // слайдын эхний хэдийг үзүүлэх. n нь файлд байгаа нийт тоо. Үлдсэн слайдын зургийг энд бүү тавь.
   for (var bk in BOOKS) DECKS[bk] = BOOKS[bk];
   var FORM = 'https://tally.so/r/Vp8OYE?slaid=';
   var SPLAT = 'M50 18c6 0 5-14 10-14s4 13 9 17 15-7 18-3-8 11-7 17 16 5 16 11-15 3-18 9 9 15 5 19-12-8-18-6-4 18-10 18-3-15-9-18-16 10-20 6 7-13 5-19-19-3-19-9 15-4 18-9-9-14-5-18 12 7 17 4 3-5 8-5Z';
@@ -47,6 +48,7 @@
     '.sn-nomv .sn-h span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sn-nomv .sn-x{flex:none}';
   document.head.appendChild(css);
 
+  function shown(k) { return DECKS[k].nom ? DECKS[k].n : UZEH; }
   function splat(color) { return '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="' + color + '" d="' + SPLAT + '"/></svg>'; }
   function src(k, i) { return (DECKS[k].nom ? '/nom/' : '/slaid/') + k + '-' + i + '.webp'; }
 
@@ -73,7 +75,7 @@
     a.onfinish = function () { if (back) a.cancel(); else el.remove(); };
   }
   function label() {
-    var n = DECKS[key].n;
+    var n = shown(key);
     $('.sn-k').textContent = at + ' / ' + n;
     $('.sn-prev').disabled = at === 1;
     $('.sn-next').disabled = at === n;
@@ -81,7 +83,7 @@
   }
   function go(step) {
     var to = at + step;
-    if (to < 1 || to > DECKS[key].n) return;
+    if (to < 1 || to > shown(key)) return;
     var old = [].slice.call(pageEl.children), last = old[old.length - 1], m = img(to);
     old.slice(0, -1).forEach(function (x) { x.remove(); });
     at = to;
