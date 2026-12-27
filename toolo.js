@@ -7,7 +7,7 @@
 
   // хуудас: [самбарт гарах нэр, {товчны selector: юу хийснийг нь}, 'noshare' бол хуваалцах товчгүй]
   var PAGES = {
-    '': ['Нүүр хуудас', {'[data-slaid=ongo]': 'Өнгөний ертөнц слайд нээсэн', '[data-slaid=botgo]': 'Ботготой аялъя слайд нээсэн', '[data-slaid=tsahim]': 'Цахим хичээл слайд нээсэн', '[data-slaid=chatgpt]': 'ChatGPT ном нээсэн'}, 'noshare'],
+    '': ['Нүүр хуудас', {'[data-slaid=ongo]': 'Өнгөний ертөнц слайд нээсэн', '[data-slaid=botgo]': 'Ботготой аялъя слайд нээсэн', '[data-slaid=tsahim]': 'Цахим хичээл слайд нээсэн', '[data-slaid=chatgpt]': 'ChatGPT ном нээсэн', '[data-slaid=temdeglel]': 'Сурагчийн тэмдэглэл нээсэн'}, 'noshare'],
     'akhromat-khromat.html': ['Ахромат ба хромат өнгө', {'#gRe': 'тоглоом дахин эхлүүлсэн'}],
     'bairny-plan-3d/': ['Байрны план 3D', {'#play': '3D болгож үзсэн', '#quiz': 'даалгавар эхлүүлсэн'}, 'noshare'],
     'bairny-plan-zurah/': ['Байрны план зурах', {'#next': 'дараагийн алхам үзсэн', '#body [data-o]': 'асуултад хариулсан'}, 'noshare'],

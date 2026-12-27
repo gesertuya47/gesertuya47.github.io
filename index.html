@@ -119,7 +119,7 @@ footer p{margin:18px 0 0}
 <footer><div class="in"><strong>Д.Гэсэртуяа</strong>Дүрслэх урлаг, Зураг зүйн багш, Сэтгэмж сургууль
 <p>© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p></div></footer>
 <div class="wm" id="wm" aria-hidden="true"></div>
-<script src="/slaid-nom.js?v=2"></script>
+<script src="/slaid-nom.js?v=3"></script>
 <script>
 // ХИЧЭЭЛ НЭМЭХ: доорх жагсаалтад нэг мөр нэмнэ.
 // Слайдад 6 дахь утга нэмнэ: захиалгын маягт (tally Vp8OYE) дахь сонголтын нэр, яг адилхан бичнэ.
@@ -206,7 +206,8 @@ const S=[
   ['Бүтээлээ илгээх','Зургаа илгээгээрэй','https://tally.so/r/7Xxp50','✎','#d2503b']]],
  ['Ном, суваг','',[
   ['YouTube суваг — GD DG','Видео хичээлүүд','https://www.youtube.com/@gddg18','▶','#c4302b'],
-  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном · 17 бүлэг','https://tally.so/r/kbEkxo','📘','#2d6aa3']]]
+  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном · 17 бүлэг','https://tally.so/r/kbEkxo','📘','#2d6aa3'],
+['«AI-тай хамт бүтээе»','Сурагчийн тэмдэглэлийн дэвтэр · А5',G+'nom/temdeglel-0.webp','▤','#b5432f']]]
 ];
 // Зураггүй картын шугаман дүрс
 const LINE={
@@ -278,7 +279,7 @@ const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','р�
 const PAID='Слайдууд'; // энэ бүлэг нүүрний «Багшийн бэлэн слайд» хэсэгт гарна
 const ORDER='https://tally.so/r/Vp8OYE?slaid=';
 const cats=document.getElementById('cats'),shop=document.getElementById('shop'),shopnom=document.getElementById('shopnom'),secs=[];let num=0;
-const NOM={kbEkxo:'chatgpt'}; // жинхэнэ ном: холбоосын хэсэг → slaid-nom.js дэх BOOKS-ийн нэр
+const NOM={kbEkxo:'chatgpt','nom/temdeglel':'temdeglel'}; // жинхэнэ ном: холбоосын хэсэг → slaid-nom.js дэх BOOKS-ийн нэр
 const nomOf=u=>NOM[Object.keys(NOM).find(k=>u.includes(k))];
 const deck=u=>(u.match(/slaid-(\w+)\.html/)||[])[1]||nomOf(u); // слайд, ном бол дарахад ном шиг нээгдэнэ (slaid-nom.js)
 const face=(u,ic)=>deck(u)?slaidNom.cover(deck(u)):`<span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span>`;
