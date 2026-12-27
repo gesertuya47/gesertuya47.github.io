@@ -57,7 +57,7 @@
   function count(what) {
     if (done[what]) return;
     done[what] = 1;
-    send({path: name + ': ' + what, title: name, referrer: 'Товч дарсан тоо', event: true}, 0);
+    send({path: name + ': ' + what, title: name, referrer: 'tovch-darsan', event: true}, 0);
   }
   function send(hit, tries) {
     if (window.goatcounter && goatcounter.count) goatcounter.count(hit);
