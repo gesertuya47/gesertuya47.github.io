@@ -107,6 +107,16 @@ footer a{color:#fff}
 .livetag{position:absolute;top:18px;left:18px;background:#9e2e1f;color:#fff;font:700 11px/1 sans-serif;letter-spacing:.08em;padding:5px 7px;border-radius:3px}
 .bro{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.bro img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}
 @media(max-width:600px){.bro{grid-template-columns:1fr}}
+.cover-v{position:relative;background:#3b2212;width:100%;overflow:hidden}
+.cover-p{position:relative;aspect-ratio:1152/920;background:url(video/nuur-shiree.webp) center/cover}
+.cover-v video.livephoto{position:absolute;aspect-ratio:auto;border-radius:0;background:none;inset:0;width:100%;height:100%;object-fit:cover}
+.cover-t{display:none}
+@media(min-width:1000px){.cover-v{background:linear-gradient(90deg,#2a170c,#4a2b16 60%,#5a3519)}
+.cover-p{height:clamp(440px,calc(100svh - 190px),720px);max-width:62%;margin-left:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 13%);mask:linear-gradient(90deg,transparent,#000 13%)}
+.cover-t{display:block;position:absolute;left:max(18px,calc(50% - 542px));top:50%;transform:translateY(-50%);width:min(33%,400px);color:#fff6e6;text-decoration:none}
+.cover-t small{display:block;font:700 15px "PT Sans",sans-serif;color:#ffcf87;margin-bottom:8px}
+.cover-t b{display:block;font:700 clamp(25px,2.7vw,38px)/1.2 Lora,serif;text-wrap:balance}
+.cover-t span{display:inline-block;margin-top:18px;background:#fff6e6;color:var(--ink);font-weight:700;font-size:16px;padding:10px 22px;border-radius:999px}}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -120,6 +130,17 @@ footer a{color:#fff}
  <nav><a class="on" href="#niitlel">Нийтлэлүүд</a><a href="#medee">Сонин содон</a><a href="#hereglee">Хэрэглээ</a><a href="#nom">Ном</a><a href="#sanal">Санал</a></nav>
 </div></header>
 
+<section class="home cover-v" aria-label="Багшийн ширээ: нөүтбүүкийн дэлгэцээс гарсан «Ухаалаг багш» сониныг робот барьж уншин, өнгөт үсэг хөвж байгаа хөдөлгөөнт зураг">
+ <div class="cover-p"><video id="coverV" class="livephoto" autoplay muted loop playsinline disablepictureinpicture controlslist="nodownload noplaybackrate" aria-hidden="true"></video></div>
+ <a class="cover-t" id="coverT" href="#niitlel"><small>Шинэ нийтлэл</small><b>Багш нарт зориулсан хиймэл оюуны цахим сонин</b><span>Унших</span></a>
+</section>
+<script>
+{const v=document.getElementById('coverV'),t=document.getElementById('coverT');
+const src=()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData)){v.remove();return}
+ v.src='video/nuur-shiree.mp4';v.play().catch(()=>{})};
+src();
+document.addEventListener('DOMContentLoaded',()=>{const a=document.querySelector('.plist .pc');if(a){t.href=a.getAttribute('href');t.querySelector('b').textContent=a.querySelector('h3').textContent}})}
+</script>
 <main class="wrap" id="top">
  <section class="home" id="niitlel">
   <div class="sechead"><h2>Нийтлэлүүд</h2><span>Цуврал нийтлэл · шинэ нь эхэндээ</span></div>
