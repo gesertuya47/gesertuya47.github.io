@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="only light">
 <meta name="theme-color" content="#1F2FD8">
 <title>Д.Гэсэртуяа багшийн хичээлүүд</title>
+<meta property="og:image" content="https://gesertuya47.github.io/og/nuur.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="Интерактив, интеграц, хосолсон хичээлүүд: дүрслэх урлаг, зураг зүй, хөгжим, англи хэл, мэдээллийн технологи.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Д.Гэсэртуяа багшийн хичээлүүд">
@@ -84,6 +85,7 @@ li a:active .pic{opacity:.8}
 .back svg{width:20px;height:20px}
 .price{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-top:10px}
 .price strong{font-weight:600;font-size:22px;letter-spacing:-.02em;white-space:nowrap}
+.price.sale{justify-content:flex-start;align-items:baseline;gap:2px 10px}.price s{color:var(--soft);font-size:16px}.price small{font-size:14px;font-weight:600;color:#C4300F;white-space:nowrap}
 .price em{font-style:normal;font-weight:600;font-size:15px;line-height:1;color:#fff;background:var(--blue);padding:10px 14px;border-radius:9px}
 .shop{background:#EEF0FD;padding-block:36px 44px}.shop h2{margin-bottom:6px}.shop p{margin:0 0 22px;color:var(--soft);max-width:60ch}
 .shop li{display:flex;flex-direction:column}.shop li>a{display:flex;flex-direction:column;flex:1}.shop .t{flex:1}
@@ -123,6 +125,7 @@ footer p{margin:18px 0 0}
 <script>
 // ХИЧЭЭЛ НЭМЭХ: доорх жагсаалтад нэг мөр нэмнэ.
 // Слайдад 6 дахь утга нэмнэ: захиалгын маягт (tally Vp8OYE) дахь сонголтын нэр, яг адилхан бичнэ.
+// Номд 7 дахь утга нэмнэ: ['үндсэн үнэ','хямдралтай үнэ','хямдралын сүүлийн өдөр']. Хугацаа дуусмагц үндсэн үнэ өөрөө гарна.
 // ['Гарчиг','Тайлбар',холбоос,'тэмдэг','#өнгө'] — зургийг файлын төгсгөл дэх IMG-ээс холбоосоор нь олно; байхгүй бол тэмдгийг харуулна.
 const G='https://gesertuya47.github.io/';
 const S=[
@@ -206,7 +209,7 @@ const S=[
   ['Бүтээлээ илгээх','Зургаа илгээгээрэй','https://tally.so/r/7Xxp50','✎','#d2503b']]],
  ['Ном, суваг','',[
   ['YouTube суваг — GD DG','Видео хичээлүүд','https://www.youtube.com/@gddg18','▶','#c4302b'],
-  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном · 17 бүлэг','https://tally.so/r/kbEkxo','📘','#2d6aa3'],
+  ['«ChatGPT-г багшийн ажилд ашиглах нь»','Цахим ном · 17 бүлэг','https://tally.so/r/kbEkxo','📘','#2d6aa3','',['11,900₮','9,900₮','2026-12-31']],
 ['«AI-тай хамт бүтээе»','Сурагчийн тэмдэглэлийн дэвтэр · А5',G+'nom/temdeglel-0.webp','▤','#232a80']]]
 ];
 // Зураггүй картын шугаман дүрс
@@ -284,8 +287,10 @@ const nomOf=u=>NOM[Object.keys(NOM).find(k=>u.includes(k))];
 const deck=u=>(u.match(/slaid-(\w+)\.html/)||[])[1]||nomOf(u); // слайд, ном бол дарахад ном шиг нээгдэнэ (slaid-nom.js)
 const face=(u,ic)=>deck(u)?slaidNom.cover(deck(u)):`<span class="pic">${pic(u,ic)}${u.endsWith('.mp4')?PLAY:''}</span>`;
 const go=u=>`href="${u}"${deck(u)?` data-slaid="${deck(u)}"`:''}`;
-const card=([t,d,u,ic])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d}</i></span></a></li>`;
-const sell=([t,d,u,ic,,o])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o||nomOf(u)?'':'<span class="price"><em>Захиалах</em></span>'}</a>${nomOf(u)?`<span class="acts"><a ${go(u)}>Үзэх</a>${/tally/.test(u)?`<a class="buy" href="${u}">Захиалах</a>`:''}</span>`:o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a ${go(u)}>Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
+const sale=p=>p&&p[1]&&Date.now()<Date.parse(p[2]+'T23:59:59+08:00'); // Улаанбаатарын цагаар
+const une=p=>!p?'':sale(p)?`<span class="price sale"><strong>${p[1]}</strong><s>${p[0]}</s><small>${p[2].slice(5).replace('-','.')} хүртэл</small></span>`:`<span class="price"><strong>${p[0]}</strong></span>`;
+const card=([t,d,u,ic,,,p])=>`<li data-k="${(t+' '+d).toLowerCase()}"><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d}${p?' · '+(sale(p)?p[1]:p[0]):''}</i></span></a></li>`;
+const sell=([t,d,u,ic,,o,p])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(u)}>${face(u,ic)}<span class="t"><b>${t}</b><i>${d.replace(/\s*·\s*[\d,]+₮/,'')}</i></span>${o||nomOf(u)?'':'<span class="price"><em>Захиалах</em></span>'}</a>${nomOf(u)?une(p)+`<span class="acts"><a ${go(u)}>Үзэх</a>${/tally/.test(u)?`<a class="buy" href="${u}">Захиалах</a>`:''}</span>`:o?`<span class="price"><strong>${m?m[0]:''}</strong></span><span class="acts"><a ${go(u)}>Үзэх</a><a class="buy" href="${ORDER+encodeURIComponent(o)}">Захиалах</a></span>`:''}</li>`};
 nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
   const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
