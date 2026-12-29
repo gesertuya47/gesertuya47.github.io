@@ -190,6 +190,8 @@ const S=[
  ['Англи хэл · хосолсон хичээл','<small>ДУ · МТ</small>',[
   ['Дүрслэх урлагийн багаж хэрэгсэл англиар — видео','Англи хэл · ДУ · дуудлага + «Нэрлээд үз!» сорил',G+'video/urlagiin-bagaj-angli-du.mp4','▶','#3f8a5b'],
   ['Компьютерийн төхөөрөмж англиар — видео','Англи хэл · МТ · дуудлага + «Нэрлээд үз!» сорил',G+'video/computer-tohooromj-angli-mt.mp4','▶','#2d6aa3']]],
+ ['Мэдээлэл технологи','<small>ДУ × МТ</small>',[
+  ['Нэг навчнаас бүтэн ой','8-р анги · ДУ + МТ интеграц хичээл',G+'oi/','🍃','#3f8a5b']]],
  ['Төсөлт хичээлүүд','<small>5–8-р анги</small>',[ // хоосон [] бол «Удахгүй» гэж харагдана
   ['Шүд маань ярьдаг бол','ДУ × Эрүүл мэнд · 2 цаг, 5–6-р анги',G+'shud-yaridag-bol.html','✎','#1d5fa8'],
   ['Зураачийн гацуур','Дүрслэх урлаг · Рийл, ажлын хуудас, 3D эцсийн бүтээл',G+'gatsuur-buteel.html','✎','#1f6b4a']]],
@@ -280,7 +282,7 @@ const SOON=h=>`<div class="soon"><svg viewBox="0 0 64 64" fill="none" stroke="cu
 const list=document.getElementById('list'),nav=document.getElementById('nav');
 // Бүлэг бүрийн хаяг (#...), тоолох нэр, нүүрний зураг. Шинэ бүлэгт заавал бичих шаардлагагүй.
 const CAT={'Сайтууд':['saituud','сайт'],'Рийлүүд':['reel','рийл'],'Зураг зүй':['zurag-zui','хичээл','ogtlogdson-prizm.html'],'Дүрслэх урлаг':['durslekh-urlag','хичээл','oi/'],
- 'Хөгжим':['hugjim','хичээл'],'Англи хэл':['angli-hel','хичээл'],'Төсөлт хичээлүүд':['tusult','хичээл'],'Ажлын хуудас':['ajliin-huudas','хуудас'],'Слайдууд':['slaid','слайд'],
+ 'Хөгжим':['hugjim','хичээл'],'Англи хэл':['angli-hel','хичээл'],'Мэдээлэл технологи':['medeelel-tehnologi','хичээл','oi/'],'Төсөлт хичээлүүд':['tusult','хичээл'],'Ажлын хуудас':['ajliin-huudas','хуудас'],'Слайдууд':['slaid','слайд'],
  'Хөтөлбөр, төлөвлөгөө':['tuluvluguu','файл'],'Хэрэгсэл':['heregsel','хэрэгсэл'],'Тест, маягт':['test','маягт'],'Ном, суваг':['nom-suvag','холбоос']};
 const PAID='Слайдууд'; // энэ бүлэг нүүрний «Багшийн бэлэн слайд» хэсэгт гарна
 const ORDER='https://tally.so/r/Vp8OYE?slaid=';
@@ -297,7 +299,7 @@ const sell=([t,d,u,ic,,o,p])=>{const m=d.match(/[\d,]+₮/);return `<li><a ${go(
 nav.innerHTML='<a href="#nuur">Нүүр</a>';
 S.forEach(([h,sm,items],i)=>{
   const name=h.split(' · ')[0],[slug,unit,cov]=CAT[name]||['buleg-'+(i+1),'хичээл'],reel=name==='Рийлүүд';
-  const sec=document.createElement('section');sec.id='s-'+slug;sec.dataset.slug=slug;sec.dataset.old=reel?'reel':'b'+(++num);if(!i)sec.className='wide';if(reel)sec.className='reels';
+  const sec=document.createElement('section');sec.id='s-'+slug;sec.dataset.slug=slug;sec.dataset.old=reel?'reel':slug==='medeelel-tehnologi'?slug:'b'+(++num);if(!i)sec.className='wide';if(reel)sec.className='reels';
   sec.innerHTML=`<h2>${h} ${sm}</h2>`+(items.length?'<ul>'+items.map(card).join('')+'</ul>':SOON(h));
   list.append(sec);secs.push(sec);
   nav.insertAdjacentHTML('beforeend',`<a href="#${slug}">${name}</a>`);
