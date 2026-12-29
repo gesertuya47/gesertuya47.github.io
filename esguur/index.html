@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8">
+<title>Хувцасны эсгүүр</title>
+<meta name="claude:search" content="Монгол хэл дээрх 10-р ангийн технологийн төсөлт хичээл. Аюулгүй ажиллагаа, 3D биеийн загвар дээр туузан метрээр хэмжиж үзүүлэх, мөртэй хувцасны ар, энгэр, ханцуйны суурь эсгүүрийг шугам, лекал, харандаагаар алхам алхмаар зурах, танаас шилжүүлэх, загвар зохиох, A4 дээр хэвлэх PDF. Sewing pattern drafting lesson, bodice block, dart manipulation.">
+<meta name="description" content="10-р ангийн технологийн төсөлт хичээл, 8 цаг. 3D хүн дээр хэмжээ авч, мөртэй хувцасны ар, энгэр, ханцуйны эсгүүрийг алхам алхмаар зурна. Word төлөвлөгөөтэй.">
+<meta property="og:type" content="website"><meta property="og:title" content="Хувцасны эсгүүр: 8 цагийн төсөлт хичээл"><meta property="og:description" content="10-р ангийн технологийн төсөлт хичээл, 8 цаг. 3D хүн дээр хэмжээ авч, мөртэй хувцасны ар, энгэр, ханцуйны эсгүүрийг алхам алхмаар зурна. Word төлөвлөгөөтэй."><meta property="og:url" content="https://gesertuya47.github.io/esguur/">
+<meta property="og:image" content="https://gesertuya47.github.io/og/esguur.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.webp"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:only light;--b:#1f2fd8;--r:#d93312;--ink:#14173a;--mut:#555a80;--ln:#cdd1ec;--soft:#eceefb}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;color-scheme:only light}
+[hidden]{display:none!important}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,7vw,52px);line-height:1.05;font-weight:800}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.1;font-weight:800;margin-bottom:8px}h3{font-size:18px;line-height:1.3}
+.w{max-width:1160px;margin:auto;padding:0 16px}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--ln)}
+nav div{display:flex;overflow-x:auto;gap:4px}
+nav a{flex:none;padding:12px 12px;min-height:46px;color:var(--ink);text-decoration:none;font-weight:500;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--b);border-color:var(--b);font-weight:700}
+section{padding:26px 0 56px}section[hidden]{display:none}
+button,.btn{font:inherit;font-weight:700;min-height:46px;padding:9px 16px;border-radius:10px;border:1.5px solid var(--b);background:#fff;color:var(--b);cursor:pointer;text-decoration:none;display:inline-block}
+.go{background:var(--b);color:#fff}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true]{background:var(--b);color:#fff}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:16px}
+#hero{background:var(--b);color:#fff;padding:30px 0}#hero p{margin:14px 0 20px;max-width:46ch}
+#hero .two{align-items:center}#hero .btn{background:#fff;border-color:#fff}
+#hero svg{width:100%;height:auto;max-height:46vh}
+.les{list-style:none;margin:16px 0 0;padding:0}
+.les li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--ln)}
+.les input{width:28px;height:28px;margin:6px;accent-color:var(--b)}
+.les p{margin:3px 0}.les .out{color:var(--b);font-weight:500}.les a{color:var(--b);font-weight:700;display:inline-block;padding:8px 0}
+.done h3{text-decoration:line-through;color:var(--mut)}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 106px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ln)}
+.f label{font-weight:500;line-height:1.3}.f small{display:block;color:var(--mut);font-size:14px;font-weight:400}
+.f span{display:flex;align-items:center;gap:5px}
+input[type=number]{font:inherit;font-size:17px;width:78px;height:46px;border:1.5px solid var(--ln);border-radius:9px;padding:0 8px;color:var(--ink);background:#fff}
+.bad input{border-color:var(--r)}.err{color:var(--r);font-weight:500}
+.board{background:#fff linear-gradient(#e6e9fa 1px,transparent 1px) 0 0/100% 24px;border:1.5px solid var(--b);border-radius:12px}
+#cap{margin:0 0 6px;min-height:1.5em;font-weight:700;font-size:1.05rem}
+.board svg{display:block;width:100%;height:auto;max-height:68vh}
+#fig svg{width:100%;display:block}
+@media(max-width:859px){#fig{position:sticky;top:48px;background:#fff;z-index:2;border-bottom:1px solid var(--ln);order:-1}#fig #v3{height:40vh}}
+.size{background:var(--soft);border-radius:12px;padding:14px 16px;margin-top:16px}.size b{font-size:30px;line-height:1.1;color:var(--b)}
+#card{padding:16px;background:var(--soft);border-radius:12px}
+#card .big{font-size:clamp(28px,7vw,38px);font-weight:800;line-height:1.1;color:var(--r)}
+.note{border:1.5px solid var(--r);border-radius:10px;padding:9px 12px;margin-top:10px;font-size:15px}
+input[type=range]{width:100%;height:44px;accent-color:var(--r)}
+textarea{font:inherit;width:100%;border:1.5px solid var(--ln);border-radius:9px;padding:9px 11px;color:var(--ink);background:#fff;min-height:64px}fieldset{border:0;margin:0 0 14px;padding:0}legend{font-weight:700;padding:0;margin-bottom:6px}.steps li{margin:6px 0}
+#brand{display:flex;align-items:center;gap:12px;padding-top:8px;padding-bottom:8px;line-height:1.3}#brand img{width:56px;height:56px}#brand b{display:block}
+footer{background:var(--b);color:#fff;padding:22px 0}footer .w{display:flex;gap:16px;align-items:center}footer img{width:76px;height:76px;flex:none}
+#v3{position:relative;height:min(64vh,620px);background:var(--soft);border-radius:12px;overflow:hidden}#v3 svg{height:100%}
+#rd{position:absolute;left:10px;bottom:10px;background:#fff;border-radius:9px;padding:5px 11px;min-height:0;border:0;color:var(--ink);font-size:15px;box-shadow:0 1px 5px #14173a33}#v3c{height:100%}
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}.modes button{padding:6px 4px;font-size:15px}
+.rules{display:grid;gap:26px}@media(min-width:760px){.rules{grid-template-columns:1fr 1fr}}.rules ul,.th ul{padding-left:20px;margin:6px 0 0}.rules li{margin:6px 0}
+.src{color:var(--mut);font-size:14px;margin-top:6px}.pt{display:flex;gap:12px;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);border-radius:0;color:var(--ink);font-weight:500;padding:9px 6px;line-height:1.35}.pt b{color:var(--b);min-width:24px;font-size:18px}.pt small{display:block;color:var(--mut);font-size:14px;font-weight:400}.pt[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.q{padding:14px 0;border-top:1px solid var(--ln)}.q p{margin-bottom:8px}select{font:inherit;min-height:44px;border:1.5px solid var(--ln);border-radius:9px;background:#fff;color:var(--ink);padding:0 8px;max-width:100%}
+.th article{padding:18px 0;border-top:1px solid var(--ln);max-width:72ch}.th article p{margin-top:6px}
+[data-duu] p{margin:0 0 10px;max-width:70ch}.cap{margin:-8px 0 12px}
+summary{cursor:pointer;font-weight:700;color:var(--b);padding:12px 0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:20px}th{text-align:left;font-size:14px;color:var(--mut)}
+td,th{padding:9px 6px;border-top:1px solid var(--ln);vertical-align:top}td:last-child,th:last-child{text-align:right;white-space:nowrap;font-weight:700}
+tr[data-i]{cursor:pointer}tr.on{background:var(--soft)}
+td button{min-height:36px;padding:2px 9px}
+.pl{stroke:var(--b);fill:none;stroke-linejoin:round;stroke-linecap:round}
+text{font-family:Onest,sans-serif}
+.dl{display:grid;gap:14px;margin-top:16px}@media(min-width:760px){.dl{grid-template-columns:1fr 1fr}}
+.dl>div{border:1.5px solid var(--ln);border-radius:12px;padding:16px}.dl p{margin:6px 0 14px}
+@media(max-width:480px){nav .w{padding:0 4px;gap:0;justify-content:space-between}nav a{padding:12px 8px;font-size:15px}}
+@media(max-width:859px){#ctl{position:fixed;inset:auto 0 0;z-index:4;background:#fff;border-top:1px solid var(--ln);padding:8px 12px;flex-wrap:nowrap;gap:6px}#ctl button{flex:1 1 auto;padding:8px 8px;font-size:15px}#esguur{padding-bottom:90px}}
+@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.new{stroke:var(--r);stroke-dasharray:1;animation:dr .7s ease-out both}
+@media(prefers-reduced-motion:reduce){.new{animation:none}}
+</style></head><body>
+<header class="w" id="brand"><img src="logo.webp" alt="GDDG, Д.Гэсэртуяа багшийн лого" width="160" height="160"><span><b>Д.Гэсэртуяа</b>НЕБ-ын Сэтгэмж сургууль</span></header>
+<nav aria-label="Хэсгүүд"><div class="w"><a href="#tusul">Төсөл</a><a href="#durem">Аюулгүй ажиллагаа</a><a href="#hemjee">Хэмжээ</a><a href="#esguur">Эсгүүр</a><a href="#tanaas">Танаас</a><a href="#zagvar">Загвар</a><a href="#hevleh">Хэвлэх</a><a href="#onol">Онол, эх сурвалж</a><a href="#bagsh">Багшид</a></div></nav>
+
+<main>
+<section id="tusul" style="padding-top:0">
+<div id="hero"><div class="w two"><div><h1>Өөрийн хэмжээгээр эсгүүр зохиоё</h1><p>10-р ангийн төсөлт хичээл. Биеийн хэмжээнээс эхлээд мөртэй хувцасны ар, энгэр, ханцуйны эсгүүр, өөрийн загвар хүртэл.</p><a class="btn" href="#durem">Аюулгүй ажиллагаанаас эхлэх</a></div><svg id="heroSvg" role="img" aria-label="Ар, энгэрийн суурь эсгүүр"></svg></div></div>
+<div class="w" style="padding-top:26px"><h2>8 хичээлийн зам</h2><p class="lead"><a href="#bagsh" style="color:var(--b);font-weight:700">Багшид: Word төлөвлөгөө татах</a><br>Хичээл бүр 40 минут. Дууссан хичээлээ тэмдэглэнэ үү. Хуудасны дугаар нь «Техник технологи 10» сурах бичгийнх.</p><ol class="les" id="les"></ol></div>
+</section>
+
+<section id="durem" hidden><div class="w"><h2>Аюулгүй ажиллагаа</h2><p class="lead">Хичээл бүрийн эхэнд танилцана. Багаж авахаас өмнө дүрмээ уншиж, доорх 4 нөхцөлийг шийдээрэй.</p>
+<details class="cap"><summary>Багшийн тайлбар</summary><div data-duu="1.1 1.2"></div></details>
+<div class="rules"><div><h3>Ажил эхлэхийн өмнө</h3><ul><li>Ширээгээ цэгцэлж, хэрэггүй зүйлийг холдуулна.</li><li>Урт үсээ боож, ханцуйгаа шуун, унжсан зүүлтээ авна.</li><li>Хайч, зүү, индүүний бүрэн бүтнийг шалгана. Эвдэрсэн бол багшид хэлнэ.</li></ul></div>
+<div><h3>Хайч</h3><ul><li>Ирийг нь хааж, бариулаас нь өрсөн талд дамжуулна.</li><li>Хайчаа онгорхой орхихгүй, барьж гүйхгүй.</li><li>Цаас, даавууг барьсан хуруугаа ирнээс хол байлгана.</li></ul></div>
+<div><h3>Зүү, зүүвч, эсгүүр буулгагч</h3><ul><li>Зүүг аманд зуухгүй, хувцсандаа хатгахгүй. Дэр зүү, хайрцагт хадгална.</li><li>Ажлын өмнө, дараа тоолно. Хугарсан зүүг багшид өгнө.</li><li>Буулгагч өнхрүүшийг өөрөөсөө холдуулж түлхэнэ.</li></ul></div>
+<div><h3>Хүний биеэс хэмжээ авахдаа</h3><ul><li>Хосоороо, хэмжүүлэгчийн зөвшөөрлөөр хэмжинэ.</li><li>Туузан метрийг хүзүүнд ороож татахгүй.</li><li>Хэмжээ бол хувийн мэдээлэл. Чангаар хэлэхгүй, харьцуулахгүй. Хүсвэл номын 42 размераар ажиллана.</li></ul></div>
+<div><h3>Индүү, оёдлын машин ашиглах үед</h3><ul><li>Зөвхөн багшийн зөвшөөрлөөр залгана. Хуурай гараар, залгуураас нь барьж залгаж салгана.</li><li>Халуун индүүг тавиур дээр нь босгож, хараа хяналтгүй орхихгүй.</li><li>Машины зүүнээс хуруугаа хол байлгана. Утас сүвлэх, зүү солихдоо тогноос салгана.</li></ul></div>
+<div><h3>Дууссаны дараа, осол гарвал</h3><ul><li>Тогноос салгаж, багажаа тоолж хураан, ширээгээ цэвэрлэнэ.</li><li>Гэмтсэн, түлэгдсэн, багаж эвдэрсэн бол ажлаа зогсоож, багшид шууд хэлнэ.</li></ul></div></div>
+<h2 style="margin-top:34px">Зөв үү, буруу юу?</h2><div id="sq"></div><p id="sqm" role="status" style="font-weight:700;margin:12px 0"></p><a class="btn go" href="#hemjee">Хэмжээ авах руу</a>
+<p class="src">Дүрмийг оёдлын кабинетэд нийтлэг мөрддөг журмаар бичсэн. Номын 90–104-р хуудсанд тусгайлан заагаагүй.</p></div></section>
+
+<section id="hemjee" hidden><div class="w"><h2>Биеийн хэмжээ</h2><p class="lead">Хэмжээний нүдэн дээр дарахад туузан метрийг хаагуур тавихыг загвар дээр хэмжиж үзүүлнэ. Загварыг хуруугаараа чирж эргүүл. Таны оруулсан хэмжээгээр өөрчлөгдөнө. Хэмжээ зөвхөн энэ төхөөрөмжид хадгалагдана.</p>
+<details class="cap"><summary>Багшийн тайлбар</summary><div data-duu="1.3 1.4 1.5 1.6 2.1 2.2"></div></details>
+<div class="two"><div>
+<div id="pm"><div class="row" style="margin-bottom:12px"><button id="std">Номын 42 размер</button><button id="clr">Хоослох</button></div><div id="ms"></div><div class="size" id="size" aria-live="polite"></div>
+<div style="margin-top:28px"><h3>Хэмжээ авах дүрэм</h3><p style="margin:4px 0">Тохирох үгийг сонгоорой. Хоёр хүн ажиллана: өөрийгөө өөрөө хэмжиж болохгүй.</p><div id="fill"></div><p id="fm" role="status" style="font-weight:700"></p><p class="src">Номын 91-р тал. Метрийг чангалахгүй, унжуулахгүй барина.</p></div></div>
+<div id="pp" hidden><button id="pq" class="go" style="margin-bottom:10px">Цэг олох дасгал</button><p id="pqm" role="status" style="font-weight:700;margin-bottom:8px"></p><div id="pl"></div><p class="src">Номын 2.1 хүснэгт, х. 90. Өгзөгний цэгийн дугаар номд (18) гэж хэвлэгдсэн, 2.1 зурагт 8.</p></div>
+<div id="pg" hidden><h3>Эсгүүр бие дээр</h3><p style="margin:6px 0">Хөх хэсэг нь таны эсгүүрээс гарах хувцасны баримжаа. Улаан шугам нь танаас, цагаан шугам нь оёдол, цээж, бэлхүүсний шугам.</p><div id="fin"></div></div>
+<p style="margin-top:16px"><a class="btn go" href="#esguur">Эсгүүр зурах</a></p></div>
+<div id="fig"><div class="modes" id="md"><button data-m="m" aria-pressed="true">Хэмжээ</button><button data-m="p" aria-pressed="false">Цэгүүд</button><button data-m="g" aria-pressed="false">Эсгүүр биед</button></div><div id="v3"><div id="v3c"><svg viewBox="0 0 330 330" role="img" aria-label="Хэмжээ авах байрлал"></svg></div><button id="rd" title="Дахин хэмжиж үзүүлэх" hidden></button></div></div></div>
+</div></section>
+
+<section id="esguur" hidden><div class="w"><h2>Суурь эсгүүр</h2><p class="lead">«Тоглуулах» дарвал шугам, лекал, харандаагаар эхнээс нь дуустал зурж үзүүлнэ.</p><div class="row" style="margin:10px 0 14px"><div class="row" id="pcs"></div><button id="self" aria-pressed="false">Өөрөө бодох</button></div>
+<div class="two"><div><p id="cap" role="status"></p><div class="board" id="board"></div></div>
+<div><div id="card" aria-live="polite"></div>
+<label for="rng" style="display:block;margin-top:10px;font-weight:500" id="rl"></label><input type="range" id="rng" min="1" value="1">
+<div class="row" id="ctl"><button id="prev">Өмнөх</button><button id="play">Тоглуулах</button><button id="next" class="go">Дараах</button></div></div></div>
+<table><thead><tr><th>Алхам</th><th>Тооцоо</th><th>Миний хэмжээ</th></tr></thead><tbody id="tb"></tbody></table>
+</div></section>
+
+<section id="tanaas" hidden><div class="w"><h2>Энгэрийн танаас шилжүүлэх</h2><p class="lead">Шинэ байрлал сонгоод гулсуурыг хөдөлгө. Мөрний танаас хаагдахын хэрээр шинэ газар нээгдэнэ. Эргэх цэг нь үргэлж хөхний цэг N₁.</p>
+<details class="cap"><summary>Багшийн тайлбар</summary><div data-duu="6.1 6.2 6.3"></div></details>
+<div class="two"><div class="board" id="dboard"></div><div><div class="row" id="dts"></div><label for="dr" style="display:block;margin-top:14px;font-weight:500">Мөрний танаасыг хаах</label><input type="range" id="dr" min="0" max="100" value="0"><p id="dtx" style="margin-top:8px"></p></div></div>
+</div></section>
+
+<section id="zagvar" hidden><div class="w"><h2>Өөрийн загвар</h2><p class="lead">Шугам, силуэтээ сонгоод хувцас хэрхэн өөр харагдахыг ажиглаарай. Дараа нь урд, ар талаас нь дэвтэртээ өөрийнхөөрөө зурна. Зөв ганц хариулт байхгүй: хувцас хэнд, ямар үед зориулагдсанаар сонголт өөрчлөгдөнө.</p>
+<details class="cap"><summary>Багшийн тайлбар</summary><div data-duu="7.1 7.2"></div></details>
+<div class="two"><div class="board" id="sk" style="background:#eceefb"></div><div><div id="opt"></div><div class="size" id="eff" style="margin:0 0 16px" aria-live="polite"></div>
+<h3>Загварын тодорхойлолт</h3><p style="color:var(--mut);margin-bottom:8px">Номын 99-р талын дагуу бичнэ. Энэ төхөөрөмжид хадгалагдана.</p>
+<label for="z-0">Зориулалт: хэнд, ямар үед өмсөх вэ</label><textarea id="z-0"></textarea><label for="z-1">Хэлбэр, силуэт</label><textarea id="z-1"></textarea><label for="z-2">Загварын онцлог: зах, ханцуй, танаас, чимэглэл</label><textarea id="z-2"></textarea></div></div>
+</div></section>
+
+<section id="hevleh" hidden><div class="w"><h2>Эсгүүрээ хэвлэх</h2><p class="lead">PDF файл болгож хадгалаад хэвлэнэ. Хэвлэхдээ «100%» буюу «Actual size» сонгож, хуудсан дээрх шалгах дөрвөлжинг шугамаар хэмжиж шалгана. Оёдлын зай ороогүй тул хайчлахын өмнө нэмнэ.</p>
+<details class="cap"><summary>Багшийн тайлбар</summary><div data-duu="8.1 8.2 8.3"></div></details>
+<div class="dl"><div><h3>Дэвтрийн хэмжээ, М 1:4</h3><p>Ар, энгэр, ханцуй нэг A4 хуудсанд, бичээсийн талбартай. Том размер A4-д багтахгүй бол A3 болно.</p><button class="go" data-p="4">PDF авах</button></div>
+<div><h3>Бодит хэмжээ, М 1:1</h3><p id="tiles"></p><button class="go" data-p="1">PDF авах</button></div></div><p id="pmsg" role="status" style="margin-top:14px;font-weight:500"></p>
+<div class="two" style="margin-top:36px"><div><h2>Бэлэн эсгүүр ашиглах</h2><p class="lead">Загварын сэтгүүлийн эсгүүр хэд хэдэн размераар давхарлан зурагдсан байдаг. Хосоороо ажиллана. Номын 104-р тал.</p><ol class="steps" style="padding-left:22px;margin:0"><li>Сэтгүүлээс цамц эсвэл энгийн даашинзны загвар сонгоно.</li><li>Бүрдэл хэсгийн нэр, эсгэх тоог дэвтэртээ бичнэ.</li><li>Размераа тогтоож, тэр размерыг ямар зураасаар зурсныг олно.</li><li>Цаасны ирмэг дээрх дугаараар бүрдэл хэсгээ олно.</li><li>Гэрэлтдэг цаасыг хөдөлгөөнгүй тогтоож, шугам, тэмдэглэгээ бүрийг буулгана.</li><li>Хоёр хуваасан том хэсгийг нийлүүлэх зураасаар нь давхцуулж нэг болгоно.</li><li>Хайчилж бэлэн болгоно.</li></ol></div>
+<div class="size" style="margin:0"><h3>Энэ ямар тэмдэглэгээ вэ?</h3><div id="qs"></div><div id="qb" class="row"></div><p id="qm" role="status" style="margin:12px 0;font-weight:500"></p><button id="qn" class="go">Дараагийн тэмдэглэгээ</button></div></div>
+</div></section>
+<section id="onol" hidden><div class="w th"><h2>Онолын үндэслэл</h2><p class="lead">Тооцоо, дараалал бүр «Техник технологи 10» сурах бичгийн II бүлэг, х. 90–104-д тулгуурлана.</p>
+<article><h3>Хэмжээг яагаад цэгээс цэгт авдаг вэ</h3><p>Антропометрийн цэгүүдийн ихэнх нь ясны төвгөр дээр байдаг. Ийм цэг байраа өөрчилдөггүй тул хэн хэмжсэн ч нэг байрыг олно. Иймээс 11 цэгийг эхлээд гараар мэдэрч олоод, дараа нь хооронд нь хэмждэг.</p><p class="src">Номын 2.1 хүснэгт, х. 90; 2.1 зураг, х. 91</p></article>
+<article><h3>Тойргийг яагаад 4-т хуваадаг вэ</h3><p>Бие баруун, зүүн талдаа тэгш хэмтэй тул зөвхөн хагасыг нь зурна. Хагас нь ар, энгэр гэсэн хоёр хэсэгтэй болохоор нэг хэсэгт тойргийн дөрөвний нэг ногдоно. Арыг 1 см-ээр хасаж, энгэрт 1 см нэмснээр хажуу оёдол бага зэрэг хойшилно.</p><p class="src">Томьёо: 2.5 хүснэгтийн 9–11, 2.6 хүснэгтийн 9–11-р алхам</p></article>
+<article><h3>Сулын нэмэлт</h3><p>Хувцас биеэс том байж хүн амьсгалж, хөдөлнө. Ном нэг дөрөвний хэсэгт цээжинд 2 см, бэлхүүсэнд 1 см, өгзөгт 1,5 см нэмдэг. Бүтэн тойрогт 8, 4, 6 см болно.</p><p id="ease" style="font-weight:700"></p><p class="src">2.5, 2.6 хүснэгтийн 9–11-р алхам, х. 95–96</p></article>
+<article><h3>Танаас: хавтгайгаас эзэлхүүн рүү</h3><p>Хавтгай даавууны илүүдлийг шаантаг хэлбэрээр хаахад гүдгэр гадарга үүснэ. Хаах өнцөг нь ижил байвал танаасны үзүүрийг тойруулан байрлалыг нь өөрчилсөн ч эзэлхүүн өөрчлөгдөхгүй. «Танаас» хэсгийн гулсуур яг үүнийг харуулна.</p><p class="src">Х. 99–100; 2.7 зураг; 2.8 хүснэгт, х. 101–102</p></article>
+<article><h3>Масштаб</h3><p>М 1:4 үед 4 см-ийг 1 см-ээр зурна. Эхлээд дэвтэрт 1:4-өөр дадлагажиж, дараа нь 1:1-ээр бодит эсгүүрээ гаргана.</p><p class="src">Х. 94, 99</p></article>
+<h2 style="margin-top:30px">Номтой тулгасан байдал</h2><p class="lead">Номын 42 размерын жишээг энэ хуудасны тооцоотой харьцуулав.</p><div id="chk"></div>
+<h2 style="margin-top:30px">Номд байхгүй, нэмж тогтоосон зүйл</h2><ul style="max-width:72ch"><li>3D хүн: MakeHuman чөлөөт загвар (CC0), таны оруулсан хэмжээнд тааруулсан. Гар, хөл, толгойн хэлбэр ойролцоо.</li><li>42 размерын мөрний цэгүүдийн зай 37,5 см: 2.3 зургаас баримжаалсан.</li><li>Арын бэлхүүсний танаасны өргөн 3 см, байрлал, урт (бэлхүүснээс доош 13 см): 2.3 зургаас баримжаалсан. Хүснэгтэд алхам нь байхгүй.</li><li>Энгэрийн мөрний цэгүүд: 2.6 хүснэгт ба 2.3 зурагт L₂, L₃ гэсэн тэмдэглэгээ зөрдөг. Энд хүснэгтийн нэрийг баримталж, 15-р алхмын түр цэгийг L₃′ гэв.</li><li>Размер тогтооход сондгой, бутархай тоог дээш нь тэгш болгосон. Ном «тэгшитгэж тооцно» гэсэн, чиглэлийг нь заагаагүй.</li><li>Франц танаасны эхлэл бэлхүүснээс 2 см дээр: ном «ялимгүй дээхэн» гэсэн.</li><li>Хажуу шугамын гүдгэр 0,7 см, муруйнуудын яг хэлбэр: номд лекалаар зурахаар заасан.</li><li>Аюулгүй ажиллагааны дүрэм: х. 90–104-д байхгүй тул оёдлын кабинетэд нийтлэг мөрддөг дүрмээр бичсэн. Сургуулийн баталсан дүрэмтэй тулгаж хэрэглэнэ.</li><li>3D загварын тойрог, уртууд оруулсан хэмжээгээр гарна. Цэгүүдийн өндөр, зүсэлтийн хэлбэр нь баримжаа.</li></ul>
+</div></section>
+<section id="bagsh" hidden><div class="w"><h2>Багшид</h2><p class="lead">Хичээл, төлөвлөгөөг багш нар чөлөөтэй татаж, засаж, хичээлдээ ашиглаарай.</p>
+<div class="dl"><div><h3>8 цагийн төлөвлөгөө, Word</h3><p>Хичээл бүр 40 минутын задаргаа, үнэлгээ, гэрийн даалгавар, зөв хариулттай. Сургууль, багшийн нэр, батлах хэсэг хоосон тул өөрийнхөө мэдээллийг бичнэ.</p><a class="btn go" id="plan" href="tolovlogoo.docx" download="huvtsasny-esguur-8-tsag.docx">Word татах</a></div>
+<div><h3>Сурагчдад өгөх холбоос</h3><div style="display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr);gap:16px;align-items:center;margin-top:8px"><svg role="img" aria-label="Хичээлийн QR код" style="width:100%;max-width:190px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" class="segno"><path fill="#fff" d="M0 0h33v33h-33z"/><path class="qrline" stroke="#14173a" d="M2 2.5h7m1 0h1m4 0h1m5 0h2m1 0h7m-29 1h1m5 0h1m1 0h2m1 0h3m3 0h2m3 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m3 0h2m1 0h4m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h4m3 0h3m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m4 0h2m1 0h3m2 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m3 0h1m2 0h1m5 0h2m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h1m3 0h1m1 0h2m1 0h1m-20 1h1m1 0h2m1 0h3m3 0h1m1 0h1m3 0h3m2 0h1m2 0h1m1 0h2m-26 1h2m2 0h1m3 0h3m2 0h1m2 0h2m1 0h3m3 0h1m-29 1h1m1 0h2m2 0h3m2 0h3m2 0h3m1 0h1m5 0h2m-28 1h3m6 0h1m8 0h1m1 0h1m2 0h1m4 0h1m-28 1h3m2 0h2m4 0h1m1 0h4m1 0h1m5 0h2m-26 1h1m2 0h1m2 0h2m1 0h1m1 0h1m1 0h4m1 0h4m3 0h3m-28 1h1m3 0h2m2 0h2m2 0h1m3 0h1m1 0h6m1 0h3m-28 1h2m1 0h2m1 0h4m3 0h1m1 0h1m1 0h4m2 0h1m2 0h1m-26 1h2m1 0h2m1 0h2m1 0h1m2 0h1m6 0h1m2 0h2m1 0h1m-26 1h1m1 0h2m1 0h2m5 0h2m1 0h1m3 0h1m1 0h1m1 0h3m-28 1h1m2 0h4m3 0h1m2 0h5m5 0h2m1 0h1m-23 1h2m2 0h3m1 0h4m1 0h1m3 0h1m4 0h1m-26 1h1m1 0h2m1 0h3m1 0h5m2 0h10m-19 1h1m1 0h1m1 0h1m3 0h5m3 0h5m-29 1h7m1 0h2m4 0h1m1 0h2m1 0h2m1 0h1m1 0h2m1 0h1m-28 1h1m5 0h1m1 0h4m1 0h2m3 0h3m3 0h2m1 0h2m-29 1h1m1 0h3m1 0h1m8 0h1m1 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h2m5 0h2m2 0h3m1 0h3m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m5 0h3m1 0h1m1 0h1m2 0h1m1 0h1m-29 1h1m5 0h1m2 0h1m1 0h1m4 0h1m3 0h4m1 0h1m1 0h1m-28 1h7m1 0h3m1 0h1m1 0h2m3 0h3m5 0h1"/></svg><div><p style="margin:0 0 12px;overflow-wrap:anywhere">gesertuya47<wbr>.github.io<wbr>/esguur/</p><button class="go" id="cp">Холбоос хуулах</button><p id="cpm" role="status" style="margin:8px 0 0;font-weight:500"></p></div></div></div></div>
+<h3 style="margin-top:28px">Ашиглахын өмнө</h3><ul style="max-width:72ch"><li>Аюулгүй ажиллагааны дүрмийг сургуулийнхаа баталсан дүрэмтэй тулгана.</li><li>Мөрний цэгүүдийн зай 37,5 см, арын танаасны өргөн 3 см, бэлхүүснээс доош 13 см гэсэн тоо номд бичигдээгүй. 2.3 зургаас баримжаалсан.</li><li>Номын 42 размерын жишээтэй тулгасан байдал, хэвлэлийн зөрүүг <a href="#onol">«Онол, эх сурвалж»</a> хэсгээс үзнэ.</li></ul>
+<p class="src" style="margin-top:16px">Ашиглахдаа «Боловсруулсан Д.Гэсэртуяа, НЕБ-ын Сэтгэмж сургууль» гэсэн эх сурвалжийг үлдээнэ үү.</p></div></section>
+</main>
+<footer><div class="w"><img src="logo.webp" alt="" width="160" height="160"><p>Боловсруулсан Д.Гэсэртуяа, НЕБ-ын Сэтгэмж сургууль. Эх сурвалж: «Техник технологи 10» сурах бичиг, II бүлэг, х. 90–104.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), n1=v=>String(+(+v+1e-9).toFixed(2)).replace('.',',');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('esguur-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('esguur-'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- 1. Хэмжээ (номын 2.2 хүснэгт). [түлхүүр, нэр, тэмдэглэгээ, заавар, 42 размер, доод, дээд, тал, зам] ---------- */
+const MS=[
+['H','Биеийн өндөр','','Гуталгүй, эгц зогсоож хэмжинэ',164,120,200,'f','M-72 18V318'],
+['Tc','Цээжний тойрог','Тц','Хөхний төвгөр цэгийг дайруулж бүсэлнэ',84,60,140,'f','M-32 118Q0 128 32 118'],
+['Tb','Бэлхүүсний тойрог','Тб','Бэлхүүсний хамгийн нарийн хэсгээр',64,45,130,'f','M-24 160Q0 168 24 160'],
+['To','Өгзөгний тойрог','Тө','Өгзөгний хамгийн төвгөр хэсгээр',90,60,150,'f','M-36 200Q0 210 36 200'],
+['Ua','Арын урт','Уа','Хүзүүний 7-р нугалмаас бэлхүүс хүртэл',40,28,52,'b','M0 74V160'],
+['Ue','Энгэрийн урт','Уэн','Хүзүүний хажуугаас хөхний цэгийг дайруулж бэлхүүс хүртэл',43.9,30,58,'f','M-11 74L-15 118V161'],
+['Ud','Эдлэлийн урт','Уэд','Хүзүүний хажуугаас хормой хүртэл. Суурь эсгүүрийн тооцоонд орохгүй','',30,160,'b','M11 74L15 118V255'],
+['Ut','Тохой хүртэлх гарын урт','Уг.т','Мөрний шонтгороос тохой хүртэл',32.6,20,45,'f','M-43 88L-54 146'],
+['Ug','Гарын урт','Угар','Мөрний шонтгороос бугуй хүртэл',59,40,75,'f','M-43 88L-54 146L-59 202'],
+['Oc','Цээжний өндөр','Өн.ц','Хүзүүний хажуугаас хөхний цэг хүртэл',26,16,40,'f','M-11 74L-15 118'],
+['Zb','Бэлхүүснээс өгзөг хүртэлх зай','Збш-өш','Бэлхүүсний шугамаас өгзөгний шугам хүртэл',18.5,12,28,'f','M10 162V203'],
+['Zm','Мөрний цэгүүдийн зай','Змц','Зүүн мөрний цэгээс баруун мөрний цэг хүртэл',37.5,26,52,'b','M-42 87H42'],
+['Oa','Арын өргөн','Өа','Суганы арын нугалаануудын хооронд',35.4,24,52,'b','M-31 108H31'],
+['Zh','Хөхний цэгүүдийн зай','Зхц','Хөхний өндөр цэгүүдийн хооронд',17,11,30,'f','M-15 118H15']];
+const STD=Object.fromEntries(MS.map(a=>[a[0],a[4]]));
+let m={...STD,...store.get('m',{})};
+const bodyD='M-9 52V68C-12 80-32 80-41 86C-37 100-33 106-32 118C-31 134-25 146-24 160C-26 176-36 186-37 202C-37 232-30 258-27 318H-5L0 214L5 318H27C30 258 37 232 37 202C36 186 26 176 24 160C25 146 31 134 32 118C33 106 37 100 41 86C32 80 12 80 9 68V52Z';
+function figure(k){
+ const a=MS.find(x=>x[0]===k);
+ const one=(s,x,t)=>`<g transform="translate(${x} 0)"><path d="M-43 92L-54 146L-59 202M43 92L54 146L59 202" fill="none" stroke="#dfe2f7" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><path d="${bodyD}" fill="#dfe2f7"/><ellipse cy="36" rx="15" ry="19" fill="${s=='b'?'#1f2fd8':'#dfe2f7'}"/>${s=='f'?'<path d="M-16 40C-20 8 20 8 16 40C12 26-4 30-9 24C-10 32-14 34-16 40Z" fill="#1f2fd8"/>':'<path d="M-15 34C-17 60-10 70 0 70S17 60 15 34Z" fill="#1f2fd8"/>'}<text y="12" text-anchor="middle" font-size="12" fill="#555a80">${t}</text>${a&&a[7]===s?`<path d="${a[8]}" fill="none" stroke="#d93312" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:''}</g>`;
+ const el=$('v3c').querySelector('svg');if(el)el.innerHTML=one('f',88,'Урд')+one('b',242,'Ар');
+}
+$('ms').innerHTML=MS.map(a=>`<div class="f" id="f-${a[0]}"><label for="m-${a[0]}">${a[1]}${a[2]?` (${a[2]})`:''}<small>${a[3]}</small></label><span><input type="number" inputmode="decimal" step="0.1" id="m-${a[0]}" data-k="${a[0]}">см</span></div>`).join('');
+const okv=a=>a[0]==='Ud'||(+m[a[0]]>=a[5]&&+m[a[0]]<=a[6]);
+const LET={38:['XXS',''],40:['XS','XXS'],42:['S','XS'],44:['M','S'],46:['L','M'],48:['XL','L'],50:['XXL','XL'],52:['XXXL','XXL'],54:['','XXXL']};
+function measures(fill){
+ if(fill)for(const a of MS)$('m-'+a[0]).value=m[a[0]];
+ for(const a of MS)$('f-'+a[0]).className='f'+(m[a[0]]!==''&&!okv(a)?' bad':'');
+ const bad=MS.filter(a=>!okv(a)),T=+m.Tc;let h='';
+ if(okv(MS[1])){const z=2*Math.ceil(T/4),l=LET[z];h=`<div>Мөртэй хувцасны размер</div><b>${okv(MS[0])?n1(+m.H)+' - ':''}${z}</b><div>Цээжний тойргийн хагас: ${n1(T)} : 2 = ${n1(T/2)}${z!==T/2?', тэгш тоо болгож '+z:''}. ${l?`Олон улсын тэмдэглэгээ: ${[l[0]&&'эмэгтэй '+l[0],l[1]&&'эрэгтэй '+l[1]].filter(Boolean).join(', ')}.`:'Номын хүснэгтэд энэ размерын үсэг алга.'}</div>`}
+ if(bad.length)h+=`<div class="err">Шалгах хэмжээ: ${bad.map(a=>`${a[1].toLowerCase()} (${a[5]}–${a[6]} см)`).join(', ')}.</div>`;
+ $('size').innerHTML=h;return !bad.length;
+}
+
+/* ---------- 2. Байгуулалт. Нэгж: см, y доош. Энгэрийн x нь гол шугамаас зүүн тийш сөрөг ---------- */
+const f=p=>p[0].toFixed(3)+' '+p[1].toFixed(3), L=(...a)=>'M'+a.map(f).join('L'), add=(p,x,y)=>[p[0]+x,p[1]+y];
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]), rot=(p,c,t)=>{const x=p[0]-c[0],y=p[1]-c[1],k=Math.cos(t),s=Math.sin(t);return[c[0]+x*k-y*s,c[1]+x*s+y*k]};
+const cub=(a,b,c,d)=>({c:[a,b,c,d],d:`C${f(b)} ${f(c)} ${f(d)}`});
+const samp=(q,n=14)=>Array.from({length:n+1},(_,i)=>{const t=i/n,u=1-t,[a,b,c,d]=q.c;return[0,1].map(k=>u*u*u*a[k]+3*u*u*t*b[k]+3*u*t*t*c[k]+t*t*t*d[k])});
+const mid=(a,b,o)=>add([(a[0]+b[0])/2,(a[1]+b[1])/2],o,0);
+function build(){
+ const v=Object.fromEntries(Object.entries(m).map(([k,x])=>[k,+x])),{H,Tc,Tb,To}=v;
+ /* АР */
+ const yB=Tc/48+.2,yC=H/8+Tc/48+1.7,yD=yB+v.Ua,yE=yD+v.Zb,hx=v.Oa/2;
+ const b={A:[0,0],B:[0,yB],B1:[0,4.5],C:[0,yC],D:[0,yD],E:[0,yE],G:[Tc/12,0],H:[hx,0],C1:[Tc/4+1,yC],D1:[Tb/4+3,yD],E1:[To/4+.5,yE],I:[hx,yC],L:[hx,4.5],L1:[v.Zm/2,4.5],M:[hx+.3,yC-5]};
+ const rx=b.D1[0]/2;Object.assign(b,{R:[rx,yD],R1:[rx,yC+2],R2:[rx,yD+13],R3:[rx-1.5,yD],R4:[rx+1.5,yD]});
+ const bn=cub(b.G,add(b.G,-1.2,1.4*yB/2),[b.G[0]*.5,yB],b.B), ba=[cub(b.L1,add(b.L1,-.5,3.5),add(b.M,0,-4.5),b.M),cub(b.M,add(b.M,0,3),add(b.C1,-(b.C1[0]-b.M[0])*.6,0),b.C1)];
+ const bh=`Q${f(mid(b.D1,b.E1,.7))} ${f(b.E1)}`, sh=dist(b.G,b.L1);
+ const bd=L(b.R1,b.R4,b.R2,b.R3,b.R1);
+ const B={n:'Ар',P:b,off:{A:[-1.4,-.5],B:[-1.4,.2],B1:[-1.6,.9],C:[-1.4,.3],D:[-1.4,.3],E:[-1.4,.3],G:[0,-.8],H:[0,-.8],L:[-1,1.2],L1:[1.3,.1],M:[-1.1,.3],I:[-.4,1.4],C1:[1.4,.3],D1:[1.4,.3],E1:[1.4,.3],R:[-.1,1.3],R1:[1.2,0],R2:[1.2,.5],R3:[-1.1,-.4],R4:[1.1,-.4]},box:[-3,-2.5,Math.max(b.C1[0],b.E1[0],b.D1[0],b.L1[0])+6,yE+4],
+ out:`M${f(b.B)}L${f(b.E)}L${f(b.E1)}Q${f(mid(b.D1,b.E1,.7))} ${f(b.D1)}L${f(b.C1)}`+`C${[ba[1].c[2],ba[1].c[1],b.M].map(f).join(' ')}C${[ba[0].c[2],ba[0].c[1],b.L1].map(f).join(' ')}L${f(b.G)}${bn.d}Z`,inn:[bd,L(b.C,b.C1),L(b.D,b.D1)],lab:[[rx,yC-6]],
+ S:[
+ ['A','','Цаасны зүүн дээд талд A цэгээс эхэлнэ','','',null,['A'],[]],
+ ['A-B','↓','Тц : 48 + 0,2',`${n1(Tc)} : 48 + 0,2`,yB,'A B',['B'],[]],
+ ['A-B₁','↓','4,5 см, тогтмол','4,5',4.5,'A B1',['B1'],[]],
+ ['A-C','↓','Биеийн өндөр : 8 + Тц : 48 + 1,7',`${n1(H)} : 8 + ${n1(Tc)} : 48 + 1,7`,yC,'A C',['C'],[]],
+ ['B-D','↓','Арын урт',n1(v.Ua),v.Ua,'B D',['D'],[]],
+ ['D-E','↓','Бэлхүүснээс өгзөг хүртэлх зай',n1(v.Zb),v.Zb,'D E',['E'],[['o',L(b.B,b.E)]]],
+ ['A-G','→','Тц : 12. G, B цэгийг муруйгаар холбоно',`${n1(Tc)} : 12`,Tc/12,'A G',['G'],[['o','M'+f(b.G)+bn.d]]],
+ ['A-H','→','Арын өргөн : 2',`${n1(v.Oa)} : 2`,hx,'A H',['H'],[['d',L(b.A,b.H)]]],
+ ['C-C₁','→','Тц : 4 − 1 + 2 (цээжний нэмэлт)',`${n1(Tc)} : 4 − 1 + 2`,Tc/4+1,'C C1',['C1'],[['t',L(b.C,b.C1)]]],
+ ['D-D₁','→','Тб : 4 − 1 + 1 (нэмэлт) + 3 (танаас)',`${n1(Tb)} : 4 − 1 + 1 + 3`,Tb/4+3,'D D1',['D1'],[['t',L(b.D,b.D1)]]],
+ ['E-E₁','→','Тө : 4 − 1 + 1,5 (өгзөгний нэмэлт)',`${n1(To)} : 4 − 1 + 1,5`,To/4+.5,'E E1',['E1'],[['o',L(b.E,b.E1)]]],
+ ['C₁-D₁-E₁','','C₁-D₁ шулуун, D₁-E₁ бага зэрэг гүдгэр','','',null,[],[['o',L(b.C1,b.D1)],['o','M'+f(b.D1)+bh]]],
+ ['H-I','↓','H цэгээс C-C₁ шугам руу эгц доош','','','H I',['I'],[['d',L(b.H,b.I)]]],
+ ['H-L','↓','4,5 см, тогтмол','4,5',4.5,'H L',['L'],[]],
+ ['B₁-L₁','→','Мөрний цэгүүдийн зай : 2. G, L₁ цэгийг шулуунаар холбоно',`${n1(v.Zm)} : 2`,v.Zm/2,'B1 L1',['L1'],[['d',L(b.B1,b.L1)],['o',L(b.G,b.L1)]],'Номын жишээнд энэ хэмжээний тоо байхгүй. 42 размерт 37,5 см гэж номын зургаас баримжаалав.'],
+ ['I-M','↑ →','I цэгээс дээш 5 см, баруун тийш 0,3 см. L₁-M-C₁ муруй','','','I M',['M'],[['o','M'+f(b.L1)+ba[0].d+ba[1].d]]],
+ ['R','','Бэлхүүсний танаас: өргөн 3 см','','','R1 R2',['R','R1','R2','R3','R4'],[['o',bd]],'Номын 2.5 хүснэгтэд энэ алхам алга, зөвхөн 2.3 зурагт бий. Байрлалыг (өргөн 3 см, D-D₁-ийн голд, C шугамаас 2 см доош, бэлхүүснээс доош 13 см) зургаас баримжаалав.']]};
+ /* ЭНГЭР */
+ const yA=yD-v.Ue,x1=-(v.Oa/2-1),e={A1:[0,0],C2:[0,yC],D2:[0,yD],A2:[0,yA],B2:[0,yA+Tc/12+1],E2:[0,yE],G1:[-Tc/12,yA],H1:[x1,yA],C3:[-(Tc/4+3),yC],D3:[-(Tb/4+5),yD],E3:[-(To/4+2.5),yE],I1:[x1,yC],L2:[x1,yA+7.5]};
+ const dx=Math.sqrt(Math.max(0,sh*sh-56.25)),Lt=[e.G1[0]-dx,yA+7.5],ux=[(Lt[0]-e.G1[0])/sh,(Lt[1]-e.G1[1])/sh];
+ e.L=Lt;e.N=[0,yA+v.Oc];e.N1=[-v.Zh/2,e.N[1]];const g=Tc/20+.5;e.G2=[e.G1[0]+ux[0]*g,e.G1[1]+ux[1]*g];e.G3=[e.G2[0]-ux[1]*1.6*1,e.G2[1]+ux[0]*1.6];
+ const leg=dist(e.G3,e.N1);e.K=[e.N1[0]+(e.G3[0]-e.N1[0])*7.5/leg,e.N1[1]+(e.G3[1]-e.N1[1])*7.5/leg];e.N2=add(e.K,-2,0);
+ const k2=leg/dist(e.N2,e.N1);e.G4=[e.N1[0]+(e.N2[0]-e.N1[0])*k2,e.N1[1]+(e.N2[1]-e.N1[1])*k2];
+ const ang=p=>Math.atan2(p[1]-e.N1[1],p[0]-e.N1[0]),th=ang(e.G3)-ang(e.G4),q=dist(e.G1,e.G3);
+ e.L3=rot([e.G1[0]+(e.G3[0]-e.G1[0])*sh/q,e.G1[1]+(e.G3[1]-e.G1[1])*sh/q],e.N1,-th);
+ e.M1=[x1,yC-5];e.M2=[x1-2,yC-5];
+ const r=e.N1[0];Object.assign(e,{R5:[r,yD],R6:[r,e.N1[1]+2],R7:[r,yD+10],R8:[r+1.5,yD],R9:[r-1.5,yD]});
+ const en=cub(e.G1,add(e.G1,0,(e.B2[1]-yA)*.55),[e.G1[0]*.55,e.B2[1]],e.B2),ea=[cub(e.L3,add(e.L3,2.8,4),add(e.M2,0,-5),e.M2),cub(e.M2,add(e.M2,0,3),add(e.C3,(e.M2[0]-e.C3[0])*.55,0),e.C3)];
+ const eh=mid(e.D3,e.E3,-.7),ed=L(e.R6,e.R8,e.R7,e.R9,e.R6),l=Math.min(e.L3[0],e.C3[0],e.E3[0],e.D3[0]);
+ const E={n:'Энгэр',P:e,nm:{L:'L₃′',K:''},off:{A1:[1.5,.9],A2:[1.5,-.2],B2:[1.5,.4],C2:[1.5,-.3],N:[1.4,1],D2:[1.5,.3],E2:[1.5,.3],G1:[.6,-.7],H1:[-.4,-.8],L2:[1.1,.9],L:[-1.2,.9],L3:[-1.3,.1],G2:[1.1,.9],G3:[-.5,-.8],G4:[-.7,-.8],N1:[1.3,.9],N2:[-1.1,.2],M1:[1.3,.3],M2:[-1.4,.3],I1:[0,1.4],C3:[-1.4,.4],D3:[-1.5,.3],E3:[-1.5,.3],R5:[0,1.3],R6:[-1.3,.6],R7:[1.2,.5],R8:[1.2,-.4],R9:[-1.2,-.4]},box:[l-3.5,Math.min(yA,0)-3,-l+7,yE-Math.min(yA,0)+5],th,ea,en,
+ out:`M${f(e.B2)}L${f(e.E2)}L${f(e.E3)}Q${f(eh)} ${f(e.D3)}L${f(e.C3)}C${[ea[1].c[2],ea[1].c[1],e.M2].map(f).join(' ')}C${[ea[0].c[2],ea[0].c[1],e.L3].map(f).join(' ')}L${[e.G4,e.N1,e.G3,e.G1].map(f).join('L')}${en.d}Z`,inn:[ed,L(e.C2,e.C3),L(e.D2,e.D3)],lab:[[-4,yC+7]],
+ S:[
+ ['A₁','','Цаасны баруун дээд талд, арын A цэгийн түвшинд','','',null,['A1'],[]],
+ ['A₁-C₂','↓','Арын A-C-тэй тэнцүү',n1(yC),yC,'A1 C2',['C2'],[]],
+ ['A₁-D₂','↓','Арын A-D-тэй тэнцүү',`${n1(yB)} + ${n1(v.Ua)}`,yD,'A1 D2',['D2'],[]],
+ ['D₂-A₂','↑','Энгэрийн урт',n1(v.Ue),v.Ue,'D2 A2',['A2'],[]],
+ ['A₂-B₂','↓','Тц : 12 + 1',`${n1(Tc)} : 12 + 1`,Tc/12+1,'A2 B2',['B2'],[]],
+ ['D₂-E₂','↓','Бэлхүүснээс өгзөг хүртэлх зай',n1(v.Zb),v.Zb,'D2 E2',['E2'],[['o',L(e.B2,e.E2)]]],
+ ['A₂-G₁','←','Тц : 12. G₁, B₂ цэгийг муруйгаар холбоно',`${n1(Tc)} : 12`,Tc/12,'A2 G1',['G1'],[['o','M'+f(e.G1)+en.d]]],
+ ['A₂-H₁','←','Арын өргөн : 2 − 1',`${n1(v.Oa)} : 2 − 1`,-x1,'A2 H1',['H1'],[['d',L(e.A2,e.H1)]]],
+ ['C₂-C₃','←','Тц : 4 + 1 + 2 (цээжний нэмэлт)',`${n1(Tc)} : 4 + 1 + 2`,Tc/4+3,'C2 C3',['C3'],[['t',L(e.C2,e.C3)]]],
+ ['D₂-D₃','←','Тб : 4 + 1 + 1 (нэмэлт) + 3 (танаас)',`${n1(Tb)} : 4 + 1 + 1 + 3`,Tb/4+5,'D2 D3',['D3'],[['t',L(e.D2,e.D3)]]],
+ ['E₂-E₃','←','Тө : 4 + 1 + 1,5 (өгзөгний нэмэлт)',`${n1(To)} : 4 + 1 + 1,5`,To/4+2.5,'E2 E3',['E3'],[['o',L(e.E2,e.E3)]],'Номын 96-р талд 90 : 4 + 1 + 1,5 = 24 гэж хэвлэгдсэн. Зөв хариу нь 25.'],
+ ['C₃-D₃-E₃','','C₃-D₃ шулуун, D₃-E₃ бага зэрэг гүдгэр','','',null,[],[['o',L(e.C3,e.D3)],['o',`M${f(e.D3)}Q${f(eh)} ${f(e.E3)}`]]],
+ ['H₁-I₁','↓','H₁ цэгээс C₃-C₂ шугам руу эгц доош','','','H1 I1',['I1'],[['d',L(e.H1,e.I1)]]],
+ ['H₁-L₂','↓','7,5 см, тогтмол. L₂-оос зүүн тийш хэвтээ шугам татна','7,5',7.5,'H1 L2',['L2'],[['d',L(add(e.L2,0,0),add(e.L2,-6,0))]]],
+ ['G₁-L₃′','','Арын мөрний шугамын урт. Хэвтээ шугамтай огтлолцуулна',n1(sh),sh,'G1 L',['L'],[['d',L(e.G1,e.L)]],'Ном 15, 23-р алхмын цэгийг хоёуланг нь L₃ гэсэн. Ялгахын тулд энэ түр цэгийг L₃′ гэв.'],
+ ['A₂-N','↓','Цээжний өндөр',n1(v.Oc),v.Oc,'A2 N',['N'],[]],
+ ['N-N₁','←','Хөхний цэгүүдийн зай : 2',`${n1(v.Zh)} : 2`,v.Zh/2,'N N1',['N1'],[['d',L(e.N,e.N1)]]],
+ ['G₁-G₂','','Тц : 20 + 0,5. Мөрний шугам дагуу хэмжинэ',`${n1(Tc)} : 20 + 0,5`,g,'G1 G2',['G2'],[]],
+ ['G₂-G₃','','Мөрний шугамд перпендикуляр 1,6 см','1,6',1.6,'G2 G3',['G3'],[['d',L(e.G2,e.G3)],['o',L(e.G1,e.G3)]]],
+ ['G₃-N₁','↓','Шулуунаар холбоно','','','G3 N1',[],[['o',L(e.G3,e.N1)]]],
+ ['N₁-N₂','↑ ←','N₁-ээс дээш 7,5 см, зүүн тийш 2 см','','','K N2',['N2'],[['d',L(e.K,e.N2)]],'7,5 см-ийг номын зургийн адил G₃-N₁ шугам дагуу авав.'],
+ ['N₁-G₄','↑','N₁, N₂-ыг дайруулж G₃-N₁-тэй тэнцүү татна',n1(leg),leg,'N1 G4',['G4'],[['o',L(e.N1,e.G4)]]],
+ ['G₁-L₃','','Танаасыг хааж G₃, G₄-ийг давхцуулна. Мөрний шугамыг үргэлжлүүлж арын мөрний уртаар тасална',n1(sh),sh,'G4 L3',['L3'],[['o',L(e.G4,e.L3)]]],
+ ['I₁-M₁','↑','5 см, тогтмол','5',5,'I1 M1',['M1'],[]],
+ ['M₁-M₂','←','2 см. C₃-M₂-L₃ цэгүүдийг муруйгаар холбоно','2',2,'M1 M2',['M2'],[['o','M'+f(e.L3)+ea[0].d+ea[1].d]]],
+ ['D₂-R₅','←','N-N₁-тэй тэнцүү',n1(v.Zh/2),v.Zh/2,'D2 R5',['R5'],[]],
+ ['R₅-R₆','↑','Эгц дээш, N₁-ээс 2 см доор','','','R5 R6',['R6'],[['d',L(e.R5,e.R6)]]],
+ ['R₅-R₇','↓','10 см, тогтмол','10',10,'R5 R7',['R7'],[['d',L(e.R5,e.R7)]]],
+ ['R₅-R₈','→','1,5 см','1,5',1.5,'R5 R8',['R8'],[['o',L(e.R6,e.R8,e.R7)]]],
+ ['R₅-R₉','←','1,5 см','1,5',1.5,'R5 R9',['R9'],[['o',L(e.R6,e.R9,e.R7)]]]]};
+ /* ХАНЦУЙ */
+ const w=Tc/4-1,g2=Tc/20+.5,yF=H/10,c={A:[0,0],B:[w,0],C:[w/2,0],D:[0,g2],E:[0,yF],E1:[w,yF],B1:[w,g2]};
+ const l1=b.C1[0]-b.I[0]+.5,l2=e.M2[0]-e.C3[0]+.5;
+ Object.assign(c,{F:[-l1,yF],F1:[w+l2,yF],M:[0,yF-5],N:[-1,yF-5],M1:[w,yF-5],B2:[w-3.5,g2],D1:[3,g2],C1:[w/2,yF],H:[w/2,v.Ut],I:[w/2,v.Ug],L:[-(l1-2.5),v.Ug],L1:[w+l2-2.5,v.Ug]});
+ const seq=[c.F,c.N,c.D1,c.C,c.B2,c.M1,c.F1],un=(a,z)=>{const d=dist(a,z);return[(z[0]-a[0])/d,(z[1]-a[1])/d]},tt=seq.map((p,i)=>i%3?un(seq[i-1],seq[i+1]):[1,0]);
+ const cap=seq.slice(1).map((p,i)=>{const d=dist(seq[i],p)*.36,a=tt[i],z=tt[i+1];return cub(seq[i],add(seq[i],a[0]*d,a[1]*d),add(p,-z[0]*d,-z[1]*d),p)});
+ const at=(p,z,y)=>[p[0]+(z[0]-p[0])*(y-p[1])/(z[1]-p[1]),y],el=L(at(c.F,c.L,v.Ut),at(c.F1,c.L1,v.Ut));
+ const S={n:'Ханцуй',P:c,off:{A:[-1,-.6],B:[1,-.6],C:[0,-.8],D:[-1.2,.3],D1:[1.4,.9],B1:[1.4,.3],B2:[-1.3,.9],E:[0,1.5],E1:[0,1.5],F:[-1.2,.3],F1:[1.5,.3],M:[1.2,.3],N:[-1.2,.1],M1:[1.6,.1],C1:[1.2,1.4],H:[1.1,1.4],I:[0,1.6],L:[-1.2,.3],L1:[1.5,.3]},box:[c.F[0]-3,-2.5,c.F1[0]-c.F[0]+6.5,v.Ug+5],
+ out:'M'+f(c.F)+cap.map(x=>x.d).join('')+`L${f(c.L1)}L${f(c.L)}Z`,inn:[L(c.F,c.F1),L(c.C,c.I),el],lab:[[4,yF+5]],
+ S:[
+ ['A-B','→','Тц : 4 − 1',`${n1(Tc)} : 4 − 1`,w,'A B',['A','B'],[['d',L(c.A,c.B)]]],
+ ['C','','A-B хэрчмийн хагас',`${n1(w)} : 2`,w/2,'A C',['C'],[]],
+ ['A-D','↓','Тц : 20 + 0,5',`${n1(Tc)} : 20 + 0,5`,g2,'A D',['D'],[],'Номын 98-р талд 84 : 20 + 0,5 = 21,5 гэж хэвлэгдсэн. Зөв хариу нь 4,7.'],
+ ['A-E','↓','Биеийн өндөр : 10',`${n1(H)} : 10`,yF,'A E',['E'],[['d',L(c.A,c.E)]]],
+ ['B-E₁','↓','A-E-тэй параллел, тэнцүү',n1(yF),yF,'B E1',['E1','B1','C1'],[['d',L(c.B,c.E1)],['d',L(c.D,c.B1)],['t',L(c.E,c.E1)]]],
+ ['E-F','←','Арын I-C₁ + 0,5',`${n1(l1-.5)} + 0,5`,l1,'E F',['F'],[['t',L(c.E,c.F)]]],
+ ['E₁-F₁','→','Энгэрийн M₂-C₃ + 0,5',`${n1(l2-.5)} + 0,5`,l2,'E1 F1',['F1'],[['t',L(c.E1,c.F1)]]],
+ ['E-M','↑','5 см, тогтмол','5',5,'E M',['M'],[]],
+ ['M-N','←','1 см, тогтмол','1',1,'M N',['N'],[]],
+ ['E₁-M₁','↑','5 см, тогтмол','5',5,'E1 M1',['M1'],[]],
+ ['B₁-B₂','←','3,5 см, тогтмол','3,5',3.5,'B1 B2',['B2'],[]],
+ ['D-D₁','→','3 см, тогтмол','3',3,'D D1',['D1'],[]],
+ ['C-H','↓','Тохой хүртэлх гарын урт',n1(v.Ut),v.Ut,'C H',['H'],[['t',L(c.C,c.H)]]],
+ ['C-I','↓','Гарын урт',n1(v.Ug),v.Ug,'C I',['I'],[['t',L(c.H,c.I)]]],
+ ['I-L, I-L₁','← →','C₁-F − 2,5 ба C₁-F₁ − 2,5',`${n1(w/2+l1)} − 2,5; ${n1(w/2+l2)} − 2,5`,[w/2+l1-2.5,w/2+l2-2.5],'L L1',['L','L1'],[['o',L(c.L,c.L1)]]],
+ ['L-F, L₁-F₁','','Шулуунаар холбоно. H цэгээр тохойны шугам татна','','',null,[],[['o',L(c.L,c.F)],['o',L(c.L1,c.F1)],['t',el]]],
+ ['F-N-D₁-C-B₂-M₁-F₁','','Ханцуйны толгойн муруйг зурна','','',null,[],[['o','M'+f(c.F)+cap.slice(0,3).map(x=>x.d).join('')],['o','M'+f(c.C)+cap.slice(3).map(x=>x.d).join('')]]]]};
+ return [B,E,S];
+}
+
+/* ---------- Багшийн дуу. Бичлэг ирэхэд duu/3.1.mp3 гэж хийгээд дугаарыг нь DUU-д нэмнэ ---------- */
+const DUU=new Set([]);
+const NAR={"1.1": "Сайн байна уу, сурагчид аа. Энэ төслөөр бид өөрийн хэмжээгээр хувцасны эсгүүр зурж сурна. Ажлаа эхлэхийн өмнө аюулгүй ажиллагааны дүрэмтэйгээ танилцъя.",
+"1.2": "Хайчны ирийг хааж, бариулаас нь дамжуулна. Зүүг аманд хэзээ ч зууж болохгүй, дэр зүүнд хатгана. Ажлын өмнө, дараа зүүгээ тоолоорой. Гэмтвэл надад шууд хэлээрэй.",
+"1.3": "Хэмжээг хоёр хүн авна. Хэмжүүлэгч нимгэн хувцастай, бэлхүүсээрээ уяа бүсэлж, цэх зогсоно. Хэмжигч баруун гар талд нь зогсоно. Туузан метрийг чангалахгүй, бас унжуулахгүй барина.",
+"1.4": "Хэмжихээсээ өмнө биеийн арван нэгэн цэгийг олъё. Ясны төвгөр хэсгийг гараараа мэдэрнэ. Загварыг эргүүлээд цэг бүрийн байрлалыг хараарай.",
+"1.5": "Эхлээд тойрог хэмжээ авна. Цээж, бэлхүүс, өгзөгийг туузан метрээр тэгш бүсэлж хэмжээд, гарсан тоогоо шууд бичнэ.",
+"1.6": "Одоо урт, өргөн, өндрийн хэмжээ авна. Цэгээс цэг хүртэл метрээ биеийг дагуулж тавина. Хаанаас эхэлж, хаана дуусахыг загвар дээрээс хараарай.",
+"2.1": "Хувцасны размер гэдэг нь цээжний тойргийн хагас юм. Тойргоо хоёрт хуваа. Тэгш бус тоо гарвал тэгш тоо болгоно.",
+"2.2": "Размерыг үсгээр ч тэмдэглэдэг. Нэг үсэг эрэгтэй, эмэгтэй хувцсанд өөр тоотой тохирдог. Хүснэгтээс өөрийн размерын үсгийг олоорой.",
+"3.1": "Арын хэсгээс эхэлье. Цаасны зүүн дээд буланд A цэг тавина. Эндээс доош хэмжиж B, B нэг, C цэгүүдийг тэмдэглэнэ. C цэг бол цээжний шугам.",
+"3.2": "B цэгээс доош арын уртаа хэмжиж D цэгийг олно. Энэ бол бэлхүүсний шугам. D-ээс доош өгзөгний шугам хүртэл хэмжээд E цэгийг тавина.",
+"3.3": "A цэгээс баруун тийш хүзүүний өргөнийг хэмжинэ. Цээжний тойргийг арван хоёрт хуваана. B, G цэгийг лекалаар холбоход хоолойн ухлаадас гарна. Дараа нь арын өргөний хагасыг хэмжинэ.",
+"3.4": "Цээж, бэлхүүс, өгзөгний өргөнийг олъё. Тойрог бүрийг дөрөвт хувааж, нэг сантиметр хасаад, сулын нэмэлтийг нэмнэ. Бэлхүүсэнд танаасны гурван сантиметрийг нэмэхээ бүү мартаарай.",
+"3.5": "Цээжнээс бэлхүүс хүртэл шулуунаар холбоно. Бэлхүүснээс өгзөг хүртэл лекалаар бага зэрэг гүдгэр зурна. Энэ бол хажуу оёдлын шугам.",
+"3.6": "H цэгээс эгц доош шугам татна. Дараа нь мөрний цэгүүдийн зайны хагасыг хэмжиж L нэг цэгийг олно. G, L нэгийг холбоход мөрний шугам гарна.",
+"3.7": "Суганы ухлаадсыг зурцгаая. I цэгээс дээш таван сантиметр, баруун тийш гурван миллиметрт M цэг тавина. L нэг, M, C нэг цэгийг лекалаар гөлгөр холбоно.",
+"3.8": "Эцэст нь бэлхүүсний танаасыг зурна. Танаас нь хувцсыг бэлхүүсэнд биед ойртуулж өгдөг. Арын суурь эсгүүр бэлэн боллоо.",
+"4.1": "Одоо энгэрийг зурна. Цаасны баруун талаас эхэлнэ. Цээж, бэлхүүсний шугам арынхтай нэг түвшинд байна. D хоёроос дээш энгэрийн уртаа хэмжиж A хоёр цэгийг олно.",
+"4.2": "A хоёроос доош хоолойн ухлаадасны гүнийг, зүүн тийш өргөнийг хэмжинэ. Хоёр цэгийг лекалаар холбоно. Энгэрийн хоолой арынхаас гүн байдаг.",
+"4.3": "Энгэрийн өргөнүүдийг зүүн тийш хэмжинэ. Тойргийг дөрөвт хувааж, энэ удаа нэг сантиметр нэмээд, сулын нэмэлтийг нэмнэ. Тиймээс энгэр арынхаас өргөн гарна.",
+"4.4": "Хажуу оёдлын шугамыг зурна. Цээжнээс бэлхүүс хүртэл шулуун, бэлхүүснээс доош бага зэрэг гүдгэр. Дараа нь H нэгээс эгц доош шугам татна.",
+"4.5": "Мөрний шугамыг бэлтгэе. H нэгээс доош долоо хагас сантиметр хэмжинэ. Арын мөрний уртаар G нэгээс хэмжиж, хэвтээ шугамтай огтлолцох цэгийг олно.",
+"4.6": "Хөхний цэгийг олъё. A хоёроос доош цээжний өндрийг, дараа нь зүүн тийш хөхний цэгүүдийн зайны хагасыг хэмжинэ. N нэг бол танаасны үзүүр.",
+"4.7": "Мөрний шугам дээр танаасны эхлэлийг хэмжинэ. G хоёроос перпендикуляр нэг аравны зургаан сантиметр дээш G гурав цэг тавиад, N нэгтэй шулуунаар холбоно.",
+"4.8": "Танаасны хоёр дахь талыг зурна. Хоёр тал тэнцүү урттай байх ёстой. Танаасыг хааж үзээд, мөрний шугамыг арын мөртэй тэнцүү болгож дуусгана.",
+"4.9": "Энгэрийн суганы ухлаадсыг зурна. I нэгээс дээш тав, зүүн тийш хоёр сантиметр хэмжинэ. Гурван цэгийг лекалаар нэг гөлгөр шугамаар холбоно.",
+"4.10": "Сүүлд нь бэлхүүсний танаас. Голын шугамыг татаж, хоёр тийш нэг хагас сантиметр хэмжээд, дээд, доод үзүүртэй нь холбоно. Энгэр бэлэн боллоо.",
+"5.1": "Ханцуй зурцгаая. Цээжний тойргийг дөрөвт хувааж нэг сантиметр хасаад AB хэрчмийг зурна. Дундаж цэг C нь ханцуйны голын шугам болно.",
+"5.2": "A цэгээс доош D, E цэгүүдийг хэмжинэ. E цэг ханцуйны толгойн өндрийг заана. Биеийн өндрийг аравт хуваахад гарна. Нөгөө талд нь мөн адил тэмдэглэнэ.",
+"5.3": "Ханцуйны өргөнийг ар, энгэрийн эсгүүрээсээ хэмжинэ. Суганы ухлаадасны доод хэсгийг хэмжээд, хагас сантиметр нэмнэ. Ингэснээр ханцуй суганд таарна.",
+"5.4": "Муруйг зурах туслах цэгүүдээ тэмдэглэе. Тав, нэг, гурав хагас, гурван сантиметр гэсэн тогтмол тоонууд. Дарааллыг нь дэлгэцээс дагаарай.",
+"5.5": "C цэгээс доош тохой хүртэлх уртаа, дараа нь гарын бүтэн уртаа хэмжинэ. H бол тохойны шугам, I бол ханцуйны үзүүр.",
+"5.6": "Ханцуйны үзүүрийн өргөнийг хоёр тийш хэмжээд, хажуугийн шугамуудыг шулуунаар холбоно. Тохойны шугамаа бас татаарай.",
+"5.7": "Тэмдэглэсэн цэгүүдээ дайруулж ханцуйны толгойг лекалаар зурна. Шугам хугарахгүй, гөлгөр байх ёстой. Гурван хэсэг бүгд бэлэн боллоо.",
+"6.1": "Танаас нь хавтгай даавууг биеийн гүдгэр хэлбэрт оруулдаг. Мөрний танаасыг хаахад даавуу өөр газар нээгдэх ёстой. Гулсуурыг хөдөлгөөд хараарай.",
+"6.2": "Хажуу оёдол руу шилжүүлье. C гурваас доош зургаагаас найман сантиметрт цэг авч, N нэгтэй холбоод хайчилна. Мөрний танаасаа хааж, шинэ танаасаа зурна.",
+"6.3": "Танаас хаашаа ч шилжсэн үзүүр нь хөхний цэг рүү чиглэнэ. Цаасан лекал дээрээ гурван өөр байрлал туршиж үзээрэй.",
+"7.1": "Одоо та бүхэн загвар зохион бүтээгч боллоо. Силуэт, бэлхүүсний шугам, ханцуй, танаасаа сонгоорой. Нэг шугам өөрчлөхөд хувцас хэрхэн өөр харагдахыг ажиглаарай.",
+"7.2": "Загвараа урд, ар талаас нь зураад тодорхойлолтоо бичнэ. Хэнд, ямар үед зориулсан бэ? Ямар силуэттэй вэ? Юугаараа онцлог вэ?",
+"8.1": "Эсгүүрээ бодит хэмжээгээр хэвлэнэ. Эхлээд таван сантиметрийн дөрвөлжинг шугамаар хэмжиж шалгаарай. Дараа нь хуудсуудаа тасархай шугамаар нийлүүлж наана.",
+"8.2": "Эсгүүр дээрээ үндсэн утасны шугам, товч, товчны нүх зэрэг тэмдэглэгээг тавина. Оёдлын зайгаа нэмж байж хайчлаарай. Хайчтай болгоомжтой ажиллаарай.",
+"8.3": "Одоо бүтээлээ танилцуулъя. Ямар хэмжээ авч, эсгүүрээ хэрхэн зурж, загвараа юугаар онцолсноо ярина. Төслөө амжилттай дуусгасанд баяр хүргэе."};
+const GR=[[["3.1", 1, 4], ["3.2", 5, 6], ["3.3", 7, 8], ["3.4", 9, 11], ["3.5", 12, 12], ["3.6", 13, 15], ["3.7", 16, 16], ["3.8", 17, 17]], [["4.1", 1, 4], ["4.2", 5, 7], ["4.3", 8, 11], ["4.4", 12, 13], ["4.5", 14, 15], ["4.6", 16, 17], ["4.7", 18, 20], ["4.8", 21, 23], ["4.9", 24, 25], ["4.10", 26, 30]], [["5.1", 1, 2], ["5.2", 3, 5], ["5.3", 6, 7], ["5.4", 8, 12], ["5.5", 13, 14], ["5.6", 15, 16], ["5.7", 17, 17]]]; // [дугаар, эхний алхам, сүүлийн алхам]: ар, энгэр, ханцуй
+let au=null;
+function sound(id){au?.pause();au=null;if(!id||!DUU.has(id))return;au=new Audio('duu/'+id+'.mp3');au.play().catch(()=>{au=null})}
+const say=n=>{const g=GR[pc].find(x=>n>=x[1]&&n<=x[2]);return g?`<p style="margin-top:10px;border-top:1px solid var(--ln);padding-top:10px">${NAR[g[0]]}</p>${DUU.has(g[0])?`<button data-s="${g[0]}" style="margin-top:8px">Багшийн тайлбар сонсох</button>`:''}`:''};
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-s]');if(b){if(au&&!au.paused){au.pause();au=null}else sound(b.dataset.s)}});
+document.querySelectorAll('[data-duu]').forEach(e=>e.innerHTML=e.dataset.duu.split(' ').map(k=>`<p>${NAR[k]}${DUU.has(k)?` <button data-s="${k}">Сонсох</button>`:''}</p>`).join(''));
+
+/* ---------- 3. Алхам тоглуулагч ---------- */
+let W=build(),pc=store.get('pc',0),st=store.get('st',[1,1,1]),self=false,ok=true,solved={};
+const sub=s=>s.replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]),val=x=>Array.isArray(x)?x.map(n1).join(' / '):n1(x);
+const vb=x=>x.map(z=>z.toFixed(2)).join(' ');
+/* Багаж: шугам (жинхэнэ см хуваарьтай), лекал (ирмэг нь муруйтай яг давхцана), харандаа */
+const TOOL={r:'шугам, харандаа',s:'гурвалжин шугам, харандаа',c:'лекал, харандаа',p:'харандаа'};
+function plan(s,p,ab){const I=[],cx=p.box[0]+p.box[2]/2,cy=p.box[1]+p.box[3]/2,seg=[];
+ for(const[k,d]of s[7]){if(/[CQ]/.test(d)){seg.push({t:'c',d,k});continue}const q=d.slice(1).split('L').map(z=>z.split(' ').map(Number));q.slice(1).forEach((b,i)=>seg.push({t:'r',a:q[i],b,k}))}
+ if(ab&&!seg.some(z=>z.a&&dist(z.a,ab[0])<.01&&dist(z.b,ab[1])<.01))I.push({t:'r',a:ab[0],b:ab[1],k:'x'});
+ I.push(...seg);if(!I.length&&s[6].length)I.push({t:'p',a:p.P[s[6][0]]});
+ for(const z of I)if(z.t==='r'){const nx=-(z.b[1]-z.a[1]),ny=z.b[0]-z.a[0],mx=(z.a[0]+z.b[0])/2-cx,my=(z.a[1]+z.b[1])/2-cy;z.side=nx*mx+ny*my>=0?1:-1;z.sq=z.k!=='x'&&(Math.abs(nx)<.01||Math.abs(ny)<.01)}
+ return I}
+function ruler(z){const l=dist(z.a,z.b),e=Math.max(l+2,8),w=2.5*z.side,A=Math.atan2(z.b[1]-z.a[1],z.b[0]-z.a[0])*180/PI2,fl=Math.abs(A)>91?180:0;let t='',x='';for(let i=0;i<=e;i++){t+=`M${i} 0V${(i%5?.5:.95)*z.side}`;if(i%5===0)x+=`<text transform="translate(${i} ${1.7*z.side}) rotate(${fl})" y=".35" text-anchor="middle" font-size=".95" fill="#14173a">${i}</text>`}
+ const sq=z.sq?`<path d="M0 ${w}V${w+7*z.side}L9 ${w}Z" fill="#ffd23c" fill-opacity=".3" stroke="#b98a00" stroke-width=".1"/>`:'';
+ return`<g transform="translate(${f(z.a)}) rotate(${A.toFixed(2)})" style="opacity:.92"><rect x="-.6" y="${Math.min(0,w)}" width="${e+1.2}" height="2.5" rx=".2" fill="#ffd23c" fill-opacity=".72" stroke="#b98a00" stroke-width=".1"/><path d="${t}" stroke="#14173a" stroke-width=".07"/>${x}${sq}</g>`}
+const PI2=Math.PI;
+/* Хэмжилт: шугамын 0-ийг эхний цэгт тавьж, мм хуваариар см-ийг хэмжээд цэг тавина */
+function mruler(z){const l=dist(z.a,z.b),e=Math.ceil(l)+3,A=Math.atan2(z.b[1]-z.a[1],z.b[0]-z.a[0])*180/PI2,k=z.side;let mm='',c='',x='';for(let i=0;i<=e*10;i++)if(i%10)mm+=`M${i/10} 0V${(i%5?.38:.62)*k}`;for(let i=0;i<=e;i++){c+=`M${i} 0V${.95*k}`;x+=`<text transform="translate(${i} ${1.5*k}) rotate(${(-A).toFixed(2)})" y=".3" text-anchor="middle" font-size=".82" font-weight="${i%5?500:700}" fill="#14173a">${i}</text>`}
+ return`<g transform="translate(${f(z.a)}) rotate(${A.toFixed(2)})"><rect x="-.55" y="${Math.min(0,2.3*k)}" width="${e+1.1}" height="2.3" rx=".18" fill="#ffd23c" fill-opacity=".9" stroke="#b98a00" stroke-width=".06"/><path d="${mm}" stroke="#14173a" stroke-width=".025"/><path d="${c}" stroke="#14173a" stroke-width=".05"/>${x}</g>`}
+function measure(ms,bx,id,done){const sv=$('board').firstElementChild,tool=$('tool'),cap=t=>$('cap').textContent=t,{a,b,v,A,B,fresh}=ms,l=dist(a,b),ux=(b[0]-a[0])/l,uy=(b[1]-a[1])/l,vw=Math.min(bx[2],15),vh=vw*bx[3]/bx[2],nx=uy*ms.side,ny=-ux*ms.side,T=[500,650,Math.min(2800,800+l*90),900,450];
+ const cl=(c,o,L,w)=>Math.max(o-3,Math.min(o+L+3-w,c-w/2)),win=q=>[cl(q[0],bx[0],bx[2],vw),cl(q[1],bx[1],bx[3],vh),vw,vh],mix=(p,q,k)=>p.map((x,i)=>x+(q[i]-x)*k),es=k=>k*k*(3-2*k);
+ tool.innerHTML=`<g class="lay" style="opacity:0">${mruler(ms)}</g><circle cx="${a[0]}" cy="${a[1]}" r=".26" fill="#d93312"/><path class="run" stroke="#d93312" stroke-width=".14" fill="none"/><path class="mk" stroke="#d93312" stroke-width=".1"/><g class="rd"><rect x="-2.85" y="-1" width="5.7" height="2" rx=".5" fill="#d93312"/><text y=".48" text-anchor="middle" font-size="1.35" font-weight="700" fill="#fff"></text></g><g class="pt"></g>`;
+ const lay=tool.querySelector('.lay'),run_=tool.querySelector('.run'),mk=tool.querySelector('.mk'),rd=tool.querySelector('.rd'),tx=rd.lastChild,pt=tool.querySelector('.pt');rd.style.visibility='hidden';
+ let ph=0,t0=0;cap(`1. Шугамын 0-ийг ${A} цэг дээр тавина`);
+ const at=k=>{const q=[a[0]+ux*l*k,a[1]+uy*l*k];run_.setAttribute('d',L(a,q));mk.setAttribute('d',L(q,[q[0]-nx*2.3,q[1]-ny*2.3]));rd.setAttribute('transform',`translate(${q[0]+nx*(Math.abs(nx)>.5?3.4:1.8)} ${q[1]+ny*1.8})`);tx.textContent=(k<1?(Math.floor(v*k*10)/10).toFixed(1).replace('.',','):val(v))+' см';return q};
+ const fr=t=>{if(id!==run)return;if(!t0)t0=t;let k=(t-t0)/T[ph];while(k>=1){t0+=T[ph];ph++;k=(t-t0)/(T[ph]||1);
+   if(ph===2){cap(`2. ${A} цэгээс ${val(v)} см хэмжинэ`);lay.style.opacity=1;lay.removeAttribute('transform');rd.style.visibility=''}
+   if(ph===3){at(1);cap(fresh?`3. ${val(v)} см дээр ${B} цэг тавина`:`3. ${B} цэг хүртэл ${val(v)} см байна`)}
+   if(ph>4){sv.setAttribute('viewBox',vb(bx));tool.innerHTML='';done();return}}
+  if(ph===0)sv.setAttribute('viewBox',vb(mix(bx,win(a),es(k))));
+  else sv.setAttribute('viewBox',vb(ph===1?win(a):ph===2?win(at(es(k))):ph===3?win(b):mix(win(b),bx,es(k))));
+  if(ph===1){const u=es(Math.min(1,k*1.5));lay.style.opacity=u;lay.setAttribute('transform',`translate(${-nx*3*(1-u)} ${-ny*3*(1-u)})`)}
+  if(ph===3){const u=Math.min(1,k*3);pt.innerHTML=`<circle cx="${b[0]}" cy="${b[1]}" r="${.32*u}" fill="#d93312" stroke="#fff" stroke-width=".08"/><g transform="translate(${b[0]} ${b[1]}) scale(.62) ">${k<.7?PEN:''}</g>`}
+  raf=requestAnimationFrame(fr)};raf=requestAnimationFrame(fr)}
+function lekal(P){const n=P.length,o=[],i2=[];const c=P[n>>1],ch=[P[n-1][0]-P[0][0],P[n-1][1]-P[0][1]],s=Math.sign(ch[0]*(c[1]-P[0][1])-ch[1]*(c[0]-P[0][0]))||1;
+ P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(n-1,i+1)],d=dist(a,b)||1,w=.5+2.1*Math.sin(Math.PI*i/(n-1))**.6,k=w*-s;const N=[-(b[1]-a[1])/d,(b[0]-a[0])/d];o.push([p[0]-N[0]*k,p[1]-N[1]*k]);if(i>n*.25&&i<n*.75)i2.push([[p[0]-N[0]*k*.4,p[1]-N[1]*k*.4],[p[0]-N[0]*k*.68,p[1]-N[1]*k*.68]])});
+ return`<path fill-rule="evenodd" d="${L(...P,...o.reverse())}Z${L(...i2.map(z=>z[0]),...i2.map(z=>z[1]).reverse())}Z" fill="#ff8a3c" fill-opacity=".6" stroke="#b4500b" stroke-width=".12" stroke-linejoin="round"/>`}
+const PEN='<g transform="rotate(32)"><path d="M0 0L-.5 -1.5H.5Z" fill="#f1d6b0"/><path d="M0 0L-.17 -.5H.17Z" fill="#14173a"/><path d="M-.5 -1.5H.5V-8H-.5Z" fill="#1f2fd8"/><path d="M-.5 -8H.5V-8.9H-.5Z" fill="#d93312"/></g>';
+let raf=0,run=0,playing=false;const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function animate(I,fz,ms,bx){cancelAnimationFrame(raf);const id=++run,fcap=ms?ms.map(z=>`${z.A==='түр'||z.B==='түр'||z.A.includes(' ')?'':z.A+z.B+' = '}${val(z.v)} см`).join(', '):'',cap=t=>$('cap').textContent=t,now=$('now'),tool=$('tool'),NS='http://www.w3.org/2000/svg';
+ const its=I.map(z=>{const e=document.createElementNS(NS,'path');e.setAttribute('d',z.t==='c'?z.d:z.t==='r'?L(z.a,z.b):L(z.a,z.a));e.setAttribute('class','pl');e.setAttribute('stroke-width',z.k==='o'?.32:z.k==='x'?.34:.18);e.style.stroke='#d93312';e.style.visibility='hidden';now.append(e);const len=e.getTotalLength();e.style.strokeDasharray=len+' '+(len+1);return{...z,e,len,T:z.t==='p'?500:Math.min(1700,650+len*38)}});
+ const fin=()=>{its.forEach(z=>{z.e.style.visibility='';z.e.style.strokeDashoffset=0});$('end').style.display='';cap(fcap);if(!its.length)tool.innerHTML='';const pn=tool.querySelector('.pen');if(pn)pn.remove();if(id===run)stepDone()};
+ if(!its.length||slow){fin();return}
+ let i=-1,t0=0;const LAY=420;
+ const next=t=>{i++;while(ms&&its[i]?.k==='x'){its[i].e.style.visibility='';its[i].e.style.strokeDashoffset=0;i++}if(its[i]?.e)cap((ms?'4. ':'')+(its[i].t==='c'?'Цэгүүдийг лекалаар гөлгөр холбоно':its[i].t==='r'?'Шугамаа зурна':'Цэгээ тэмдэглэнэ'));if(i>=its.length){fin();return false}const z=its[i];t0=t;let g='';if(z.t==='r')g=ruler(z);if(z.t==='c'){const N=40;g=lekal(Array.from({length:N+1},(_,k)=>{const q=z.e.getPointAtLength(z.len*k/N);return[q.x,q.y]}))}tool.innerHTML=`<g class="lay">${g}</g><g class="pen">${PEN}</g>`;z.e.style.visibility='';return true};
+ const fr=t=>{if(id!==run)return;if(i<0&&!next(t))return;let z=its[i],k=(t-t0-LAY)/z.T;tool.firstChild.style.opacity=Math.max(0,Math.min(1,(t-t0)/LAY));
+  if(k>=1){z.e.style.strokeDashoffset=0;if(!next(t))return;z=its[i];k=0}
+  k=Math.max(0,k);const e=k*k*(3-2*k),q=z.e.getPointAtLength(z.len*e);z.e.style.strokeDashoffset=z.len*(1-e);tool.lastChild.setAttribute('transform',`translate(${q.x} ${q.y}) scale(${fz*.8})`);raf=requestAnimationFrame(fr)};
+ if(ms){const go=k=>k<ms.length?measure(ms[k],bx,id,()=>go(k+1)):raf=requestAnimationFrame(fr);go(0)}else raf=requestAnimationFrame(fr)}
+/* Тоглуулах: алхам бүрийн дараа багшийн дуу дуусахыг хүлээнэ */
+let wait=0;
+function stepDone(){clearTimeout(wait);if(!playing)return;const g=GR[pc].find(x=>st[pc]>=x[1]&&st[pc]<=x[2]),last=g&&st[pc]===g[2];
+ const nx=()=>{if(!playing)return;if(st[pc]<W[pc].S.length){st[pc]++;const h=GR[pc].find(x=>x[1]===st[pc]);if(h)sound(h[0]);draw()}else stop()};
+ const rd=()=>last&&au&&!au.ended&&!au.paused?wait=setTimeout(rd,250):wait=setTimeout(nx,last&&!au?1500:900);rd()}
+function stop(){playing=false;clearTimeout(wait);au?.pause();au=null;$('play').textContent='Тоглуулах'}
+function draw(){
+ const p=W[pc],n=st[pc]=Math.max(1,Math.min(st[pc],p.S.length)),s=p.S[n-1],hid=self&&s[4]!==''&&!solved[pc+'-'+n];
+ const foc=[...s[6],...(s[5]?s[5].split(' '):[])].map(k=>p.P[k][1]),cut=(pc===2?W[2].P.E[1]:W[0].P.C[1])+3.5,bx=[...p.box],top=n<p.S.length&&foc.length&&Math.max(...foc)<cut;if(top)bx[3]=cut-bx[1];const fz=top?1:1.4;
+ let h='';p.S.slice(0,n-1).forEach(q=>q[7].forEach(([k,d])=>{h+=`<path d="${d}" class="pl" stroke-width="${k==='o'?.28:.12}"${k==='d'?' style="stroke:#8b93d6"':''}/>`}));
+ const pt=(q,c,hot)=>q[6].map(k=>{const a=p.P[k],o=p.off[k]||[0,0];return`<circle cx="${a[0]}" cy="${a[1]}" r=".28" fill="${c}"/><text x="${a[0]+o[0]*(fz>1?1.2:1)}" y="${a[1]+o[1]*(fz>1?1.2:1)}" text-anchor="middle" font-size="${1.12*fz}" font-weight="${hot?700:500}" fill="${c}" stroke="#fff" stroke-width=".35" paint-order="stroke">${p.nm?.[k]??sub(k)}</text>`}).join('');
+ p.S.slice(0,n-1).forEach(q=>h+=pt(q,'#14173a'));
+ let dim='';const ab=s[5]?s[5].split(' ').map(k=>p.P[k]):null;
+ if(ab&&s[4]!==''&&!hid){const[a,b]=ab,dx=b[0]-a[0],dy=b[1]-a[1],vert=Math.abs(dy)>Math.abs(dx),x=Math.max(p.box[0]+3,Math.min(p.box[0]+p.box[2]-3.4,(a[0]+b[0])/2+(vert?(pc===1&&a[0]>-1?-2.6:2.6):0))),y=(a[1]+b[1])/2+(vert?.5:Math.abs(dx)<5?-2.2:-1);dim=`<text x="${x}" y="${y}" text-anchor="middle" font-size="${1.5*fz}" font-weight="700" fill="#d93312" stroke="#fff" stroke-width=".5" paint-order="stroke">${val(s[4])} см</text>`}
+ const an=plan(s,p,ab);
+ $('board').innerHTML=`<svg viewBox="${vb(bx)}" role="img" aria-label="${p.n}, ${n}-р алхам">${h}<g id="now"></g><g id="end" style="display:none">${pt(s,'#d93312',1)}${dim}</g><g id="tool"></g></svg>`;
+ let ms=null;if(!hid&&n>0){const q=p.P,nm=k=>p.nm?.[k]??sub(k),cx=p.box[0]+p.box[2]/2,cy=p.box[1]+p.box[3]/2,one=(a,b,v,A,B,fresh)=>({a,b,v,A,B,fresh,side:-(b[1]-a[1])*((a[0]+b[0])/2-cx)+(b[0]-a[0])*((a[1]+b[1])/2-cy)>=0?1:-1}),X={'0I-M':()=>{const t=[q.I[0],q.M[1]];return[one(q.I,t,5,'I','түр',1),one(t,q.M,.3,'түр','M',1)]},'0R':()=>[one([q.R[0],q.C[1]],q.R1,2,'C шугамын','R₁',1),one(q.R,q.R2,13,'R','R₂',1),one(q.R3,q.R4,3,'R₃','R₄',1)],'1N₁-N₂':()=>[one(q.N1,q.K,7.5,'N₁','түр',1),one(q.K,q.N2,2,'түр','N₂',1)],'1R₅-R₆':()=>[one(q.N1,q.R6,2,'N₁','R₆',1)],'2I-L, I-L₁':()=>[one(q.I,q.L,s[4][0],'I','L',1),one(q.I,q.L1,s[4][1],'I','L₁',1)]}[pc+s[0]];
+  if(X)ms=X();else if(ab&&typeof s[4]==='number'&&s[4]>0&&Math.abs(dist(...ab)-s[4])<.06){let[i,j]=s[5].split(' ');if(s[6].includes(i)&&!s[6].includes(j))[i,j]=[j,i];ms=[one(q[i],q[j],s[4],nm(i),nm(j),s[6].includes(j))]}}
+ window.__ms=ms;animate(hid?[]:an,fz,ms,bx);
+ $('card').innerHTML=`<h3>${s[0]} ${s[1]}</h3><p>${s[2]}</p><p class="src" style="margin:0 0 4px">Багаж: ${[...new Set(an.map(z=>TOOL[z.sq?'s':z.t]))].join('; ')||'харандаа'}</p>${hid?`<form id="tf"><label for="try">${s[3]} =</label> <input type="number" step="0.1" inputmode="decimal" id="try"> см <button>Шалгах</button><p id="tm" class="err" role="status"></p></form>`:s[4]!==''?`<div class="big">${val(s[4])} см</div>${/[:+−]/.test(s[3])?`<div>${s[3]} = ${val(s[4])}</div>`:''}`:''}<p class="src">Номын ${['2.5','2.6','2.7'][pc]} хүснэгт${pc===0&&n===17?'эд байхгүй, 2.3 зураг':', '+n+'-р алхам'}, х. ${pc===0?(n<5?94:n<17?95:97):pc===1?(n<5?95:n<21?96:97):98}</p><button id="rep">Дахин үзэх</button>${say(n)}${s[8]&&!hid?`<p class="note">${s[8]}</p>`:''}`;
+ $('rep').onclick=()=>{stop();draw()};if(hid)$('tf').onsubmit=ev=>{ev.preventDefault();const u=parseFloat($('try').value.replace(',','.')),t=[s[4]].flat();if(t.some(z=>Math.abs(z-u)<=.11)){solved[pc+'-'+n]=1;draw()}else $('tm').textContent='Дахин бодоорой. Эхлээд хуваах, дараа нь нэмэх, хасах үйлдлийг хийнэ.'};
+ $('pcs').innerHTML=W.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===pc}">${q.n}</button>`).join('');
+ $('rng').max=p.S.length;$('rng').value=n;$('rl').textContent=`${n}-р алхам, нийт ${p.S.length}`;$('prev').disabled=n===1;
+ $('next').textContent=n<p.S.length?'Дараах':pc<2?W[pc+1].n+' руу':'Хэвлэх';
+ $('tb').innerHTML=p.S.map((q,i)=>`<tr data-i="${i+1}" class="${i===n-1?'on':''}"><td><button aria-label="${i+1}-р алхам руу">${i+1}</button> ${q[0]}</td><td>${q[2]}</td><td>${q[4]===''?'':self&&!solved[pc+'-'+(i+1)]?'?':val(q[4])}</td></tr>`).join('');
+ store.set('pc',pc);store.set('st',st);
+}
+$('pcs').onclick=ev=>{const b=ev.target.closest('button');if(b){stop();pc=+b.dataset.i;draw()}};
+$('prev').onclick=()=>{stop();st[pc]--;draw()};
+$('play').onclick=()=>{if(playing){stop();return}if(self){self=false;$('self').setAttribute('aria-pressed',false)}playing=true;$('play').textContent='Зогсоох';if(st[pc]>=W[pc].S.length)st[pc]=1;sound(GR[pc].find(x=>st[pc]>=x[1]&&st[pc]<=x[2])?.[0]);draw()};
+$('next').onclick=()=>{stop();if(st[pc]<W[pc].S.length)st[pc]++;else if(pc<2){pc++;st[pc]=1}else{location.hash='hevleh';return}draw()};
+$('rng').oninput=ev=>{stop();st[pc]=+ev.target.value;draw()};
+$('self').onclick=ev=>{stop();self=!self;ev.target.setAttribute('aria-pressed',self);draw()};
+$('tb').onclick=ev=>{const r=ev.target.closest('tr');if(r){stop();st[pc]=+r.dataset.i;draw();$('board').scrollIntoView({block:'center'})}};
+
+/* ---------- 4. Танаас ---------- */
+const DT=[
+['side','Хажуу оёдол','C₃-аас доош 7 см-т C₄ цэг авч (номд 6–8 см) N₁-тэй холбоод хайчилна. Мөрний танаасыг хааж, шинэ танаасны үзүүрийг N₁-ээс 3 см ухраана (N₃). Бэлхүүсээрээ залгаагүй цамц, даашинзанд тохирно. Номын 101-р тал.'],
+['fr','Франц танаас','Хажуу оёдлын шугам дээр бэлхүүснээс ялимгүй дээгүүр эхэлнэ. Энд 2 см дээр авлаа, номд яг тоо заагаагүй.'],
+['wa','Бэлхүүс','N₁-ээс бэлхүүсний танаас хүртэл хайчилж, мөрний танаасыг хаана. Хоёр танаас нэгдэнэ. Бэлхүүсээрээ залгаастай даашинз, цамцанд тохирно. Номын 101-р тал.'],
+['ar','Суганы ухлаадас','Суганы ухлаадасны тэмдэглээний цэгээс хөхний цэг рүү чиглэнэ. Энд M₂ цэгийг авлаа.'],
+['sh','Мөрний төгсгөл','Танаасыг мөрний төгсгөлийн L₃ цэг рүү шилжүүлнэ.'],
+['ne','Хоолойн ухлаадас','Танаас хоолойн ухлаадасны шугам дээр байрлана.'],
+['cn','Хоолой ба гол шугам','Хоолойн ухлаадас энгэрийн гол шугамтай огтлолцох B₂ цэг рүү шилжүүлнэ.'],
+['cf','Энгэрийн гол шугам','Хөхний цэгээс энгэрийн гол шугамд перпендикуляр байрлана.'],
+['cw','Гол шугам ба бэлхүүс','Энгэрийн гол шугам бэлхүүстэй огтлолцох D₂ цэг рүү шилжүүлнэ.']];
+let dk='side';
+function dart(){
+ const E=W[1],e=E.P,t=$('dr').value/100,lp=(a,b,k)=>[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k],side=dist(e.C3,e.D3);
+ const a0=samp(E.ea[0]),a1=samp(E.ea[1]),ne=samp(E.en).reverse();
+ const c4=lp(e.C3,e.D3,Math.min(.6,7/side)),fr=lp(e.C3,e.D3,1-2/side),cf=[0,e.N1[1]],nk=ne[7];
+ const R=[e.G4,...a0,...a1.slice(1),c4,fr,e.D3,e.R9,e.R6,e.R8,e.D2,cf,...ne,e.G3];
+ const P={side:c4,fr,wa:e.R6,ar:e.M2,sh:e.L3,ne:nk,cn:e.B2,cf,cw:e.D2}[dk];
+ let i=R.findIndex(p=>dist(p,P)<1e-6);const left=['side','fr','wa','ar','sh'].includes(dk);
+ let A=R.slice(0,i+1),B=R.slice(i);const ro=(q,k)=>q.map(p=>rot(p,e.N1,k*t));
+ if(left)A=ro(A,E.th);else B=ro(B,-E.th);
+ const poly=L(...A,e.N1,...B,e.N1)+'Z',mv=L(...(left?A:B),e.N1)+'Z';
+ let x='';if(t<.02)x=`<path d="${L(e.N1,P)}" class="pl" style="stroke:#d93312" stroke-width=".2" stroke-dasharray=".7 .5"/>`;
+ if(t>.98&&(dk==='side')){const p1=A.at(-1),u=lp(p1,B[0],.5),d=dist(u,e.N1),n3=lp(e.N1,u,3/d);x=`<path d="${L(p1,n3,B[0])}" class="pl" style="stroke:#d93312" stroke-width=".22" stroke-dasharray=".7 .5"/><circle cx="${n3[0]}" cy="${n3[1]}" r=".3" fill="#d93312"/><text x="${n3[0]-.2}" y="${n3[1]-.8}" text-anchor="middle" font-size="1.2" fill="#d93312" stroke="#fff" stroke-width=".3" paint-order="stroke">N₃</text>`}
+ const pp=left?A.at(-1):B[0];
+ $('dboard').innerHTML=`<svg viewBox="${vb([E.box[0]-3,E.box[1]-3,E.box[2]+7,e.D2[1]-E.box[1]+10])}" role="img" aria-label="Энгэрийн эсгүүр"><path d="${poly}" fill="#dfe2f7" class="pl" style="fill:#e4e7fa" stroke-width=".25"/><path d="${mv}" style="fill:#1f2fd8;opacity:.16"/>${x}<circle cx="${e.N1[0]}" cy="${e.N1[1]}" r=".45" fill="#d93312"/><text x="${e.N1[0]+1.6}" y="${e.N1[1]-.5}" font-size="1.3" text-anchor="middle" font-weight="700" fill="#d93312">N₁</text><circle cx="${pp[0]}" cy="${pp[1]}" r=".35" fill="#d93312"/></svg>`;
+ $('dts').innerHTML=DT.map(d=>`<button data-k="${d[0]}" aria-pressed="${d[0]===dk}">${d[1]}</button>`).join('');$('dtx').textContent=DT.find(d=>d[0]===dk)[2];
+}
+$('dr').oninput=dart;$('dts').onclick=ev=>{const b=ev.target.closest('button');if(b){dk=b.dataset.k;$('dr').value=0;dart()}};
+
+/* ---------- 5. PDF: хуудас бүрийг зураад A4 PDF болгоно ---------- */
+const PW=21,PH=29.7,TW=18,TH=26.5,DPI=150/2.54;
+/* Зурааны төрөл: үндсэн хүрээ бүдүүн 0,6 мм, туслах нарийн 0,25 мм (аль ч масштабт цаасан дээрх зузаан нь ижил). k: 1 эсвэл 4 */
+function piece(g,p,k){const w=W.indexOf(p),e=p.P;g.strokeStyle=g.fillStyle='#000';g.lineJoin='round';g.lineWidth=.06*k;g.stroke(new Path2D(p.out));
+ p.inn.forEach(d=>{const dt=w<2&&d===p.inn[0];g.lineWidth=(dt?.06:.025)*k;g.stroke(new Path2D(d))});
+ const F=k===4?.92:.5,tx=(s,x,y,b)=>{g.font=`${b?700:400} ${b?F*1.7:F}px Onest,sans-serif`;g.textAlign='center';g.fillText(s,x,y)},vt=(s,x,y)=>{g.save();g.translate(x,y);g.rotate(-Math.PI/2);tx(s,0,0);g.restore()};
+ const gr=(x,y0,y1)=>{g.lineWidth=.025*k;g.stroke(new Path2D(`M${x} ${y0}V${y1}`));g.fill(new Path2D(`M${x} ${y1}l${-.12*k} ${-.4*k}h${.24*k}Z`));g.fill(new Path2D(`M${x} ${y0}l${-.12*k} ${.4*k}h${.24*k}Z`));vt('үндсэн утас',x-.35*F,(y0+y1)/2)};
+ tx(p.n,...p.lab[0],1);
+ if(w===0){vt('арын гол шугам',F*1.2,e.C[1]-7);tx('цээжний шугам',e.C[0]+5,e.C[1]-.35*F);tx('бэлхүүсний шугам',e.D[0]+4.2,e.D[1]-.35*F);tx('өгзөгний шугам',e.E[0]+6,e.E[1]-.4*F);gr(3.4,e.D[1]+4,e.E[1]-3)}
+ if(w===1){vt('энгэрийн гол шугам',-F*.6,e.B2[1]+8.5);tx('цээжний шугам',e.C3[0]+10.5,e.C2[1]-.35*F);tx('бэлхүүсний шугам',e.D3[0]+5.2,e.D2[1]-.35*F);tx('өгзөгний шугам',e.E3[0]+7,e.E2[1]-.4*F);gr(-3.6,e.D2[1]+4,e.E2[1]-3)}
+ if(w===2){tx('ар тал',e.C[0]-5,e.E[1]-3);tx('урд тал',e.C[0]+5,e.E[1]-3);tx('тохойны шугам',e.H[0]-5.5,e.H[1]-.35*F);tx('ханцуйны үзүүрийн шугам',e.I[0]-6.2,e.I[1]-.4*F);gr(e.C[0]+5,e.H[1]+4,e.I[1]-6)}}
+/* Бичээсийн талбар: сургуулийн товч хэлбэр, 14,5 × 2,2 см */
+function stamp(g,x,y,sheet,sc,nm){const c=(a,b,w,h,s,z=.3,bold)=>{g.lineWidth=.025;g.strokeRect(x+a,y+b,w,h);g.font=`${bold?700:400} ${z}px Onest,sans-serif`;g.textAlign='left';g.fillStyle='#000';if(s)g.fillText(s,x+a+.12,y+b+h/2+z*.36,w-.2)};g.strokeStyle='#000';g.fillStyle='#fff';g.fillRect(x,y,14.5,2.2);
+ c(0,0,1.7,.7,'Зурсан');c(1.7,0,3,.7,'');c(4.7,0,1.6,.7,'');c(0,.7,1.7,.7,'Шалгасан');c(1.7,.7,3,.7,'Д.Гэсэртуяа');c(4.7,.7,1.6,.7,'');c(0,1.4,6.3,.8,'НЕБ-ын Сэтгэмж сургууль, анги: ______');
+ c(6.3,0,5.4,1.4,nm,.36,1);c(6.3,1.4,5.4,.8,`Размер ${n1(+m.H)}-${2*Math.ceil(+m.Tc/4)}. Хэмжээ см-ээр`);c(11.7,0,2.8,.7,'Масштаб '+sc);c(11.7,.7,2.8,.7,'Хуудас '+sheet);c(11.7,1.4,2.8,.8,'Огноо:');g.lineWidth=.06;g.strokeRect(x,y,14.5,2.2)}
+function page(w,h,fn){const c=document.createElement('canvas');c.width=Math.round(w*DPI);c.height=Math.round(h*DPI);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.scale(DPI,DPI);fn(g);return new Promise(r=>c.toBlob(async b=>r({w,h,pw:c.width,ph:c.height,d:new Uint8Array(await b.arrayBuffer())}),'image/jpeg',.85))}
+const sq=(g,x,y,z=5)=>{g.lineWidth=.04;g.strokeStyle='#000';g.strokeRect(x,y,z,z);g.fillStyle='#000';g.font='.42px Onest,sans-serif';g.textAlign='center';g.fillText(`${z} × ${z} см`,x+z/2,y+z/2+.15)};
+const ext=p=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),q=document.createElementNS('http://www.w3.org/2000/svg','path');s.style.cssText='position:absolute;visibility:hidden';q.setAttribute('d',p.out);s.append(q);document.body.append(s);const b=q.getBBox();s.remove();return b};
+const grid=p=>{const b=ext(p);return{b,c:Math.ceil((b.width+.4)/TW),r:Math.ceil((b.height+.4)/TH)}};
+async function pages(sc){await document.fonts?.ready;
+ if(sc===4){const B=W.map(ext),hh=Math.max(...B.map(b=>b.y+b.height))-Math.min(...B.map(b=>b.y)),ww=B.reduce((a,b)=>a+b.width/4+.4,0),z=2.6+ww+5.4<PH?5:3,a3=hh/4>17.1||2.6+ww+z+.4>PH-.5,w=a3?42:PH,h=a3?PH:PW,top=Math.min(...B.map(b=>b.y));
+  return[await page(w,h,g=>{g.strokeStyle='#000';g.lineWidth=.06;g.strokeRect(2,.5,w-2.5,h-1);let x=2.6;W.forEach((p,i)=>{const b=B[i];g.save();g.translate(x-b.x/4,1-top/4);g.scale(.25,.25);piece(g,p,4);g.restore();x+=b.width/4+.4});sq(g,w-z-.8,.9,z);stamp(g,w-15,h-2.7,'1 / 1','1:4','Мөртэй хувцасны суурь эсгүүр')})]}
+ const G=W.map(grid),all=G.reduce((s,q)=>s+q.c*q.r,0)+1,out=[];let no=1;
+ out.push(await page(PW,PH,g=>{g.fillStyle='#000';g.textAlign='left';g.font='700 .7px Onest,sans-serif';g.fillText('Наах заавар',2.6,2);g.font='.42px Onest,sans-serif';['1. Доорх дөрвөлжинг шугамаар хэмжинэ. Яг 5 см байвал масштаб зөв.','2. Хэсэг бүрийн хуудсыг мөр, баганаар нь дэлгэнэ.','3. Хөрш хуудсыг тасархай шугамаар давхцуулж наана.','4. Оёдлын зай ороогүй. Хайчлахын өмнө нэмнэ.'].forEach((s,i)=>g.fillText(s,2.6,3.1+i*.75));sq(g,2.6,6.4);
+  let x=2.6;W.forEach((p,i)=>{const{b,c,r}=G[i],k=.13;g.save();g.translate(x,13.6);g.font='700 .45px Onest,sans-serif';g.textAlign='left';g.fillText(p.n,0,-.3);g.scale(k,k);g.save();g.translate(-b.x+.2,-b.y+.2);g.lineWidth=.3;g.strokeStyle='#000';g.stroke(new Path2D(p.out));g.restore();g.lineWidth=.15;g.strokeStyle='#777';g.textAlign='center';g.font='3px Onest,sans-serif';g.fillStyle='#777';for(let j=0;j<r;j++)for(let q=0;q<c;q++){g.strokeRect(q*TW,j*TH,TW,TH);g.fillText(`${j+1}.${q+1}`,q*TW+4,j*TH+4)}g.restore();g.fillStyle='#000';x+=c*TW*k+.9});
+  g.strokeStyle='#000';g.lineWidth=.06;g.strokeRect(2,.5,PW-2.5,PH-1);stamp(g,PW-15,PH-2.7,`1 / ${all}`,'1:1','Мөртэй хувцасны суурь эсгүүр')}));
+ for(const[q,p]of W.entries()){const{b,c,r}=G[q];for(let j=0;j<r;j++)for(let i=0;i<c;i++){no++;const N=no;out.push(await page(PW,PH,g=>{const mx=(PW-TW)/2,my=1.2;g.save();g.beginPath();g.rect(0,0,PW,my+TH+.8);g.clip();g.translate(mx-b.x+.2-i*TW,my-b.y+.2-j*TH);piece(g,p,1);g.restore();
+  g.setLineDash([.25,.2]);g.lineWidth=.02;g.strokeStyle='#777';g.strokeRect(mx,my,TW,TH);g.setLineDash([]);g.fillStyle='#000';g.font='.4px Onest,sans-serif';g.textAlign='left';g.fillText(`${p.n} ${j+1}.${i+1}   |   М 1:1   |   хуудас ${N} / ${all}   |   Д.Гэсэртуяа, НЕБ-ын Сэтгэмж сургууль`,mx,PH-.75)}))}}
+ return out}
+function pdf(P){const en=new TextEncoder(),a=[],of=[];let len=0;const w=x=>{const u=typeof x==='string'?en.encode(x):x;a.push(u);len+=u.length},ob=(n,...x)=>{of[n]=len;w(n+' 0 obj\n');x.forEach(w);w('\nendobj\n')},cm=x=>(x*72/2.54).toFixed(3);
+ w('%PDF-1.4\n');ob(1,'<</Type/Catalog/Pages 2 0 R/ViewerPreferences<</PrintScaling/None>>>>');ob(2,`<</Type/Pages/Count ${P.length}/Kids[${P.map((_,i)=>3+i*3+' 0 R').join(' ')}]>>`);
+ P.forEach((p,i)=>{const n=3+i*3,s=`q ${cm(p.w)} 0 0 ${cm(p.h)} 0 0 cm /I Do Q`;ob(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 ${cm(p.w)} ${cm(p.h)}]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);ob(n+1,`<</Length ${s.length}>>stream\n${s}\nendstream`);ob(n+2,`<</Type/XObject/Subtype/Image/Width ${p.pw}/Height ${p.ph}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${p.d.length}>>stream\n`,p.d,'\nendstream')});
+ const x=len,N=of.length;w(`xref\n0 ${N}\n0000000000 65535 f \n`+of.slice(1).map(o=>String(o).padStart(10,'0')+' 00000 n \n').join('')+`trailer<</Size ${N}/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);return new Blob(a,{type:'application/pdf'})}
+const dl=window.claude?.use?window.claude.use('downloads').catch(()=>null):null;
+async function save(sc){const go=pages(sc).then(pdf),name=sc===4?'esguur-1-4.pdf':'esguur-1-1.pdf';
+ if(dl){const d=await dl;if(!d)throw Error('no');await d.save({filename:name,data:await go})}
+ else{const a=document.createElement('a');a.href=URL.createObjectURL(await go);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)}}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=async()=>{if(!ok){$('pmsg').textContent='Эхлээд «Хэмжээ» хэсэгт улаанаар заасан хэмжээг засна уу.';return}b.disabled=true;$('pmsg').textContent='PDF бэлтгэж байна…';try{await save(+b.dataset.p);$('pmsg').textContent='PDF бэлэн боллоо. Таталтын хавтсаа шалгаарай.'}catch{$('pmsg').textContent='PDF хадгалагдсангүй. Дахин дарж, хадгалахыг зөвшөөрнө үү.'}b.disabled=false});
+
+/* ---------- 6. Төсөл ---------- */
+const LS=[
+['Аюулгүй ажиллагаа, хэмжээ авах','Аюулгүй ажиллагааны дүрэмтэй танилцаж, биеийн 11 цэгийг олоод, хосоороо 13 хэмжээ авна.','Хэмжээний хүснэгт','90–92','durem','Аюулгүй ажиллагаа'],
+['Хувцасны размер','Размераа тодорхойлж, ангийн дундаж размерыг тооцно.','Ангийн размерын хүснэгт','93–94','hemjee','Размер тооцох'],
+['Арын байгуулалт','Томьёогоор бодож, арын суурь эсгүүрийг М 1:4-өөр зурна.','Арын эсгүүр','94–95, 97','esguur','Ар зурах',0],
+['Энгэрийн байгуулалт','Энгэр, хөхний болон бэлхүүсний танаасыг зурна.','Энгэрийн эсгүүр','95–97','esguur','Энгэр зурах',1],
+['Ханцуйны байгуулалт','Суганы ухлаадастай уялдуулж ханцуй зурна.','Ханцуйны эсгүүр','98','esguur','Ханцуй зурах',2],
+['Танаас шилжүүлэх','Цаасан лекал дээр танаас хааж, шинэ байрлалд нээнэ.','Танаас шилжүүлсэн лекал','99–102','tanaas','Танаас туршиж үзэх'],
+['Өөрийн загвар','Силуэт, шугамын нөлөөг туршиж, загвараа урд ба ар талаас нь зураад тодорхойлолт бичнэ.','Загварын зураг, тодорхойлолт','99, 102–103','zagvar','Загвар зохиох'],
+['Цаасан эсгүүр, танилцуулга','Эсгүүрээ бодит хэмжээгээр гаргаж тэмдэглэгээг нь тавина. Бэлэн эсгүүр буулгахтай харьцуулж, загвараа танилцуулан үнэлнэ.','Бодит хэмжээний цаасан эсгүүр','99, 104','hevleh','Эсгүүр хэвлэх']];
+let dn=store.get('done',[]);
+function les(){$('les').innerHTML=LS.map((l,i)=>`<li class="${dn.includes(i)?'done':''}"><input type="checkbox" id="l${i}" data-i="${i}" ${dn.includes(i)?'checked':''} aria-label="${i+1}-р хичээл дууссан"><div><h3>${i+1}. ${l[0]}</h3><p>${l[1]}</p><p class="out">Бүтээл: ${l[2]}</p><a href="#${l[4]}" ${l[6]!==undefined?`data-pc="${l[6]}"`:''}>${l[5]}</a> <span style="color:var(--mut);margin-left:8px">х. ${l[3]}</span></div></li>`).join('')}
+$('les').onchange=ev=>{const i=+ev.target.dataset.i;dn=ev.target.checked?[...dn,i]:dn.filter(x=>x!==i);store.set('done',dn);ev.target.closest('li').className=ev.target.checked?'done':''};
+$('les').onclick=ev=>{const a=ev.target.closest('[data-pc]');if(a){pc=+a.dataset.pc;st[pc]=1;draw()}};
+
+/* ---------- Загвар ---------- */
+const OP=[['t','Хувцас',['Цамц','Даашинз']],['s','Силуэт',['Шулуун','Бариу','Дэрэвгэр']],['w','Бэлхүүсний шугам',['Байгалийн','Өндөр','Огтлоогүй']],['h','Ханцуй',['Ханцуйгүй','Урт','Том, хөвсгөр']],['d','Хөхний танаас',['Хажуу оёдол','Мөр','Рельеф оёдол']]];
+const EF={s:['Шулуун силуэт биеэс чөлөөтэй унжиж, босоо шугамыг тодруулна.','Бариу силуэт биеийн хэлбэрийг дагаж, бэлхүүсийг тодруулна.','Дэрэвгэр хормой доод хэсэгт эзэлхүүн нэмж, хөдөлгөөн оруулна.'],w:['Байгалийн бэлхүүсний шугам дээд, доод хэсгийг тод хуваана.','Өндөр бэлхүүсний шугам хормойг илүү урт харагдуулна.','Огтлоогүй загварт нүд дээрээс доош тасралтгүй гүйнэ.'],h:['Ханцуйгүй загвар мөр, гарыг ил гаргана.','Урт ханцуй гарын шугамыг дагана.','Том ханцуй мөрөн хэсэгт эзэлхүүн нэмж, харцыг дээш татна.'],d:['Хажуу танаас бараг үл мэдэгдэнэ.','Мөрний танаас ташуу шугам болж харагдана.','Рельеф оёдол танаасыг урт босоо шугамд нуудаг.']};
+let zg={t:1,s:2,w:0,h:0,d:0,...store.get('zg',{})};
+function sketch(){
+ const {t,s,w,h,d}=zg,wy=w===1?52:72,X=[28,20,21][s],hy=t?172:112,hx=[31,27,54][s],hip=[31,30,37][s],hh=t||s!==2?hx:42,q=k=>`<g transform="scale(${k} 1)">`;
+ const sl=h===0?'':h===1?'M29 9C38 14 42 40 47 92L38 94C36 66 33 50 27 40Z':'M29 9C52 8 58 34 54 58C50 66 40 64 38 58C36 50 31 46 27 40Z';
+ const st='fill="none" stroke="#fff" stroke-width="1"',da=d===0?`<path d="M27 50L15 44" ${st}/>`:d===1?`<path d="M19 5L14 40" ${st}/>`:`<path d="M20 5C12 36 13 60 14 ${wy}S${hh*.45} ${hy-30} ${hh*.5} ${hy}" ${st}/>`;
+ const half=k=>`${q(k)}<path d="${sl}" fill="#5b68ea" stroke="#1f2fd8"/><path d="M0 14C6 13 9 7 10 1L29 9C25 22 25 32 28 42C28 ${wy-10} ${X} ${wy-8} ${X} ${wy}C${X+2} ${wy+12} ${hip} ${wy+20} ${hip+(t?2:0)} ${wy+(t?42:30)}L${hh} ${hy}Q${hh/2} ${hy+(s===2?6:0)} 0 ${hy+(s===2?6:0)}Z" fill="#1f2fd8"/>${da}${w<2?`<path d="M0 ${wy}H${X}" stroke="#ff8a6e" stroke-width="2.4"/>`:''}</g>`;
+ $('sk').innerHTML=`<svg viewBox="-75 -8 150 ${t?194:134}" role="img" aria-label="${OP.map(o=>o[1]+': '+o[2][zg[o[0]]]).join(', ')}">${half(1)}${half(-1)}</svg>`;
+ $('opt').innerHTML=OP.map(o=>`<fieldset><legend>${o[1]}</legend><div class="row">${o[2].map((n,i)=>`<button data-k="${o[0]}" data-i="${i}" aria-pressed="${zg[o[0]]===i}">${n}</button>`).join('')}</div></fieldset>`).join('');
+ $('eff').innerHTML=Object.keys(EF).map(k=>`<div>${EF[k][zg[k]]}</div>`).join('');
+}
+$('opt').onclick=ev=>{const b=ev.target.closest('button');if(b){zg[b.dataset.k]=+b.dataset.i;store.set('zg',zg);const{k,i}=b.dataset;sketch();$('opt').querySelector(`[data-k=${k}][data-i="${i}"]`).focus()}};
+[0,1,2].forEach(i=>{const e=$('z-'+i);e.value=store.get('z'+i,'');e.oninput=()=>store.set('z'+i,e.value)});
+/* ---------- Тэмдэглэгээ ---------- */
+const QS=[['Товчны нүх','M20 40H100M100 24V56'],['Товч хадах байрлал','M48 28L72 52M72 28L48 52'],['Үндсэн утасны шугам','M60 6V72M52 60L60 74L68 60'],['Нугалаад битүү эсгэх шугам','M20 64V16','M20 16H100V64H20']];
+let qi=0;
+function quiz(){const q=QS[qi];$('qs').innerHTML=`<svg viewBox="0 0 120 80" style="width:100%;max-height:150px;display:block" role="img" aria-label="Эсгүүрийн тэмдэглэгээ"><g fill="none" stroke="#14173a" stroke-width="3">${q[2]?'<path d="M20 16H100V64H20" fill="#fff"/><path d="M20 16V64" stroke="#d93312" stroke-dasharray="6 5"/>':`<path d="${q[1]}"/>`}</g></svg>`;$('qb').innerHTML=QS.map((x,i)=>`<button data-i="${i}">${x[0]}</button>`).join('');$('qm').textContent=q[2]?'Улаан тасархай ирмэгийг ажиглаарай.':''}
+$('qb').onclick=ev=>{const b=ev.target.closest('button');if(b)$('qm').textContent=+b.dataset.i===qi?`Зөв. ${QS[qi][0]}.`:'Биш байна. Дахин ажиглаарай.'};
+$('qn').onclick=()=>{qi=(qi+1)%QS.length;quiz()};
+sketch();quiz();
+
+/* ---------- 3D загвар ---------- */
+let B3=null,t3=0,q3=-1,left3=[],load=0;
+const PT=[['Хүзүүний 7 дугаар нугалмын цэг','Хүзүү, сээрний уулзварын төвгөр цэг'],['Хүзүүний хажуугийн суурь цэг','Хүзүүний бүслүүр, мөрний шугамын уулзвар'],['Эгэмний хонхор цэг','Эгэмний дундах хонхор'],['Мөрний шонтгор цэг','Дал ба бугалганы ясны дээд уулзварын төвгөр'],['Хөхний цэг','Цээжний хамгийн төвгөр цэг'],['Суганы урд нугалаасны цэг','Гар буулгахад урд талд үүсэх нугалаасны дээд цэг'],['Суганы арын нугалаасны цэг','Гар буулгахад ар талд үүсэх нугалаасны дээд цэг'],['Өгзөгний төвгөр цэг','Өгзөгний хамгийн төвгөр цэг'],['Бэлхүүсний хажуугийн цэг','Доод хавирга, аарцагны ясны голд, хамгийн нарийн хэсэг'],['Өвдөгний цэг','Өвдөгний ясны гол'],['Далны цэг','Далны ясны төвгөр цэг']];
+const fins=()=>{const a=W[0].P,e=W[1].P;return{c:2*(a.C1[0]-e.C3[0]),w:2*(a.D1[0]-e.D3[0])-12,h:2*(a.E1[0]-e.E3[0])}};
+function finish(){const F=fins(),R=[['Цээж',+m.Tc,F.c],['Бэлхүүс',+m.Tb,F.w],['Өгзөг',+m.To,F.h]];$('fin').innerHTML=`<table><thead><tr><th>Тойрог</th><th>Бие</th><th>Хувцас</th><th>Сул</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r[0]}</td><td>${n1(r[1])}</td><td>${n1(r[2])}</td><td>+${n1(r[2]-r[1])} см</td></tr>`).join('')}</tbody></table><p class="src">Ар, энгэрийн өргөний нийлбэрийг хоёр дахин авч, бэлхүүснээс 4 танаасыг (3 см) хассан.</p>`;$('ease').textContent=`Таны эсгүүрт: цээж ${n1(R[0][1])} + ${n1(F.c-R[0][1])} = ${n1(F.c)} см.`}
+function get3(){const x=ok?m:STD,o=Object.fromEntries(Object.keys(STD).map(k=>[k,+x[k]]));o.fin=fins();o.rx=W[0].P.R[0];return o}
+let rk='Tc';function read(k){rk=k;const a=MS.find(x=>x[0]===k);$('rd').hidden=md3!=='m';$('rd').textContent=`${a[1]}${m[k]!==''?': '+n1(m[k])+' см':''}. Дахин үзэх`}
+$('rd').onclick=()=>B3?.show(rk);
+function load3(){if(load)return;load=1;const s=document.createElement('script'),b=document.createElement('script');s.src='three.min.js';b.src='body3d.js';s.onload=()=>{const u=document.createElement('script');u.src='hun.js';u.onload=u.onerror=()=>document.head.append(b);document.head.append(u)};b.onload=()=>{try{B3=window.Body3D($('v3c'),get3,pick);if(md3!=='m')B3.mode(md3);else read(rk)}catch(e){console.warn(e);$('v3c').replaceChildren(svg0)}};document.head.append(s)}
+const svg0=$('v3c').firstElementChild;let md3='m';
+$('md').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;md3=b.dataset.m;$('md').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pm').hidden=md3!=='m';$('pp').hidden=md3!=='p';$('pg').hidden=md3!=='g';q3=-1;$('pqm').textContent='';$('pq').textContent='Цэг олох дасгал';$('pl').hidden=false;pts(-1);B3?.mode(md3);read('Tc')};
+function pts(a){$('pl').innerHTML=PT.map((p,i)=>`<button class="pt" data-i="${i}" aria-pressed="${i===a}"><b>${i+1}</b><span>${p[0]}<small>${p[1]}</small></span></button>`).join('')}
+$('pl').onclick=ev=>{const b=ev.target.closest('button');if(b){const i=+b.dataset.i;pts(i);$('pl').children[i].focus({preventScroll:true});B3?.show(i)}};
+function ask(){if(!left3.length){q3=-1;$('pqm').textContent='Таван цэгийг бүгдийг нь оллоо.';$('pq').textContent='Дахин оролдох';$('pl').hidden=false;B3?.quiz(false);return}q3=left3.pop();$('pqm').textContent=`${PT[q3][0]} аль нь вэ? Загварыг эргүүлж, цэг дээр нь дараарай.`}
+$('pq').onclick=()=>{if(q3>=0){left3=[];q3=-1;$('pqm').textContent='';$('pq').textContent='Цэг олох дасгал';$('pl').hidden=false;B3?.quiz(false);return}left3=[...PT.keys()].sort(()=>Math.random()-.5).slice(0,5);$('pq').textContent='Дасгалыг дуусгах';$('pl').hidden=true;B3?.quiz(true);ask()};
+function pick(i){if(q3<0){pts(i);B3.show(i,false);$('pqm').textContent=`${i+1}. ${PT[i][0]}`;return}if(i===q3){const a=PT[i][0];ask();$('pqm').textContent=`Зөв, ${a.toLowerCase()}. `+$('pqm').textContent}else $('pqm').textContent=`Энэ бол ${PT[i][0].toLowerCase()}. ${PT[q3][0]} аль нь вэ?`}
+pts(-1);
+/* ---------- Хөнгөн дасгалууд ---------- */
+const SQ=[['Хайчийг ирийг нь хааж, бариулаас нь дамжуулна.',1],['Хэдэн зүү аваад түр аманд зуучихад зүгээр.',0],['Индүүг тавиур дээр нь босгоод ангиас түр гарч болно.',0],['Зүүгээ ажлын өмнө, дараа тоолно.',1]];let sa=[];
+$('sq').innerHTML=SQ.map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="row" data-i="${i}"><button data-v="1">Зөв</button><button data-v="0">Буруу</button><span role="status"></span></div></div>`).join('');
+$('sq').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;const d=b.parentNode,i=+d.dataset.i,g=+b.dataset.v===SQ[i][1];d.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));d.lastChild.textContent=g?'Тийм.':'Дүрмээ дахин уншаарай.';sa[i]=g;$('sqm').textContent=[0,1,2,3].every(k=>sa[k])?'Бүгд зөв. Ажилдаа орж болно.':''};
+const FL=[['Хэмжүүлэгч','нимгэн','хувцастай байна.'],['Бэлхүүсээр нарийн','уяа','бүсэлж, цэх зогсоно.'],['Хэмжигч хэмжүүлэгчийн','баруун','гар талд зогсоно.'],['Хэмжихдээ нарийн','туузан метр','ашиглана.']],FO=['','баруун','нимгэн','туузан метр','уяа'];
+$('fill').innerHTML=FL.map((q,i)=>`<p style="margin:8px 0"><label for="fl${i}">${q[0]}</label> <select id="fl${i}">${FO.map(o=>`<option value="${o}">${o||'сонгох'}</option>`).join('')}</select> ${q[2]}</p>`).join('');
+$('fill').onchange=()=>{const a=FL.map((q,i)=>$('fl'+i).value),k=a.filter((x,i)=>x===FL[i][1]).length;$('fm').textContent=a.every(Boolean)?(k===4?'Бүгд зөв.':`4-өөс ${k} нь зөв. Дахин бодоорой.`):''};
+/* ---------- Номтой тулгах ---------- */
+function check(){const keep=m;m={...STD};const w=build();m=keep;const K=[[[2,1.9],[3,4.5],[4,23.9],[5,40],[6,18.5],[7,7],[8,17.7],[9,22],[10,19],[11,23],[14,4.5]],[[2,23.9],[3,41.9],[4,43.9],[5,8],[6,18.5],[7,7],[8,16.7],[9,24],[10,21],[11,24],[14,7.5],[16,26],[17,8.5],[18,4.7],[19,1.6]],[[1,20],[2,10],[3,21.5],[4,16.4],[13,32.6],[14,59]]];let all=0,bad=0;
+ const rows=K.map((q,i)=>q.map(([n,b])=>{const s=w[i].S[n-1],g=Math.abs(s[4]-b)<.06;all++;if(!g)bad++;return`<tr><td>${w[i].n}, ${n}. ${s[0]}</td><td>${s[3]}</td><td>${n1(b)}</td><td${g?'':' class="err"'}>${n1(s[4])}</td></tr>`}).join('')).join('');
+ $('chk').innerHTML=`<p style="max-width:72ch">Номд хариу нь хэвлэгдсэн ${all} алхмаас ${all-bad} нь таарсан. ${bad} нь хэвлэлийн алдаа: х. 96, E₂-E₃ (90 : 4 + 1 + 1,5 = 25) ба х. 98, A-D (84 : 20 + 0,5 = 4,7). Ном 1,95-ыг 1,9 гэх мэтээр товчилж бичсэнийг таарсанд тооцов. 94-р талд 42 размерыг XS гэсэн ч 2.4, 2.6, 2.7 хүснэгтэд S.</p><details><summary>Бүх алхмын тулгалт</summary><table><thead><tr><th>Алхам</th><th>Тооцоо</th><th>Ном</th><th>Энд</th></tr></thead><tbody>${rows}</tbody></table></details>`}
+check();
+
+/* ---------- 7. Эхлүүлэх ---------- */
+function all(fill){ok=measures(fill);if(ok){W=build();solved={};draw();dart();finish();clearTimeout(t3);t3=setTimeout(()=>B3?.build(),250);const n=W.map(grid);$('tiles').textContent=`${n.reduce((s,g)=>s+g.c*g.r,1)} ширхэг A4 хуудас, эхнийх нь наах заавар. Тасархай шугамаар нийлүүлж наагаад хайчилна.`}}
+$('ms').oninput=ev=>{const k=ev.target.dataset.k;m[k]=ev.target.value===''?'':parseFloat(ev.target.value);store.set('m',m);all();read(k)};
+$('ms').onfocusin=null;$('ms').addEventListener('focusin',ev=>{const k=ev.target.dataset.k;if(k){figure(k);B3?.show(k);read(k)}});
+$('std').onclick=()=>{m={...STD};store.set('m',m);all(1)};$('clr').onclick=()=>{for(const k in m)m[k]='';store.set('m',m);all(1);$('m-H').focus()};
+function hero(){const g=(p,x)=>`<g transform="translate(${x} 0)"><path d="${p.out}" fill="#fff" fill-opacity=".12" stroke="#fff" stroke-width=".35" stroke-linejoin="round"/>${p.inn.map((d,i)=>`<path d="${d}" fill="none" stroke="#fff" stroke-width=".2" ${i?'stroke-dasharray=".8 .6"':''}/>`).join('')}</g>`;$('heroSvg').setAttribute('viewBox','-1 -3 88 66');$('heroSvg').innerHTML=g(W[0],0)+g(W[1],52)+g(W[2],60)}
+function route(){if(playing)stop();else{au?.pause();au=null}const h=location.hash.slice(1),id=['tusul','durem','onol','hemjee','esguur','tanaas','zagvar','hevleh','bagsh'].includes(h)?h:'tusul';document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==id);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);const c=document.querySelector('nav a[aria-current]'),n=c.parentNode;n.scrollLeft=c.offsetLeft-n.offsetLeft-(n.clientWidth-c.offsetWidth)/2;if(id==='hemjee')load3()}
+$('cp').onclick=async()=>{const u='https://gesertuya47.github.io/esguur/';let ok=0;try{await navigator.clipboard.writeText(u);ok=1}catch{const t=document.createElement('textarea');t.value=u;document.body.append(t);t.select();try{ok=document.execCommand('copy')}catch{}t.remove()}$('cpm').textContent=ok?'Хуулагдлаа':'Дээрх хаягийг гараар хуулна уу'};
+addEventListener('hashchange',route);
+const mine=m;m={...STD};W=build();hero();m=mine;figure('Tc');les();all(1);if(!ok){draw();dart();$('tiles').textContent='A4 хуудсуудыг наагаад хайчилна.'}route();
+if(location.hostname==='localhost')window.__t={DUU,get W(){return W},pages,pdf,set:o=>{m={...STD,...o};all(1)}};
+}
+</script>
+<script src="/toolo.js" defer></script></body></html>
