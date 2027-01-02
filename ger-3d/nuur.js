@@ -1,10 +1,35 @@
 // Нүүр хуудасны 3D гэр: чирж эргүүлнэ, товчоор задарч, эргээд угсрагдана.
 // Загварын хэсгүүд нь /ger-3d/ хуудсынхтай адил. index.html хуудас ачаалагдаж дууссаны дараа дуудна.
 // Газар дээр нь: <div id="ger"><img> <div id="gerNer"></div></div>, товч: #gerBtn
+// Дуу: файлгүй, хөтөч өөрөө үүсгэнэ. Зөвхөн хүн товч дарахад гарна. open=1 задлах, 0 угсрах; dur нь хөдөлгөөний секунд.
+window.gerDuu=function(ac,out,t,open,dur){
+'use strict';
+const n=ac.createBuffer(1,ac.sampleRate,ac.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+const env=(at,a,peak,len)=>{const g=ac.createGain();g.gain.setValueAtTime(.0001,at);g.gain.exponentialRampToValueAtTime(peak,at+a);g.gain.exponentialRampToValueAtTime(.0001,at+len);g.connect(out);return g};
+const noise=(at,len,a,peak,type,f0,f1,q)=>{const s=ac.createBufferSource(),f=ac.createBiquadFilter();s.buffer=n;s.loop=true;f.type=type;f.Q.value=q;
+  f.frequency.setValueAtTime(f0,at);f.frequency.exponentialRampToValueAtTime(f1,at+len);s.connect(f).connect(env(at,a,peak,len));s.start(at,Math.random()*.5);s.stop(at+len)};
+const tone=(at,f,len,peak,drop)=>{const o=ac.createOscillator();o.type='triangle';o.frequency.setValueAtTime(f,at);o.frequency.exponentialRampToValueAtTime(f*drop,at+len);o.connect(env(at,.003,peak,len));o.start(at);o.stop(at+len)};
+const felt=(at,len,p)=>noise(at,len,len*.4,p,'bandpass',open?350:1100,open?1100:350,.7);   // эсгий сэвэлзэх
+const wood=(at,f,p)=>{tone(at,f,.11,p,.8);noise(at,.035,.002,p*.7,'bandpass',f*2.6,f*2,2)}; // мод тогших
+const thud=(at,p)=>{tone(at,150,.28,p,.45);noise(at,.14,.004,p*.5,'lowpass',500,120,.7)};    // бүрээс буух
+if(open){
+  felt(t,.75*dur/1.7,.5);wood(t+.13*dur,620,.3);
+  for(let i=0;i<9;i++)wood(t+(.24+i*.035)*dur,760+i*55,.12+.01*i);                            // унь дараалан
+  felt(t+.42*dur,.75,.4);wood(t+.58*dur,330,.35);wood(t+.9*dur,420,.2);
+}else{
+  wood(t+.42*dur,330,.4);felt(t+.1*dur,.75,.4);
+  for(let i=0;i<9;i++)wood(t+(.45+i*.035)*dur,1200-i*55,.2-.01*i);
+  wood(t+.86*dur,620,.3);felt(t+.5*dur,.45*dur,.35);thud(t+.97*dur,.7);
+}};
 window.gerNuur=function(){
 'use strict';
 const T=THREE,PI=Math.PI,R=3,H=1.7,GAP=.185,SEG=96,box=document.getElementById('ger'),btn=document.getElementById('gerBtn'),ner=document.getElementById('gerNer'),
-  calm=matchMedia('(prefers-reduced-motion:reduce)').matches,YAW=-.5,PITCH=.24;
+  calm=matchMedia('(prefers-reduced-motion:reduce)').matches,YAW=-.5,PITCH=.24,DUR=1.7;
+let ac,out; // дууны хэсэг анхны товч даралтаар нээгдэнэ
+function duu(open){try{
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(out){out.gain.setTargetAtTime(0,ac.currentTime,.03)}out=ac.createGain();out.gain.value=.6;out.connect(ac.destination);
+  gerDuu(ac,out,ac.currentTime+.02,open,calm?.6:DUR)}catch(e){}}
 const cv=document.createElement('canvas');let gl;
 try{gl=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){return} // 3D ажиллахгүй бол зураг нь үлдэнэ
 cv.tabIndex=0;cv.setAttribute('role','img');cv.setAttribute('aria-label','Монгол гэрийн 3D загвар. Чирж эсвэл сумтай товчоор эргүүлнэ.');
@@ -159,7 +184,7 @@ function tick(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(auto){t0+=dt;demo(t0)}
   if(calm){e=want;yaw=toYaw;pitch=toPitch}
-  else{e+=Math.sign(want-e)*Math.min(Math.abs(want-e),dt/1.7);const f=1-Math.exp(-dt*(drag?28:5));yaw+=(toYaw-yaw)*f;pitch+=(toPitch-pitch)*f}
+  else{e+=Math.sign(want-e)*Math.min(Math.abs(want-e),dt/DUR);const f=1-Math.exp(-dt*(drag?28:5));yaw+=(toYaw-yaw)*f;pitch+=(toPitch-pitch)*f}
   pose();gl.render(scene,cam);
   if(!shown){shown=true;box.classList.add('on')}
   if(auto||e!==want||Math.abs(toYaw-yaw)+Math.abs(toPitch-pitch)>.001)raf=requestAnimationFrame(tick);
@@ -171,7 +196,7 @@ cv.onpointerdown=v=>{if(v.button)return;drag={id:v.pointerId,x:v.clientX,y:v.cli
 cv.onpointermove=v=>{if(!drag||v.pointerId!==drag.id)return;turn((v.clientX-drag.x)*.011,v.pointerType==='mouse'?(v.clientY-drag.y)*.006:0);drag.x=v.clientX;drag.y=v.clientY};
 cv.onpointerup=cv.onpointercancel=()=>{drag=null;wake()};
 cv.onkeydown=v=>{const m={ArrowLeft:.25,ArrowRight:-.25}[v.key];if(m){v.preventDefault();turn(m,0)}};
-btn.onclick=()=>{auto=false;want=want?0:1;label();wake()};
+btn.onclick=()=>{auto=false;want=want?0:1;label();duu(want);wake()};
 box.prepend(cv);btn.hidden=false;label();
 new IntersectionObserver(([v])=>{seen=v.isIntersecting;if(seen)wake()}).observe(box);
 document.addEventListener('visibilitychange',wake);

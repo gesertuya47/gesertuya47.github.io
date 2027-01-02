@@ -349,7 +349,7 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){q.blur();document.querySele
 document.addEventListener('keydown',e=>{const k=e.key.toLowerCase();if((e.ctrlKey||e.metaKey)&&['u','s','p'].includes(k)||e.key==='F12')e.preventDefault()});
 // 3D гэр: хуудас бүрэн ачаалагдсаны дараа, нүүр хэсэг нээлттэй үед л татна
 (function(){let on=0;const js=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.append(s)});
-const go=()=>{if(on||document.body.dataset.v==='cat')return;on=1;js('/ger-3d/three.min.js').then(()=>js('/ger-3d/nuur.js?v=1')).then(()=>{window.ger3d=gerNuur()}).catch(()=>{})};
+const go=()=>{if(on||document.body.dataset.v==='cat')return;on=1;js('/ger-3d/three.min.js').then(()=>js('/ger-3d/nuur.js?v=2')).then(()=>{window.ger3d=gerNuur()}).catch(()=>{})};
 const idle=()=>(window.requestIdleCallback||(f=>setTimeout(f,300)))(go,{timeout:2500});
 document.readyState==='complete'?idle():addEventListener('load',idle);addEventListener('hashchange',idle)})();
 </script>
