@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Призмийн туслах · Зураг зүй</title><meta name="description" content="Зургаан өнцөгт призмийн дэлгээс. 6 алхам, гортигоор хэмжээ зөөх, нугалж үзэх"><meta property="og:title" content="Призмийн туслах"><meta property="og:description" content="Зургаан өнцөгт призмийн дэлгээс. 6 алхам, гортигоор хэмжээ зөөх, нугалж үзэх">
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--ink:#22252b;--mute:#5d626c;--red:#d2352b;--blue:#1c62c4;--leaf:#ffd84d;--line:#cfd3da}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.5 "Golos Text",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ban{background:var(--leaf);font-size:13.5px;text-align:center;padding:5px 12px;font-weight:600}
+.hd{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--ink);width:100%}
+.hd>div{max-width:760px}.hd h1{font:700 25px/1.1 "Balsamiq Sans",cursive;margin:0}.hd p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.hd svg{flex:none;width:52px;height:60px}
+#log{flex:1;overflow-y:auto;padding:16px 14px 8px;position:relative}
+.in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:16px 16px 3px 16px;padding:9px 14px;max-width:85%;overflow-wrap:anywhere}
+.bot{align-self:stretch;border:1.8px solid var(--ink);border-radius:4px 18px 16px 20px;padding:13px 15px;background:#fff}
+.bot h2{font:700 20px/1.2 "Balsamiq Sans",cursive;margin:0 0 6px}.bot p{margin:0 0 8px}.bot ol,.bot ul{margin:0 0 8px;padding-left:22px}.bot li{margin-bottom:4px}
+.bot svg.f{display:block;width:100%;max-width:560px;height:auto;margin:6px auto}
+.r{color:var(--red);font-weight:600}.b{color:var(--blue);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button,.go{min-height:44px;border:1.6px solid var(--ink);background:#fff;border-radius:12px;padding:7px 13px;text-align:left;line-height:1.3}
+.chips button:hover,.go:hover{background:#fff6d1}.go{background:var(--leaf);font-weight:600}
+.go[disabled]{opacity:.4;cursor:default}.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cap{min-height:76px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+form{border-top:2px solid var(--ink);padding:9px 14px 6px}
+form>div{max-width:760px;margin:auto;display:flex;gap:8px}
+#q{flex:1;min-height:46px;border:1.8px solid var(--ink);border-radius:12px;padding:0 13px;font-size:16.5px;-webkit-user-select:text;user-select:text;background:#fff}
+.cp{font-size:13px;color:var(--mute);text-align:center;margin:0;padding:0 10px 7px}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:700 min(13vw,90px) "Balsamiq Sans",cursive;color:#0000000b;transform:rotate(-24deg);z-index:5}
+svg text{font-family:"Golos Text",sans-serif;font-size:16px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.tp{display:flex;gap:6px;padding:6px 14px;border-bottom:1px solid var(--line);overflow-x:auto}.tp a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}.tp a[aria-current]{background:var(--leaf);font-weight:600}.hd{border-bottom:0}
+</style></head><body>
+<div class="ban">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<header class="hd"><svg viewBox="0 0 52 60" aria-hidden="true"><g stroke="#22252b" stroke-width="2" stroke-linejoin="round"><path d="M4 15 15 7h22l11 8-11 8H15z" fill="#fff"/><path d="M4 15v32l11 9V23z" fill="#ffe99a"/><path d="M15 23h22v33H15z" fill="#ffd84d"/><path d="M48 15v32l-11 9V23z" fill="#eebf2a"/></g><circle cx="21" cy="35" r="2.4"/><circle cx="31" cy="35" r="2.4"/><path d="M21 43q5 5 10 0" fill="none" stroke="#22252b" stroke-width="2" stroke-linecap="round"/></svg>
+<div><h1>Призмийн туслах</h1><p>Зургаан өнцөгт призмийн дэлгээс. Бэлэн хариулттай автомат туслах.</p></div></header>
+<nav class="tp"><a href="./">Бүх сэдэв</a><a href="prizm.html" aria-current=page>Призм</a><a href="detali.html">Деталь</a></nav>
+<main id="log" aria-live="polite"><div class="in" id="in"></div></main>
+<form id="fm"><div><input id="q" autocomplete="off" maxlength="160" aria-label="Асуултаа бичнэ үү" placeholder="Асуултаа бичээрэй"><button class="go">Асуух</button></div></form>
+<p class="cp">© 2026 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
+<div class="wm" aria-hidden="true">Д.Гэсэртуяа</div>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),R='#d2352b',B='#1c62c4',K='#22252b',G='#8a9099';
+// ---------- зураг: 1 мм = 1.4 нэгж, a=30, H=60
+const a=42,H=84,h=a*Math.sqrt(3)/2;
+const ln=(x,y,X,Y,c=K,w=2.4,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const ax=(x,y,X,Y)=>ln(x,y,X,Y,G,1.2,'12 4 2 4'),fold=(x,y,X,Y)=>ln(x,y,X,Y,K,1.2,'9 3 1.5 3 1.5 3');
+const tx=(x,y,s,c=K,e='middle')=>`<text x="${x}" y="${y}" text-anchor="${e}" style="fill:${c}">${s}</text>`;
+const poly=(p,f='none',c=K,w=2.4)=>`<polygon points="${p.map(q=>q.join()).join(' ')}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round"/>`;
+const hex=(x,y)=>[[-a,0],[-a/2,h],[a/2,h],[a,0],[a/2,-h],[-a/2,-h]].map(p=>[x+p[0],y+p[1]]);
+const svg=(w,t,b,l)=>`<svg class="f" viewBox="0 0 ${w} ${t}" role="img" aria-label="${l}">${b}</svg>`;
+// гортиг: хоёр үзүүр (0,0) ба (d,0)
+const comp=(d,c)=>`<g fill="none" stroke="${c}" stroke-width="2.6" stroke-linecap="round"><path d="M0 0L${d/2} -46L${d} 0"/><circle cx="${d/2}" cy="-49" r="4" fill="${c}"/><path d="M${d/2} -53v-9"/></g>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const move=(d,c,from,to,r0=0,r1=0)=>still?`<g transform="translate(${to}) rotate(${r1})">${comp(d,c)}</g>`:`<g><animateTransform attributeName="transform" type="translate" values="${from};${from};${to};${to}" keyTimes="0;.25;.65;1" dur="4s" repeatCount="indefinite"/><g transform="rotate(${r0})">${comp(d,c)}</g></g>`;
+const X=62,Y2=52,Y1=228; // проекцын төв, П2 дээд, П1 төв
+const views=(hl='')=>{const L=X-a,Rr=X+a,p=hex(X,Y1);return ax(X,Y2-14,X,Y1+h+14)+ax(L-14,Y1,Rr+14,Y1)+ln(2,166,122,166,G,1.4)+tx(118,161,'x',G,'end')
++poly([[L,Y2],[Rr,Y2],[Rr,Y2+H],[L,Y2+H]])+ln(X-a/2,Y2,X-a/2,Y2+H,K,2.4)+ln(X+a/2,Y2,X+a/2,Y2+H,K,2.4)+poly(p)
++tx(L-4,Y2-10,'П2',K,'start')+tx(L-10,Y1-h,'П1',K,'start')
++(/a/.test(hl)?ln(...p[1],...p[2],R,5)+tx(X,Y1+h+20,'a = 30',R):'')+(/h/.test(hl)?ln(Rr,Y2,Rr,Y2+H,B,5)+tx(Rr+8,Y2+H/2+5,'H',B,'start'):'')};
+const N=162,T=112; // дэлгээсийн зүүн дээд
+const net=(s,o={})=>{let b='';const E=N+6*a,D=T+H;
+if(s==1)b+=ln(N-10,D,E+10,D,G,1.6);
+if(s>=2&&s<5){if(s<4)b+=ln(N-10,D,E+10,D,G,1.6);for(let i=0;i<7;i++)b+=ln(N+i*a,D-5,N+i*a,D+5,R,2.4)+(s<5?tx(N+i*a,D+23,i%6+1):'')}
+if(s==2)b+=ln(N,D,N+a,D,R,5);
+if(s==3)for(let i=0;i<7;i++)b+=ln(N+i*a,T,N+i*a,D,i?G:B,i?1.4:5);
+if(s>=4){for(let i=1;i<6;i++)b+=fold(N+i*a,T,N+i*a,D);
+ if(s==4)b+=poly([[N,T],[E,T],[E,D],[N,D]]);
+ else{const l=N+2*a,r=l+a,u=hex(l+a/2,T-h),v=hex(l+a/2,D+h);
+  if(o.tab)b+=tabs(u,v,l,r,E,D);
+  b+=fold(l,T,r,T)+fold(l,D,r,D)+ax(l+a/2,T-2*h-7,l+a/2,T-3)+ax(l-a/2-7,T-h,r+a/2+7,T-h)+ax(l+a/2,D+3,l+a/2,D+2*h+7)+ax(l-a/2-7,D+h,r+a/2+7,D+h);
+  const P=q=>q.map(z=>z.join()).join(' ');
+  b+=`<g fill="none" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"><polyline points="${P([[r,T],u[3],u[4],u[5],u[0],[l,T],[N,T],[N,D],[l,D],v[0],v[1],v[2],v[3],[r,D],[E,D],[E,T],[r,T]])}"/></g>`}}
+return b};
+function tabs(u,v,l,r,E,D){let b='';const tb=(p,q,cx,cy)=>{const mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2,L=Math.hypot(q[0]-p[0],q[1]-p[1]),ux=(q[0]-p[0])/L,uy=(q[1]-p[1])/L;let nx=-uy,ny=ux;if((mx-cx)*nx+(my-cy)*ny<0){nx=-nx;ny=-ny}const w=9,k=7;return poly([p,[p[0]+nx*w+ux*k,p[1]+ny*w+uy*k],[q[0]+nx*w-ux*k,q[1]+ny*w-uy*k],q],'#ffe99a',K,1.2)};
+const m=l+a/2;[[2,3],[3,4],[4,5],[5,0],[0,1]].forEach(e=>b+=tb(u[e[0]],u[e[1]],m,T-h));[[0,1],[1,2],[2,3],[3,4],[5,0]].forEach(e=>b+=tb(v[e[0]],v[e[1]],m,D+h));return b+tb([E,T],[E,D],m,T+H/2)}
+const S=[
+['Тэнхлэгээс эхэлнэ','П1, П2 дээр төвийн шугамуудаа, дараа нь призмийн проекцоо зур. Баруун талд дэлгээсийн суурь шулуунаа тат.',()=>views()+net(1)],
+['<span class="r">a</span> хэмжээг П1-ээс авна','Гортигоо П1 дээрх суурийн нэг талаар нээ. Тэр нээлтээрээ суурь шулуун дээр <b>6 удаа</b> тэмдэглэ: 1, 2, 3, 4, 5, 6, 1.',()=>views('a')+net(2)+move(a,R,`${X-a/2} ${Y1+h}`,`${N} ${T+H}`)],
+['<span class="b">H</span> өндрийг П2-оос авна','Тэмдэглэсэн цэг бүрээс перпендикуляр босго. П2 дээрх ирмэгийн уртыг гортигоор авч, тэр перпендикулярууд дээр тавь.',()=>views('h')+net(3)+move(H,B,`${X+a} ${Y2+H}`,`${N} ${T+H}`,-90,-90)],
+['Хажуу гадаргууг холбоно','Дээд цэгүүдээ холбоход 180 × 60 мм тэгш өнцөгт гарна. Гадна хүрээ бүдүүн, дотор талын 5 шугам нугалах шугам.',()=>views()+net(4)],
+['Хоёр сууриа залгана','Нэг талын дээд ба доод ирмэг дээр зургаан өнцөгт байгуул. Эхлээд төвийн шугамыг нь, дараа нь тал бүрийг a = 30 мм-ээр зур.',()=>views('a')+net(5)],
+['Наах хэсгээ нэмнэ','Цаасан загвар хийх бол 5–7 мм өргөн наах хэсэг зур. Дараа нь хүрээгээр нь хайчилж, нугалж наана.',()=>`<g transform="translate(-73 0)">${net(6,{tab:1})}</g>`]];
+const base=(x,y,l)=>`${ax(x-a-16,y,x+a+16,y)}${ax(x,y-a-16,x,y+a+16)}<circle cx="${x}" cy="${y}" r="${a}" fill="none" stroke="${G}" stroke-width="1.4"/>`;
+const F={
+net:()=>svg(272,270,`<g transform="translate(-152 -20)">${net(5)}${tx(N+a/2,T+H/2+6,'1')}${[1,2,3,4,5].map(i=>tx(N+i*a+a/2,T+H/2+6,i+1)).join('')}${tx(N+2.5*a,T-h+6,'дээд')}${tx(N+2.5*a,T+H+h+6,'доод')}</g>`,'Зургаан өнцөгт призмийн дэлгээс'),
+size:()=>svg(430,300,views('ah')+net(4)+ln(N,T+H,N+a,T+H,R,5)+ln(N,T,N,T+H,B,5)+tx(N+a/2,T+H+22,'a',R)+tx(N-12,T+H/2+5,'H',B),'a хэмжээг П1-ээс, H өндрийг П2-оос авна'),
+trap:()=>svg(330,300,'<g transform="translate(100 0)">'+views('a')+ln(X-a,Y2+H,X-a/2,Y2+H,B,5)+tx(X-a-8,Y2+H+5,'15 мм',B,'end')+'</g>','П2 дээр налуу талын өргөн 15 мм, П1 дээр 30 мм'),
+hexa:()=>{const x=120,y=92,p=hex(x,y);return svg(240,186,base(x,y)+poly(p)+ln(x,y,x+a,y,R,4)+ln(...p[1],...p[2],R,4)+p.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="3.6"/>`+tx(q[0]+(q[0]-x)*.33,q[1]+(q[1]-y)*.38+(i%3?6:-7),i+1)).join('')+tx(x+a/2,y-6,'R',R)+tx(x+13,y+h-7,'a',R),'Тойргийг радиусаар нь зургаа хуваах')},
+tab:()=>svg(292,276,`<g transform="translate(-142 -17)">${net(6,{tab:1})}</g>`,'Наах хэсэгтэй дэлгээс'),
+lines:()=>svg(320,112,ln(8,20,112,20,K,3)+tx(126,26,'гадна хүрээ: бүдүүн',K,'start')+fold(8,56,112,56)+tx(126,62,'нугалах: зураас, 2 цэг',K,'start')+ax(8,92,112,92)+tx(126,98,'төвийн: зураас, 1 цэг',K,'start'),'Шугамын төрлүүд'),
+wrong:()=>svg(300,150,`<g transform="translate(20 28)">${poly([[0,0],[108,0],[108,60],[0,60]],'#fff',K,2)}${[18,54,72,90].map(q=>fold(q,0,q,60)).join('')}${tx(54,88,'тэнцүү биш')}${ln(40,-14,68,74,R,3)}${ln(68,-14,40,74,R,3)}</g><g transform="translate(168 28)">${poly([[0,0],[114,0],[114,60],[0,60]],'#fff',K,2)}${[1,2,3,4,5].map(q=>fold(q*19,0,q*19,60)).join('')}${tx(57,88,'6 тэнцүү тал')}</g>`,'Буруу ба зөв хажуу гадаргуу')};
+// ---------- мэдлэг: [түлхүүр, товч асуулт, хариулт, зураг, дараагийнх]
+const A={
+what:['Дэлгээс гэж юу вэ?','<p>Биетийн бүх гадаргууг нэг хавтгай дээр дэлгэж, <b>бодит хэмжээгээр</b> нь зурсан дүрсийг дэлгээс гэнэ. Хайчлаад нугалахад буцаад биет болно.</p>','net',['faces','steps','fold']],
+faces:['Хэдэн талтай вэ?','<p>Нийт <b>8 талтай</b>: 6 тэгш өнцөгт хажуу тал, 2 зургаан өнцөгт суурь. Дэлгээсэн дээр яг энэ 8 дүрс байх ёстой.</p><p>Бусад призмд: n өнцөгт суурьтай бол n хажуу тал, 2 суурь.</p>','net',['size','steps']],
+steps:['Дэлгээсийг яаж зурах вэ?','STEP',null,['size','hexa','tabs']],
+size:['Ямар хэмжээг хаанаас авах вэ?','<p>Ердөө хоёр хэмжээ хэрэгтэй:</p><ul><li><span class="r">a</span>, суурийн тал: <b>П1</b>-ээс. Суурь П1-тэй параллель тул тэнд бодит хэмжээгээрээ гарна.</li><li><span class="b">H</span>, өндөр: <b>П2</b>-оос. Босоо ирмэг П2-той параллель тул уртаараа гарна. П3-аас авсан ч ижил.</li></ul>','size',['width','steps']],
+width:['Өргөнийг яагаад П2-оос авч болохгүй вэ?','<p>Зарим хажуу тал П2-т <b>налуу</b> байрладаг тул нарийссан харагдана. Манай призмийн захын тал П2 дээр 15 мм, бодит өргөн нь 30 мм.</p><p>Тиймээс өргөнийг <b>П1</b>-ээс ав.</p>','trap',['size','mist']],
+hexa:['Зургаан өнцөгтийг гортигоор яаж зурах вэ?','<ol><li>Хоёр төвийн шугамаа зур.</li><li>Гортигоо <span class="r">R = a = 30 мм</span> нээж тойрог зур.</li><li>Нээлтээ өөрчлөхгүйгээр 1-р цэгээс эхлэн тойрог дээр дараалан тэмдэглэ. Яг 6 цэг гарна.</li><li>Цэгүүдээ холбо.</li></ol><p>Зөв зургаан өнцөгтийн тал нь багтаасан тойргийнхоо радиустай тэнцүү.</p>','hexa',['where','steps']],
+where:['Суурийг аль талд нь залгах вэ?','<p><b>Аль ч талд</b> нь залгаж болно. Дээд, доод суурь нэг тал дээр байх албагүй, харин нэг суурь дээд ирмэгт, нөгөө нь доод ирмэгт залгагдана.</p><p>Дунд хэсэгт нь залгавал цаасандаа багтаахад амар.</p>','net',['hexa','paper']],
+fold:['Нугалахад яаж биет болох вэ?','FOLD',null,['tabs','lines']],
+lines:['Нугалах шугамыг ямар шугамаар зурах вэ?','<p>Гадна хүрээг бүдүүн үргэлжилсэн шугамаар, нугалах шугамыг нарийн <b>зураас, хоёр цэгтэй</b> шугамаар зурна. Төвийн шугам нэг цэгтэй гэдгээр нь ялгаарай.</p>','lines',['tabs','mist']],
+tabs:['Наах хэсэг хаана, хэд байх вэ?','<p><b>11 наах хэсэг</b> хангалттай: хажуу гадаргуун нэг захад 1, суурь бүрийн чөлөөт 5 талд нэг нэг.</p><p>Өргөн нь 5–7 мм, хоёр үзүүрийг нь ташуу тайр. Нийлэх хоёр ирмэгийн <b>зөвхөн нэгд</b> нь зурна.</p>','tab',['fold','mist']],
+mist:['Түгээмэл алдаа юу вэ?','<ul><li>Хажуу талын өргөнийг П2-оос авах. П1-ээс авна.</li><li>6 биш 5 тал тэмдэглэх.</li><li>Нэг суурийг мартах.</li><li>Тэнхлэгээ зурахгүйгээр шууд зургаан өнцөгт зурах.</li><li>Нугалах шугамыг бүдүүн зурах.</li></ul>','wrong',['check','width']],
+check:['Зөв зурснаа яаж шалгах вэ?','<ol><li>Хажуу гадаргуун урт 6 × a = <b>180 мм</b> мөн үү?</li><li>Өндөр нь бүх газар <b>60 мм</b> үү?</li><li>6 тэгш өнцөгт, 2 зургаан өнцөгт байна уу?</li><li>Суурийн тал бүр 30 мм үү?</li></ol><p>Эцэст нь хуулбарыг нь хайчилж нугалаад үз.</p>','net',['mist','area']],
+area:['Гадаргуун талбайг яаж олох вэ?','<p>Хажуу гадаргуу: 6 × a × H = 6 × 30 × 60 = <b>10 800 мм²</b></p><p>Нэг суурь: (3√3 / 2) × a² ≈ <b>2338 мм²</b></p><p>Бүтэн: 10 800 + 2 × 2338 ≈ <b>15 477 мм²</b>, өөрөөр хэлбэл ойролцоогоор 155 см².</p>','net',['check','other']],
+paper:['Цаасандаа багтах уу?','<p>a = 30, H = 60 үед дэлгээс <b>180 × 164 мм</b> орчим байна. A4 цаасанд (210 × 297) багтана, хоёр талаас 15 мм л үлдэнэ.</p><p>Дэвтэр чинь жижиг бол бүх хэмжээг 2 дахин багасгаж, <b>М 1:2</b> гэж бич.</p>','net',['steps','where']],
+other:['Гурвалжин, дөрвөлжин призм бол яах вэ?','<p>Арга нь ижил, зөвхөн талын тоо өөрчлөгдөнө:</p><ul><li>гурвалжин: 3 тэгш өнцөгт, 2 гурвалжин</li><li>дөрвөлжин: 4 тэгш өнцөгт, 2 дөрвөлжин</li><li>таван өнцөгт: 5 тэгш өнцөгт, 2 таван өнцөгт</li></ul><p>Суурийн талууд тэнцүү биш бол тал бүрийг П1-ээс тус тусад нь ав.</p>',null,['steps','cut']],
+cut:['Огтлогдсон призм бол яах вэ?','<ol><li>Хажуу гадаргуугаа энгийн призм шиг байгуул.</li><li>Ирмэг бүрийн огтлогдсон <b>өндрийг П2</b>-оос тус тусад нь авч тавь.</li><li>Дээд цэгүүдээ холбоход хугархай шугам гарна.</li><li>Дээд талд нь огтлолын <b>бодит хэмжээг</b> залгана.</li></ol><p><a href="https://gesertuya47.github.io/ogtlogdson-prizm.html">Огтлогдсон призмийн хичээлийг нээх</a></p>',null,['size','other']],
+hi:['','<p>Сайн уу! Би призмийн дэлгээс зурахад тусална. Доороос сонгох юм уу асуултаа бичээрэй.</p>',null,['steps','size','fold','mist']],
+thx:['','<p>Зүгээр ээ. Зургаа зурж дуусаад шалгах жагсаалтаар нэг хараарай.</p>',null,['check','tabs']],
+eq:['','<p>Бэлэн хариу өгөхийн оронд зурах алхмыг нь харуулъя. Өөрийнхөө өгөгдсөн a, H хэмжээг орлуулаад зураарай.</p>',null,['steps','size']]};
+const KW=[
+['cut','огтлогд 5,огтолс 5,огтлол 4,огтолго 4,налуу хавтгай 3,тайрсан 3'],['other','гурвалж 5,дөрвөлж 5,дөрвөн 4,гурван 4,таван 4,бусад 3,өөр призм 3,найман 4'],
+['area','талбай 6,квадрат 2,см2 3'],['paper','цаасанд 4,цаасны 4,багта 5,дэвтэр 4,масштаб 5,багасга 4,а4 5,том гар 3'],
+['tabs','наах 5,наалт 5,цавуу 5,наан 3,залгах хэсэг 3'],['lines','шугамын төрөл 6,ямар шугам 6,тасархай 5,зураас 3,бүдүүн 4,нарийн 3,нугалах шугам 5'],
+['fold','нугал 4,эвхэ 5,биет болг 5,биет бол 4,загвар 3,макет 4,хайчл 3'],['width','яагаад 3,п2 3,өргөн 4,нарийс 5,болохгүй 2,жижиг харагд 4'],
+['hexa','зургаан өнцөгт зур 6,өнцөгт яаж 7,өнцөгтийг 6,тойрог 5,гортиг 4,циркуль 5,радиус 5,суурийг яаж 6,суурь зур 5,хуваа 4'],
+['where','суурь 2,суурийг 2,аль тал 4,хаана залга 5,залга 4'],['size','хэмжээ 4,хаанаас 4,өндөр 4,урт 3,п1 3,п3 3,ямар проекц 4'],
+['faces','хэдэн 4,хэд 1,талтай 4,нүүртэй 3,ирмэг 2'],['mist','алдаа 6,буруу 5,болохгүй байна 3,таарахгүй 4'],['check','шалга 6,зөв үү 5,зөв эсэх 6,зөв болсон 5'],
+['what','гэж юу 5,юу вэ 2,юу гэсэн 5,тодорхойлолт 5,утга 3'],['steps','яаж 2,хэрхэн 2,зура 2,зурах 2,алхам 5,дараалал 5,эхлэ 4,байгуул 3,хийх 2,гацчих 4,ойлгохгүй 3,дэлгээс 1,дэлгэмэл 1,призм 1'],
+['hi','сайн уу 6,сайн байна 6,сну 6,хөөе 3'],['thx','баярла 6,гоё 3,ойлголоо 6'],['eq','хариуг 5,бодоод өг 6,зураад өг 6,хийгээд өг 6']].map(([k,s])=>[k,s.split(',').map(t=>{const i=t.lastIndexOf(' ');return[nm(t.slice(0,i)),+t.slice(i+1)]})]);
+function nm(s){s=s.toLowerCase();
+if(/[a-z]{3}/.test(s))s=s.replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/ya/g,'я').replace(/yu/g,'ю').replace(/yo/g,'ё').replace(/[a-z]/g,c=>({a:'а',b:'б',c:'ц',d:'д',e:'э',f:'ф',g:'г',h:'х',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'х',y:'ы',z:'з'}[c]));
+return s.replace(/₁/g,'1').replace(/₂/g,'2').replace(/₃/g,'3').replace(/[өоу]/g,'ү').replace(/е/g,'э').replace(/[ыій]/g,'и').replace(/[^а-яёү0-9 ]/g,' ').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim()}
+// нэг үсгийн алдааг өршөөнө
+const near=(w,k)=>{if(w.startsWith(k))return 1;if(k.length<5)return 0;const p=w.slice(0,k.length+1);for(const t of[p,p.slice(0,-1),p.slice(0,-2)]){let i=0,j=0,e=0;while(i<t.length&&j<k.length){if(t[i]==k[j]){i++;j++;continue}if(++e>1)break;if(t[i+1]==k[j+1]&&t.length==k.length){i++;j++}else if(t.length>k.length)i++;else if(t.length<k.length)j++;else{i++;j++}}if(e+t.length-i+k.length-j<2)return .8}return 0};
+function find(q){const s=nm(q),w=s.split(' ');const r=KW.map(([k,l])=>[k,l.reduce((n,[t,v])=>n+(t.includes(' ')?(s.includes(t)?v:0):v*Math.max(0,...w.map(x=>near(x,t)))),0)]).sort((x,y)=>y[1]-x[1]);return r}
+const inn=$('#in'),hist=[];
+const el=(c,m)=>{const d=document.createElement('div');d.className=c;d.innerHTML=m;inn.append(d);return d};
+const chips=l=>`<div class="chips">${l.map(k=>`<button type="button" data-k="${k}">${A[k][0]}</button>`).join('')}</div>`;
+const down=d=>$('#log').scrollTo({top:d.offsetTop-10,behavior:still?'auto':'smooth'});
+function steps(d,next){let i=0;const box=document.createElement('div');d.append(box);const dr=()=>{const s=S[i];box.innerHTML=`<h2>${i+1}. ${s[0]}</h2><p class="cap">${s[1]}</p>${svg(430,300,s[2](),s[0].replace(/<[^>]+>/g,''))}<div class="nav"><button type="button" class="go" ${i?'':'disabled'}>Өмнөх</button><span>${i+1} / ${S.length}</span><button type="button" class="go">${i<S.length-1?'Дараах':'Нугалж үзэх'}</button></div>`;const[b1,b2]=box.querySelectorAll('.go');b1.onclick=()=>{i--;dr()};b2.onclick=()=>{if(i<S.length-1){i++;dr()}else show('fold',A.fold[0])}};dr();d.insertAdjacentHTML('beforeend',chips(next))}
+function folder(d,next){d.insertAdjacentHTML('beforeend',`<h2>Дэлгээсээс биет рүү</h2><p>Гулсуурыг баруун тийш чир. Хажуу тал бүр 60°, суурь бүр 90° нугална.</p><svg class="f" viewBox="0 0 430 330" role="img" aria-label="Нугалагдаж буй призм"></svg><input type="range" min="0" max="100" value="35" aria-label="Нугалах хэмжээ">`+chips(next));
+const v=$('svg',d),r=$('input',d),q=Math.PI/180;const dr=()=>{const t=r.value/100,f=60*t*q,c=90*t*q,yw=-18*t*q,pt=(8+16*t)*q,pr=([x,y,z])=>{y-=h*t;const X=x*Math.cos(yw)-y*Math.sin(yw),Y=x*Math.sin(yw)+y*Math.cos(yw);return[215+X*1.25,165-(z*Math.cos(pt)+Y*Math.sin(pt))*1.25,Y*Math.cos(pt)-z*Math.sin(pt)]};
+const P=[[-a/2,0],[a/2,0]];let g=0;const Q=[];for(let k=0,x=a/2,y=0;k<3;k++){g+=f;Q.push([[x,y],[x+=a*Math.cos(g),y+=a*Math.sin(g)]])}g=0;for(let k=0,x=-a/2,y=0;k<2;k++){g+=f;Q.push([[x,y],[x-=a*Math.cos(g),y+=a*Math.sin(g)]])}Q.unshift(P);
+const z=H/2,fs=Q.map(([m,n])=>({c:'#ffd84d',p:[[...m,-z],[...n,-z],[...n,z],[...m,z]]}));const hx=[[-a/2,0],[a/2,0],[a,h],[a/2,2*h],[-a/2,2*h],[-a,h]];
+for(const s of[1,-1])fs.push({c:s>0?'#fff':'#f3f4f6',p:hx.map(([x,u])=>[x,u*Math.sin(c),s*(z+u*Math.cos(c))])});
+v.innerHTML=fs.map(o=>{const p=o.p.map(pr);return[p.reduce((n,i)=>n+i[2],0)/p.length,poly(p.map(i=>[i[0].toFixed(1),i[1].toFixed(1)]),o.c,K,2)]}).sort((x,y)=>y[0]-x[0]).map(x=>x[1]).join('')};r.oninput=dr;dr()}
+function show(k,said,quiet){if(said!=null){const m=el('me','');m.textContent=said}
+const d=el('bot',''),x=A[k];if(x[1]=='STEP')steps(d,x[3]);else if(x[1]=='FOLD')folder(d,x[3]);else d.innerHTML=(x[0]?`<h2>${x[0]}</h2>`:'')+x[1]+(x[2]?F[x[2]]():'')+chips(x[3]);
+if(!quiet){hist.push([k,said]);requestAnimationFrame(()=>down(d.previousElementSibling||d))}}
+const OUT=/күнүс|цилиндр|пирамид|бүмбүлүг|парабүл/;
+function ask(q){const r=find(q);if(!OUT.test(nm(q))&&r[0][1]>=2)return show(r[0][0],q);const m=el('me','');m.textContent=q;el('bot','<p>Энэ асуултын хариулт надад алга. Багшаасаа асуугаарай. Би зөвхөн призмийн дэлгээсийн тухай мэднэ, доорх асуултуудаас үзээрэй.</p>'+chips(['steps','size','hexa','mist','other']));requestAnimationFrame(()=>down(m))}
+inn.onclick=e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k,A[b.dataset.k][0])};
+$('#fm').onsubmit=e=>{e.preventDefault();const q=$('#q'),v=q.value.trim();if(v){q.value='';ask(v)}};
+for(const t of['contextmenu','copy','cut','dragstart'])addEventListener(t,e=>{if(e.target.id!='q')e.preventDefault()});
+el('bot',`<p>Сайн уу! Би <b>призмийн дэлгээс</b> зурахад тусална. Жишээ призм: a = 30 мм, H = 60 мм.</p>${F.net()}<p>Юун дээр гацсан бэ?</p>`+chips(['what','faces','steps','size','hexa','fold','lines','tabs','mist','check','area','paper','other','cut']));
+}</script><script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
