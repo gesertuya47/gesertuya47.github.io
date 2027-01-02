@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Судалбарын туслах · Дүрслэх урлаг</title><meta name="description" content="Модны судалбар зураг. 6 алхам, гэрэл сүүдрийн таван бүс, өнгө давхарлах"><meta property="og:title" content="Судалбарын туслах"><meta property="og:description" content="Модны судалбар зураг. 6 алхам, гэрэл сүүдрийн таван бүс, өнгө давхарлах">
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--ink:#22252b;--mute:#5d626c;--red:#d2352b;--blue:#1c62c4;--leaf:#c3df8f;--line:#cfd3da}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.5 "Golos Text",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ban{background:var(--leaf);font-size:13.5px;text-align:center;padding:5px 12px;font-weight:600}
+.hd{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--ink);width:100%}
+.hd>div{max-width:760px}.hd h1{font:700 25px/1.1 "Balsamiq Sans",cursive;margin:0}.hd p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.hd svg{flex:none;width:52px;height:60px}
+#log{flex:1;overflow-y:auto;padding:16px 14px 8px;position:relative}
+.in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:16px 16px 3px 16px;padding:9px 14px;max-width:85%;overflow-wrap:anywhere}
+.bot{align-self:stretch;border:1.8px solid var(--ink);border-radius:4px 18px 16px 20px;padding:13px 15px;background:#fff}
+.bot h2{font:700 20px/1.2 "Balsamiq Sans",cursive;margin:0 0 6px}.bot p{margin:0 0 8px}.bot ol,.bot ul{margin:0 0 8px;padding-left:22px}.bot li{margin-bottom:4px}
+.bot svg.f{display:block;width:100%;max-width:560px;height:auto;margin:6px auto}
+.r{color:var(--red);font-weight:600}.b{color:var(--blue);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button,.go{min-height:44px;border:1.6px solid var(--ink);background:#fff;border-radius:12px;padding:7px 13px;text-align:left;line-height:1.3}
+.chips button:hover,.go:hover{background:#f0f7e0}.go{background:var(--leaf);font-weight:600}
+.go[disabled]{opacity:.4;cursor:default}.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cap{min-height:76px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+form{border-top:2px solid var(--ink);padding:9px 14px 6px}
+form>div{max-width:760px;margin:auto;display:flex;gap:8px}
+#q{flex:1;min-height:46px;border:1.8px solid var(--ink);border-radius:12px;padding:0 13px;font-size:16.5px;-webkit-user-select:text;user-select:text;background:#fff}
+.cp{font-size:13px;color:var(--mute);text-align:center;margin:0;padding:0 10px 7px}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:700 min(13vw,90px) "Balsamiq Sans",cursive;color:#0000000b;transform:rotate(-24deg);z-index:5}
+svg text{font-family:"Golos Text",sans-serif;font-size:16px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.src{font-size:14px;color:var(--mute)}.on{background:var(--leaf)!important}.say{min-height:76px}.pr{border:1.6px dashed var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:10px}.pr p{margin:0 0 8px}
+.tp{display:flex;gap:6px;padding:6px 14px;border-bottom:1px solid var(--line);overflow-x:auto}.tp a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}.tp a[aria-current]{background:var(--leaf);font-weight:600}.hd{border-bottom:0}
+</style></head><body>
+<div class="ban">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<header class="hd"><svg viewBox="0 0 52 60" aria-hidden="true"><g stroke="#22252b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M22 36q1 12-4 21h17q-5-9-4-21z" fill="#c98f5a"/><path d="M14 39Q3 38 4 28Q-1 19 8 15Q10 4 21 6Q30-1 36 8Q47 8 46 19Q53 28 44 34Q40 42 31 38Q22 43 14 39z" fill="#c3df8f"/><path d="M38 31l5-5M34 34l9-9M31 36l6-6" stroke-width="1.5"/></g><circle cx="20" cy="21" r="2.4"/><circle cx="31" cy="21" r="2.4"/><path d="M20 28q5 5 11 0" fill="none" stroke="#22252b" stroke-width="2" stroke-linecap="round"/></svg>
+<div><h1>Судалбарын туслах</h1><p>Дүрслэх урлаг 8. Бэлэн хариулттай автомат туслах.</p></div></header>
+<nav class="tp"><a href="./">Бүх сэдэв</a><a href="ongo.html">Өнгө</a><a href="sudalbar.html" aria-current=page>Судалбар</a></nav>
+<main id="log" aria-live="polite"><div class="in" id="in"></div></main>
+<form id="fm"><div><input id="q" autocomplete="off" maxlength="160" aria-label="Асуултаа бичнэ үү" placeholder="Асуултаа бичээрэй"><button class="go">Асуух</button></div></form>
+<p class="cp">© 2027 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
+<div class="wm" aria-hidden="true">Д.Гэсэртуяа</div>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),R='#d2352b',B='#1c62c4',K='#22252b',G='#8a9099';
+// ---------- зураг
+const ln=(x,y,X,Y,c=K,w=2.4,d='')=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" ${d?`stroke-dasharray="${d}"`:''}/>`;
+const tx=(x,y,s,c=K,e='middle')=>`<text x="${x}" y="${y}" text-anchor="${e}" style="fill:${c}">${s}</text>`;
+const pa=(d,f='none',c=K,w=2,o=1)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" opacity="${o}"/>`;
+const svg=(w,t,b,l)=>`<svg class="f" viewBox="0 0 ${w} ${t}" role="img" aria-label="${l}">${b}</svg>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rng=s=>()=>((s=Math.imul(s^s>>>15,1|s)+0x6D2B79F5|0,((s^s>>>14)>>>0)/4294967296));
+const CL=[[215,84,60,37],[150,112,46,33],[280,114,48,34],[128,156,35,26],[303,158,33,25],[215,122,52,34],[178,160,46,31],[254,162,48,31]];
+const f1=v=>v.toFixed(1);
+// навчтай хэсгийн захын шугам
+function blob([x,y,a,b],q){const n=Math.round((a+b)/7.5);let d='';for(let i=0;i<=n;i++){const t=i/n*6.283,k=i==n?1:.95+q()*.1;const X=x+a*k*Math.cos(t),Y=y+b*k*Math.sin(t);if(!i){d=`M${f1(x+a)} ${f1(y)}`;continue}const tm=(i-.5)/n*6.283,m=1.16;d+=`Q${f1(x+a*m*Math.cos(tm))} ${f1(y+b*m*Math.sin(tm))} ${i==n?f1(x+a)+' '+f1(y):f1(X)+' '+f1(Y)}`}return d+'z'}
+const TR='M197 297Q205 262 203 232Q202 205 196 178L234 178Q229 205 230 232Q230 264 240 297Q218 290 197 297z';
+const BR=['M206 222Q186 196 158 176','M228 218Q246 194 276 172','M216 214Q214 180 216 140','M222 200Q236 176 250 150'];
+// st: 1 хязгаар, 2 ерөнхий хэлбэр, 3 навчтай хэсэг, 4 сүүдэр, 5 унасан сүүдэр. col: өнгөний давхарга 1..4
+function tree({st=5,lx=-.6,col=0,sd=7}={}){const q=rng(sd),ly=-.62,lz=.5,m=Math.hypot(lx,ly,lz),L=[lx/m,ly/m,lz/m];let b='';
+if(st>=5&&(!col||col>3)){const cx=215-lx*95,w=96;let d='';for(let i=0;i<110;i++){const t=q()*2-1,x=cx+t*w,y=299+(q()*2-1)*11*Math.sqrt(1-t*t),n=8+q()*17;d+=`M${f1(x-n)} ${f1(y)}h${f1(2*n)}`}b+=pa(d,'none',col?'#5a5fb0':K,col?2:1.25,col?.55:.6)}
+else b+=ln(70,299,360,299,G,1);
+if(st==1)return b+pa('M93 47H338V195H93z','none',G,1.3)+ln(215,40,215,300,G,1.2,'4 5')+ln(93,195,338,195,G,1.2);
+if(st==2)return b+pa('M93 47H338V195H93z','none','#c9ccd2',1)+pa('M215 47Q282 42 312 92Q352 128 326 172Q280 204 215 194Q150 204 104 176Q78 130 118 92Q150 44 215 47z','none',G,1.8)+pa('M213 51Q286 50 308 96Q346 134 320 168Q276 198 217 190Q154 200 108 172Q84 134 122 96Q152 50 213 51z','none',G,1)+pa(TR,'none',G,1.8);
+b+=BR.map(d=>pa(d,'none',col?'#8a5a34':K,st>3?5:2.4)).join('');
+b+=pa(TR,col?'#e2b98c':'#fff',col?'#7a4d2a':K,1.9);
+if(st>3){let d='',e='';for(let i=0;i<120;i++){const t=q(),y=195+q()*92,x=203+t*27,s=(t-.5)*2*Math.sign(-lx||1);if(s<-.35&&q()>.18)continue;if(s<.3&&q()>.5)continue;const n=10+q()*20;const p=`M${f1(x)} ${f1(y)}q${f1(q()*4-2)} ${f1(n/2)} 0 ${f1(Math.min(n,292-y))}`;s>.3?e+=p:d+=p}if(!col||col>1)b+=pa(d,'none',col?'#a06a3c':K,1,.6)+pa(e,'none',col?'#6b3f22':K,1.3,.8)}
+for(const c of CL){const B=blob(c,q);b+=pa(B,col?'#fbe98a':'#fff',col?'#b07a1e':K,st>3?1.3:1.9,1);if(st<4)continue;
+ const P=['','',''];const N=Math.round(c[2]*c[3]/5.2);
+ for(let i=0;i<N;i++){const an=q()*6.283,rr=Math.sqrt(q())*.97,ux=rr*Math.cos(an),uy=rr*Math.sin(an),X=c[0]+ux*c[2],Y=c[1]+uy*c[3];
+  let gx=(X-215)/125,gy=(Y-121)/78;const g2=Math.min(1,gx*gx+gy*gy),z=Math.sqrt(Math.max(0,1-rr*rr)),gz=Math.sqrt(1-g2);
+  let v=.55*(ux*L[0]+uy*L[1]+z*L[2])+.45*(gx*L[0]+gy*L[1]+gz*L[2]);
+  if(gy>.66&&uy>.5)v=Math.max(v,uy>.72?.5:.3); // ойсон гэрэл
+  const k=v>.66?-1:v>.34?0:v>.06?1:2;if(k<0||(k==0&&q()>.42)||(k==1&&q()>.85))continue;
+  const n=4+q()*4,A=Math.atan2(uy,ux)+1.571+(k==2&&q()>.6?.9:0),dx=Math.cos(A)*n,dy=Math.sin(A)*n*.8;
+  P[k]+=`M${f1(X-dx)} ${f1(Y-dy)}q${f1(dx+ux*3.4)} ${f1(dy+uy*3.4)} ${f1(2*dx)} ${f1(2*dy)}`;if(k==2)P[1]+=`M${f1(X-dy)} ${f1(Y-dx*.5)}l${f1(2*dy)} ${f1(dx)}`}
+ if(col){if(col>1)b+=pa(P[0],'none','#f09a2c',2.2,.75)+pa(P[1]+P[2],'none','#ee8f26',2.4,.75);if(col>2)b+=pa(P[1]+P[2],'none','#5e9142',2,.8);if(col>3)b+=pa(P[2],'none','#2c55a8',2,.8)}
+ else b+=pa(P[0],'none',K,1,.5)+pa(P[1],'none',K,1.25,.72)+pa(P[2],'none',K,1.7,.9)}
+return b}
+const sun=lx=>{const x=215+lx*290,y=30;let r='';for(let i=0;i<8;i++){const t=i*.785;r+=ln(x+17*Math.cos(t),y+17*Math.sin(t),x+24*Math.cos(t),y+24*Math.sin(t),'#e8a317',2.4)}return`<circle cx="${x}" cy="${y}" r="12" fill="#ffd84d" stroke="#e8a317" stroke-width="2"/>`+r};
+const el0=(x,y,a,b,t=0)=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" transform="rotate(${t} ${x} ${y})" fill="none" stroke="${R}" stroke-width="3" stroke-dasharray="7 5"/>`;
+const ZN={gyal:['1. Гэрлийн гялаан','Гэрэл хамгийн хүчтэй тусах хэсэг. Цаасаа цагаанаар нь үлдээнэ.',el0(180,72,26,17,-20)],
+hagas:['2. Гэрэл ба хагас сүүдэр','Гэрлээс сүүдэр рүү зөөлөн шилжинэ. Сийрэг зурааслана.',el0(212,124,36,26,-20)],
+oor:['3. Өөрийн сүүдэр','Гэрэл хүрэхгүй тал. Хамгийн нягт зурааслана.',el0(300,138,34,40,-10)],
+oi:['4. Ойсон гэрэл','Газраас ойсон сул гэгээ. Сүүдрийн доод захаар үл мэдэг цайруулна.',el0(262,188,44,9)],
+un:['5. Унасан сүүдэр','Модны газар дээр буулгасан сүүдэр. Гэрлийн эсрэг тал руу тусна.',el0(275,300,104,17)]};
+// мөчир
+function twig(x,y,a,n,w,live,q){if(!n)return'';const l=live?n*(9+q()*5):n*12,X=x+l*Math.cos(a),Y=y+l*Math.sin(a),c=live?(q()-.5)*12:0;let d=pa(`M${f1(x)} ${f1(y)}Q${f1((x+X)/2+c)} ${f1((y+Y)/2+c*.4)} ${f1(X)} ${f1(Y)}`,'none',K,w);const s=live?[-.3-q()*.45,.25+q()*.5]:[-.6,.6];for(const t of s)d+=twig(X,Y,a+t,n-1,live?w*.62:w,live,q);return d}
+const sw=(x,d,n,u)=>`<g transform="translate(${x} 0)"><rect x="4" y="6" width="94" height="86" fill="#fff" stroke="${G}" stroke-width="1"/>${pa(d,'none',K,1.5)}${tx(51,114,n)}${tx(51,134,u,G)}</g>`;
+const F={
+full:()=>svg(430,322,sun(-.6)+tree(),'Харандаагаар зурсан модны судалбар, гэрэл зүүн дээрээс тусна'),
+diff:()=>{const q=rng(5);return svg(430,210,`<g transform="translate(-22 0) scale(.58)">${pa('M214 48Q300 40 318 110Q350 170 250 186Q190 206 130 182Q74 160 118 96Q150 46 220 52','none',K,3)}${pa('M130 110Q190 90 240 118M180 160Q240 140 300 160','none',K,2.4)}${pa('M200 296Q208 240 204 186M236 296Q228 240 232 186M206 220Q180 196 160 176','none',K,3)}</g><g transform="translate(196 0) scale(.58)">${tree()}</g>${tx(103,202,'таталбар')}${tx(322,202,'судалбар')}`,'Таталбар ба судалбарын ялгаа')},
+measure:()=>svg(430,322,tree({st:3})+ln(66,199,66,297,R,5)+tx(54,253,'1',R,'end')+ln(66,50,66,148,B,5)+tx(54,104,'1',B,'end')+ln(66,152,66,195,B,5)+tx(54,180,'½',B,'end')+`<g transform="translate(384 0)"><path d="M-9 150V288H9V150z" fill="#ffd84d" stroke="${K}" stroke-width="2"/><path d="M-9 150L0 124L9 150z" fill="#f3dcc0" stroke="${K}" stroke-width="2"/><path d="M-3.500 134L0 124L3.500 134z" fill="${K}"/>${ln(-16,124,16,124,R,2.4)}${ln(-16,222,16,222,R,2.4)}</g>`+tx(384,314,'эрхий хуруу'),'Их биеийн өндрөөр навчтай хэсгийг хэмжих'),
+branch:()=>{const q=rng(23);return svg(430,210,twig(105,182,-1.571,5,4.5,0,q)+twig(318,182,-1.62,5,9,1,rng(11))+tx(105,204,'хатуу')+tx(318,204,'амьд'),'Хатуу ба амьд мөчир')},
+hatch:()=>{const q=rng(3);let a='',b='',c='',d='';for(let i=0;i<11;i++){const x=12+i*8;a+=`M${x} 12q${f1(q()*8-4)} 18 0 36t${f1(q()*4-2)} 38`}for(let i=0;i<46;i++){const x=12+(i%8)*10.500+(i/8|0)%2*5,y=18+(i/8|0)*12;b+=`M${f1(x-3)} ${f1(y+4)}q4 -9 9 -2`}for(let i=-7;i<11;i++){const x=i*8+10;const y0=Math.max(0,(8-x)),x0=Math.max(8,x),x1=Math.min(94,x+80);c+=`M${x0} ${f1(10+x0-x)}L${x1} ${f1(10+x1-x)}M${102-x0} ${f1(10+x0-x)}L${102-x1} ${f1(10+x1-x)}`}for(let i=0;i<11;i++){const o=q()*14;d+=`M${f1(10+o)} ${14+i*7}H${f1(92-q()*14)}`}
+return svg(430,140,sw(4,a,'урт','холтос')+sw(111,b,'нуман','навч')+sw(218,c,'огтлолцсон','гүн сүүдэр')+sw(325,d,'хэвтээ','унасан'),'Дөрвөн төрлийн зурааслалт')},
+pal:()=>{const s=(x,y,c,n)=>`<rect x="${x}" y="${y}" width="94" height="40" rx="6" fill="${c}"/>`+tx(x+47,y+59,n);return svg(430,186,tx(6,16,'гэрэлд: дулаан',R,'start')+s(4,24,'#f9d83c','шар')+s(111,24,'#f39a2b','улбар шар')+s(218,24,'#d9382c','улаан')+s(325,24,'#8d5a35','хүрэн')+tx(6,110,'сүүдэрт: хүйтэн',B,'start')+s(4,118,'#79bfe6','цэнхэр')+s(111,118,'#2758b8','хөх')+s(218,118,'#7b4aa8','нил ягаан')+s(325,118,'#168e91','хөх ногоон'),'Дулаан ба хүйтэн өнгө')}};
+const ST=[
+['Ажигла','Зурахаа түр азнаад <b>5 минут</b> хар. Өндөр нь их үү, өргөн нь үү? Их бие хаана анх салаалж байна? Гэрэл аль талаас тусаж байна?',()=>sun(-.6)+ln(70,299,360,299,G,1)],
+['Хязгаарыг тавь','Их биеийн өндрөөр навчтай хэсгийг хэмж. Цаасан дээрээ <b>дөрвөн талын хязгаарыг</b> HB харандаагаар бүдэг тэмдэглэ.',()=>tree({st:1})],
+['Ерөнхий хэлбэрийг зур','Навч бүрийг зурах гэж яарахгүй. Том хэсгүүдийг нь <b>бүдэг</b> зур. Үүнийг байгуулалт гэнэ.',()=>tree({st:2})],
+['Навчтай хэсэг, мөчрүүд','2B харандаагаар навчтай хэсгүүдийг ялга. Урд талын хэсэг ардахаа халхална. Мөчир салаалах бүрдээ нарийсна.',()=>tree({st:3})],
+['Гэрэл, сүүдэр','Нүдээ онийлгоод цайвар, бараан толбыг ол. Сүүдэр талыг 2B, 4B-ээр зурааслана. Гялааныг цагаанаар нь үлдээ.',()=>sun(-.6)+tree({st:4})],
+['Унасан сүүдэр, тэмдэглэл','Гэрлийн эсрэг талд хэвтээ зураасаар унасан сүүдрийг нэм. Доор нь модны нэр, хаана, хэдэн цагт зурснаа бич.',()=>sun(-.6)+tree()]];
+const CS=[
+['Цайвар шар','Навчтай хэсгийг бүхэлд нь зөөлөн буд. Хамгийн гэрэлтэй газрыг цагаанаар нь үлдээ.',()=>tree({col:1})],
+['Улбар шар','Гэрлээс холдох тусам нэм. Их биеийг хүрнээр зур.',()=>tree({col:2})],
+['Ногоовтор','Сүүдэр талыг, навчтай хэсгүүдийн завсрыг зөөлөн буд.',()=>tree({col:3})],
+['Хөх','Хамгийн гүн сүүдэр, унасан сүүдэрт зөөлөн нэм. Усан будаг бол өмнөх өнгөө хатаагаад дараагийнхыг нь тавь.',()=>tree({col:4})]];
+const PR=[['Алдаагаа олох','Энэ бол миний зурсан модны судалбар. Гэрэл зүүн дээрээс тусаж байгаа. Сүүдэр дутуу гурван газрыг хэл. Зураг бүү зур.'],['Өнгө сонгох','Энэ модонд намрын хоёр өөр өнгийн хослол санал болго. Яагаад тохирохыг нэг өгүүлбэрээр бич.'],['Хувилбар харах','Модны судалбар, гэрэл сүүдрийн 5 бүсийг тодруулж, өнгө санал болго. Мөчрүүд, навчтай хэсгийг хэвээр үлдээ. Уул, байшин, тэнгэр бүү нэм.']];
+const QZ=[['Судалбарыг юунаас эхлэх вэ?',['Сүүдэр','Ерөнхий хэлбэр, харьцаа','Навч'],1,'Эхлээд том хэсэг, харьцаагаа олно. Навч, сүүдэр дараа нь.'],['Мод газар дээр буулгасан сүүдрийг юу гэх вэ?',['Хагас сүүдэр','Өөрийн сүүдэр','Унасан сүүдэр'],2,'Өөрийн сүүдэр нь модон дээрээ, унасан сүүдэр нь газарт байна.'],['Мөчир салаалах бүрдээ яадаг вэ?',['Нарийсна','Бүдүүрнэ','Өөрчлөгдөхгүй'],0,'Мөчир их биеэсээ хэзээ ч бүдүүн байдаггүй.'],['ХОУ-г хэзээ ашиглах вэ?',['Эхэнд нь','Өөрөө зурсны дараа','Зурахын оронд'],1,'Эхлээд өөрөө ажиглаж зурна. Дараа нь санал асууна.'],['Аль нь тодорхой хүсэлт вэ?',['«Гоё болго»','«Сүүдрийн алдааг минь хэл»'],1,'Юуг хүсэж байгаа нь тодорхой, засварыг нь чи өөрөө хийнэ.']];
+// ---------- мэдлэг
+const A={
+what:['Судалбар зураг гэж юу вэ?','<p>Зурах зүйлээ <b>ойлгохын тулд</b> удаан ажиглаж зурсан зураг. Бүтэц, гэрэл, гадаргууг нь судална.</p><p><b>Таталбар</b> бол хурдан, цөөн зураасаар ерөнхий төрхийг барьсан зураг.</p><p>Таталбар «Юу байна?», судалбар «Яагаад ийм байна?» гэж асуудаг.</p>','diff',['look','steps','prep']],
+look:['Юуг ажиглаж судлах вэ?','<ol><li><b>Харьцаа</b>: аль нь өндөр, аль нь өргөн вэ?</li><li><b>Бүтэц</b>: юу юунаас ургаж байна?</li><li><b>Гэрэл, сүүдэр</b>: гэрэл хаанаас тусаж байна?</li><li><b>Гадаргуу</b>: барзгар уу, зөөлөн үү?</li><li><b>Өнгө</b>: сүүдэрт яаж өөрчлөгдөв?</li></ol>',null,['steps','measure','zones']],
+prep:['Юу бэлдэх вэ?','<ul><li>Зургийн дэвтэр, HB ба 2B харандаа, баллуур</li><li>Дэвсэх хатуу хавтан</li><li>Өнгөөр зурах бол өнгийн харандаа. Усан будгаар зурах бол <b>усаа</b> бүү март.</li></ul><p>Гадаа суух тул дулаан хувцаслаарай. Хүйтэн өдөр цонхоор харагдах модыг зурж болно.</p>',null,['steps','look']],
+steps:['Судалбарыг яаж зурах вэ?','STEP',null,['measure','branch','zones']],
+measure:['Харьцааг харандаагаар яаж хэмжих вэ?','<ol><li>Гараа шулуун сунгаж, харандаагаа босоо барь.</li><li>Нэг нүдээ аниад, <span class="r">их биеийн өндрийг</span> эрхий хуруугаараа тэмдэглэ.</li><li>Тэр хэмжээгээрээ <span class="b">навчтай хэсгийг</span> хэмж.</li><li>Хэд дахин өндөр байгааг цаасан дээрээ хадгал.</li></ol><p>Зураг дээрх модны навчтай хэсэг их биеэсээ нэг хагас дахин өндөр.</p>','measure',['steps','branch']],
+branch:['Мөчрийг яаж амьд зурах вэ?','<ul><li>Мөчир салаалах бүрдээ <b>нарийсна</b>.</li><li>Салаалах өнцөг нь <b>өөр өөр</b>, хоёр тал нь ижил биш.</li><li>Мөчир хэзээ ч их биеэсээ бүдүүн байхгүй.</li><li>Навчны завсраар мөчир харагдуул.</li></ul>','branch',['hatch','mist']],
+zones:['Гэрэл, сүүдрийн таван бүс юу вэ?','ZONE',null,['sun','hatch','color']],
+sun:['Гэрэл хөдөлбөл сүүдэр яах вэ?','SUN',null,['zones','hatch']],
+hatch:['Зурааслалтыг яаж хийх вэ?','<p>Зураасаа <b>хэлбэрийг нь дагуулж</b> тат. Гадаргуу бүр өөрийн зураастай:</p><ul><li><b>Урт, долгиотой</b>: их биеийн холтос</li><li><b>Богино, нуман</b>: навчтай хэсэг</li><li><b>Огтлолцсон</b>: хамгийн гүн сүүдэр</li><li><b>Хэвтээ</b>: унасан сүүдэр</li></ul>','hatch',['zones','steps']],
+color:['Өнгөөр яаж давхарлах вэ?','COL',null,['black','zones']],
+black:['Сүүдрийг хараар будаж болох уу?','<p>Дан хар өнгө сүүдрийг <b>амьгүй</b> болгоно. Ойролцоо бараан өнгөөр давхарлаад, дараа нь хөхөөр зөөлөн буд.</p><p>Гэрэлтэй тал нь дулаан, сүүдэр тал нь ихэвчлэн хүйтэн өнгөтэй харагдана.</p>','pal',['color','sun']],
+ai:['ХОУ-аас яаж санал асуух вэ?','<p>Эхлээд <b>өөрөө зур</b>, дараа нь асуу. Сайн хүсэлт дөрвөн хэсэгтэй:</p><ol><li>Юу өгч байна?</li><li>Юу хүсэж байна?</li><li>Юуг өөрчлөхгүй вэ?</li><li>Хариуг яаж өгөх вэ?</li></ol><p>«Миний модыг гоё болго» гэвэл юуг гоё гэхийг ХОУ өөрөө шийднэ. ХОУ зөвлөнө, <b>чи шийднэ</b>.</p>',null,['prompt','safe','note']],
+prompt:['Бэлэн хүсэлт үзье','PROMPT',null,['ai','safe']],
+safe:['ХОУ ашиглахад юуг анхаарах вэ?','<ul><li>Нэр, царай, сургуулиа <b>оруулахгүй</b>.</li><li>Санал бүрийг <b>жинхэнэ модтойгоо</b> тулга.</li><li>Мөчрийг чинь өөрчилсөн бол «Миний зурснаар үлдээ» гэж дахин бич.</li><li>Хашаанд байхгүй уул, байшин нэмсэн бол хас.</li><li>Зургийг нь хуулахгүй, саналыг нь авч өөрөө зас.</li></ul>',null,['prompt','note']],
+note:['Тэмдэглэлээ юу гэж бичих вэ?','<p>Дэвтэртээ эдгээрт хариул:</p><ol><li>Надад ямар асуудал тулгарсан бэ?</li><li>Анхны зураг минь ямар байсан бэ?</li><li>ХОУ-д ямар хүсэлт бичсэн бэ?</li><li>ХОУ юу санал болгосон бэ?</li><li>Алийг нь сонгосон бэ? Яагаад?</li><li>Би өөрөө юуг өөрчилж, сайжруулсан бэ?</li></ol>',null,['check','ai']],
+mist:['Модоо бөөрөнхий, хатуу зурчихаад байна','<p>Санаанаасаа зурвал ихэвчлэн ингэж болдог. Модоо дахин хараад эдгээрийг шалга:</p><ul><li>Их бие нь үнэхээр шулуун уу? Ихэнх нь муруй.</li><li>Навчтай хэсэг нь нэг бөмбөлөг үү, хэд хэдэн хэсэг үү?</li><li>Мөчрүүд чинь ижил бүдүүн болчихсон уу?</li><li>Хоёр тал нь яг ижил болчихсон уу?</li></ul>','branch',['steps','measure']],
+task:['Даалгавар юу вэ?','<ol><li>Гэрийнхээ ойролцоох нэг модыг сонго.</li><li><b>5 минут</b> ажигла.</li><li>Дэвтэртээ <b>15–20 минут</b> зур.</li><li>Доор нь модны нэр, хаана, хэдэн цагт зурснаа бич.</li></ol><p>Дараа нь бод: өөр цагт зурвал сүүдэр нь хаашаа шилжих бол?</p>',null,['steps','check','season']],
+season:['Навчгүй модыг зурж болох уу?','<p>Болно. Өвөл навч унасан тул <b>мөчрүүдийн салаалалт</b> ил харагдана, бүтцийг нь судлахад тохиромжтой.</p><p>Нэг модоо улирал бүр зураад, жилийн дараа дөрвөн зургаа харьцуулаарай.</p>','branch',['branch','task']],
+check:['Зургаа яаж шалгах вэ?','<ul><li>Эхлээд өөрөө зурсан уу?</li><li>Навчтай хэсэг, их биеийн харьцааг хэмжсэн үү?</li><li>Таван бүс бүгд байна уу?</li><li>Мөчрүүд салаалах бүрдээ нарийссан уу?</li><li>Унасан сүүдэр гэрлийн эсрэг талд байна уу?</li><li>Эцсийн сонголтыг өөрөө хийсэн үү?</li></ul>','full',['quiz','note']],
+quiz:['Богино сорил хийе','QUIZ',null,['check','task']],
+hi:['','<p>Сайн уу! Доороос сонгох юм уу асуултаа бичээрэй.</p>',null,['steps','zones','hatch','color']],
+thx:['','<p>Зүгээр ээ. Зурсан зургаа найздаа, багшдаа үзүүлээрэй.</p>',null,['check','quiz']]};
+const KW=[
+['measure','харьцаа 6,хэмжи 6,хэмжээ 5,өндөр 4,пропорц 5,хэд дахин 4'],['branch','мөчир 7,мөчр 7,салаа 5,иш 2'],
+['sun','нар хөдөл 7,гэрэл хөдөл 7,нар 4,хаашаа шилж 6,сүүдэр хаашаа 7,аль тийш 6'],
+['zones','таван бүс 8,5 бүс 8,бүс 5,гэрэл 4,сүүдэр 4,гялаан 7,ойсон 7,унасан 5,хагас 5,гэрэл сүүдэр 4'],
+['hatch','зурааслалт 7,зурааслах 7,штрих 7,холтос 5,гадаргуу 4,текстур 4'],
+['black','хараар 8,хар өнгө 8,хар будаг 8'],['color','өнгө 6,өнгөөр 2,будах 5,будна 5,давхарла 6,усан будаг 5,өнгийн харандаа 5'],
+['prompt','промпт 8,бэлэн хүсэлт 9'],['ai','хоу 6,хиймэл оюун 7,аи 6,чатгпт 7,жэмини 6,санал асуух 5'],['safe','анхаарах 6,хуулж болох 5,царай 5'],
+['note','тэмдэглэл 7,юу гэж бичих 6'],['prep','бэлдэх 7,хэрэгтэй 4,ямар харандаа 7,харандаа 3,авчрах 5'],['look','ажигла 6,юуг судлах 8,судлах 4'],
+['mist','бөөрөнхий 7,хатуу 4,болохгүй байна 5,гоё болохгүй 7,алдаа 5,муухай 6'],['season','навчгүй 8,өвөл 6,намар 5,хавар 5,улирал 6'],
+['task','даалгавар 7,гэртээ 4,хэдэн минут 5'],['check','шалга 6,зөв үү 5,үнэлгээ 5'],['quiz','сорил 7,тест 6,тоглоом 5'],
+['what','гэж юу 5,таталбар 7,ялгаа 4,судалбар гэж 4,юу вэ 1,яагаад зурдаг 4'],
+['steps','яаж 2,хэрхэн 2,зурах 2,зура 2,алхам 6,дараалал 6,эхлэ 5,мод 2,навч 3,гацчих 4,ойлгохгүй 3,судалбар 1,байгуулалт 6'],
+['hi','сайн уу 7,сайн байна 7,сну 6'],['thx','баярла 7,ойлголоо 6']].map(([k,s])=>[k,s.split(',').map(t=>{const i=t.lastIndexOf(' ');return[nm(t.slice(0,i)),+t.slice(i+1)]})]);
+function nm(s){s=s.toLowerCase();
+if(/[a-z]{3}/.test(s))s=s.replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/ya/g,'я').replace(/yu/g,'ю').replace(/yo/g,'ё').replace(/[a-z]/g,c=>({a:'а',b:'б',c:'ц',d:'д',e:'э',f:'ф',g:'г',h:'х',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'х',y:'ы',z:'з'}[c]));
+return s.replace(/₁/g,'1').replace(/₂/g,'2').replace(/₃/g,'3').replace(/[өоу]/g,'ү').replace(/е/g,'э').replace(/[ыій]/g,'и').replace(/[^а-яёү0-9 ]/g,' ').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim()}
+// нэг үсгийн алдааг өршөөнө
+const near=(w,k)=>{if(w.startsWith(k))return 1;if(k.length<5)return 0;const p=w.slice(0,k.length+1);for(const t of[p,p.slice(0,-1),p.slice(0,-2)]){let i=0,j=0,e=0;while(i<t.length&&j<k.length){if(t[i]==k[j]){i++;j++;continue}if(++e>1)break;if(t[i+1]==k[j+1]&&t.length==k.length){i++;j++}else if(t.length>k.length)i++;else if(t.length<k.length)j++;else{i++;j++}}if(e+t.length-i+k.length-j<2)return .8}return 0};
+function find(q){const s=nm(q),w=s.split(' ');const r=KW.map(([k,l])=>[k,l.reduce((n,[t,v])=>n+(t.includes(' ')?(s.includes(t)?v:0):v*Math.max(0,...w.map(x=>near(x,t)))),0)]).sort((x,y)=>y[1]-x[1]);return r}
+const inn=$('#in'),hist=[];
+const el=(c,m)=>{const d=document.createElement('div');d.className=c;d.innerHTML=m;inn.append(d);return d};
+const chips=l=>`<div class="chips">${l.map(k=>`<button type="button" data-k="${k}">${A[k][0]}</button>`).join('')}</div>`;
+const down=d=>$('#log').scrollTo({top:d.offsetTop-10,behavior:still?'auto':'smooth'});
+const nxt=(d,n)=>d.insertAdjacentHTML('beforeend','<p style="margin:14px 0 0"><b>Дараа нь:</b></p>'+chips(n));
+const sub=d=>{const b=document.createElement('div');d.append(b);return b};
+const stepper=(S,t,end)=>(d,next)=>{let i=0;const b=sub(d),dr=()=>{const s=S[i];b.innerHTML=`<h2>${i+1}. ${s[0]}</h2><p class="cap">${s[1]}</p>${svg(430,322,s[2](),s[0])}<div class="nav"><button type="button" class="go" ${i?'':'disabled'}>Өмнөх</button><span>${i+1} / ${S.length}</span><button type="button" class="go">${i<S.length-1?'Дараах':t}</button></div>`;const[p,n]=b.querySelectorAll('.go');p.onclick=()=>{i--;dr()};n.onclick=()=>{if(i<S.length-1){i++;dr()}else show(end,A[end][0])}};dr();nxt(d,next)};
+const UI={STEP:stepper(ST,'Шалгах','check'),COL:stepper(CS,'Шалгах','check'),
+ZONE(d,next){let k='gyal';const b=sub(d),base=sun(-.6)+tree(),dr=()=>{b.innerHTML=`<h2>Гэрэл, сүүдрийн таван бүс</h2><p>Нүдээ онийлгоход цайвар, бараан толбо үлдэнэ. Бүсийн нэрийг дараарай.</p>${svg(430,322,base+ZN[k][2],'Таван бүс')}<p class="say"><b class="r">${ZN[k][0]}.</b> ${ZN[k][1]}</p><div class="chips">${Object.keys(ZN).map(e=>`<button type="button" data-z="${e}" class="${e==k?'on':''}">${ZN[e][0]}</button>`).join('')}</div>`;b.querySelectorAll('[data-z]').forEach(x=>x.onclick=()=>{k=x.dataset.z;dr()})};dr();nxt(d,next)},
+SUN(d,next){const b=sub(d);b.innerHTML='<h2>Нарыг хөдөлгөж үз</h2><p>Гулсуурыг чирээд өөрийн сүүдэр, унасан сүүдэр хоёрыг ажигла.</p><svg class="f" viewBox="0 0 430 322" role="img" aria-label="Нар хөдлөхөд сүүдэр өөрчлөгдөнө"></svg><input type="range" min="-60" max="60" value="-60" aria-label="Нарны байрлал"><p class="say"></p>';const v=$('svg',b),i=$('input',b),p=$('.say',b),dr=()=>{const l=i.value/100;v.innerHTML=sun(l)+tree({lx:l});p.innerHTML=l<-.15?'Нар <b>зүүн</b> талд. Сүүдэр тал нь баруун талдаа, унасан сүүдэр <b>баруун</b> тийш.':l>.15?'Нар <b>баруун</b> талд. Сүүдэр тал нь зүүн талдаа, унасан сүүдэр <b>зүүн</b> тийш.':'Нар <b>дээр</b> байна. Унасан сүүдэр модныхоо доор хуралдана.'};i.oninput=dr;dr();nxt(d,next)},
+PROMPT(d,next){const b=sub(d);b.innerHTML='<h2>Бэлэн хүсэлт</h2><p>Зургийнхаа фотог хавсаргаад бич. Үгийг нь өөрийнхөөрөө засаарай.</p>'+PR.map(([t,x],i)=>`<div class="pr"><p><b>${t}</b></p><p>${x}</p><button type="button" class="go" data-c="${i}">Хуулах</button></div>`).join('');b.querySelectorAll('[data-c]').forEach(x=>x.onclick=async()=>{try{await navigator.clipboard.writeText(PR[x.dataset.c][1]);x.textContent='Хууллаа'}catch{x.textContent='Гараар бичээрэй'}});nxt(d,next)},
+QUIZ(d,next){let i=0,n=0;const b=sub(d),dr=()=>{if(i==QZ.length){b.innerHTML=`<h2>${n} / ${QZ.length} зөв</h2><p>${n==QZ.length?'Бүгд зөв. Одоо модоо зурж үзээрэй.':'Алдсан хэсгээ доорх асуултуудаас дахин үзээрэй.'}</p><button type="button" class="go">Дахин хийх</button>`;$('.go',b).onclick=()=>{i=n=0;dr()};return}
+const z=QZ[i];b.innerHTML=`<h2>${i+1}. ${z[0]}</h2><div class="chips">${z[1].map(o=>`<button type="button">${o}</button>`).join('')}</div><div class="ans"></div>`;const bs=b.querySelectorAll('.chips button');bs.forEach((x,j)=>x.onclick=()=>{const ok=j==z[2];n+=ok;bs.forEach(y=>y.disabled=true);bs[z[2]].classList.add('on');$('.ans',b).innerHTML=`<p style="margin-top:10px"><b class="${ok?'b':'r'}">${ok?'Зөв.':'Буруу.'}</b> ${z[3]}</p><button type="button" class="go">Дараах</button>`;$('.go',b).onclick=()=>{i++;dr()}})};dr();nxt(d,next)}};
+function show(k,said,quiet){if(said!=null){const m=el('me','');m.textContent=said}
+const d=el('bot',''),x=A[k];if(UI[x[1]])UI[x[1]](d,x[3]);else d.innerHTML=(x[0]?`<h2>${x[0]}</h2>`:'')+x[1]+(x[2]?F[x[2]]():'')+chips(x[3]);
+if(!quiet){hist.push([k,said]);requestAnimationFrame(()=>down(d.previousElementSibling||d))}}
+const OUT=/призм|дэталь|дэлгэс|күнүс/;
+function ask(q){const r=find(q);if(!OUT.test(nm(q))&&r[0][1]>=2)return show(r[0][0],q);const m=el('me','');m.textContent=q;el('bot','<p>Энэ асуултын хариулт надад алга. Багшаасаа асуугаарай. Би судалбар зургийн тухай мэднэ, доорх асуултуудаас үзээрэй.</p>'+chips(['steps','zones','hatch','color','ai']));requestAnimationFrame(()=>down(m))}
+inn.onclick=e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k,A[b.dataset.k][0])};
+$('#fm').onsubmit=e=>{e.preventDefault();const q=$('#q'),v=q.value.trim();if(v){q.value='';ask(v)}};
+for(const t of['contextmenu','copy','cut','dragstart'])addEventListener(t,e=>{if(e.target.id!='q')e.preventDefault()});
+el('bot',`<p>Сайн уу! Би <b>модны судалбар</b> зурахад тусална. Эхлээд модоо 5 минут ажигласан уу?</p>${F.full()}<p>Юун дээр гацсан бэ?</p>`+chips(['what','steps','measure','branch','zones','sun','hatch','color','ai','task','check','quiz'])+'<p class="src" style="margin:12px 0 0">Эх сурвалж: «Мод. Нэг модыг удаан харсан өдөр», судалбар зургийн комик ном, Д.Гэсэртуяа, 2027.</p>');
+}</script><script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>

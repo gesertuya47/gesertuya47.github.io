@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="only light">
+<title>Өнгөний туслах · Дүрслэх урлаг</title><meta name="description" content="Өнгө, өнгийн дугуй. Өнгө холих самбар, дулаан ба хүйтэн, хоршил ба харшил"><meta property="og:title" content="Өнгөний туслах"><meta property="og:description" content="Өнгө, өнгийн дугуй. Өнгө холих самбар, дулаан ба хүйтэн, хоршил ба харшил">
+<link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Golos+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light;--ink:#22252b;--mute:#5d626c;--red:#d2352b;--blue:#1c62c4;--leaf:#ffc2b0;--line:#cfd3da}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.5 "Golos Text",system-ui,sans-serif;display:flex;flex-direction:column;height:100dvh;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ban{background:var(--leaf);font-size:13.5px;text-align:center;padding:5px 12px;font-weight:600}
+.hd{display:flex;gap:12px;align-items:center;padding:10px 16px;border-bottom:2px solid var(--ink);width:100%}
+.hd>div{max-width:760px}.hd h1{font:700 25px/1.1 "Balsamiq Sans",cursive;margin:0}.hd p{margin:2px 0 0;font-size:14px;color:var(--mute)}
+.hd svg{flex:none;width:52px;height:60px}
+#log{flex:1;overflow-y:auto;padding:16px 14px 8px;position:relative}
+.in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+.me{align-self:flex-end;background:var(--blue);color:#fff;border-radius:16px 16px 3px 16px;padding:9px 14px;max-width:85%;overflow-wrap:anywhere}
+.bot{align-self:stretch;border:1.8px solid var(--ink);border-radius:4px 18px 16px 20px;padding:13px 15px;background:#fff}
+.bot h2{font:700 20px/1.2 "Balsamiq Sans",cursive;margin:0 0 6px}.bot p{margin:0 0 8px}.bot ol,.bot ul{margin:0 0 8px;padding-left:22px}.bot li{margin-bottom:4px}
+.bot svg.f{display:block;width:100%;max-width:560px;height:auto;margin:6px auto}
+.r{color:var(--red);font-weight:600}.b{color:var(--blue);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button,.go{min-height:44px;border:1.6px solid var(--ink);background:#fff;border-radius:12px;padding:7px 13px;text-align:left;line-height:1.3}
+.chips button:hover,.go:hover{background:#fff0eb}.go{background:var(--leaf);font-weight:600}
+.go[disabled]{opacity:.4;cursor:default}.nav{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.cap{min-height:76px}
+input[type=range]{width:100%;height:44px;accent-color:var(--red)}
+form{border-top:2px solid var(--ink);padding:9px 14px 6px}
+form>div{max-width:760px;margin:auto;display:flex;gap:8px}
+#q{flex:1;min-height:46px;border:1.8px solid var(--ink);border-radius:12px;padding:0 13px;font-size:16.5px;-webkit-user-select:text;user-select:text;background:#fff}
+.cp{font-size:13px;color:var(--mute);text-align:center;margin:0;padding:0 10px 7px}
+.wm{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;font:700 min(13vw,90px) "Balsamiq Sans",cursive;color:#0000000b;transform:rotate(-24deg);z-index:5}
+svg text{font-family:"Golos Text",sans-serif;font-size:16px;fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.src{font-size:14px;color:var(--mute)}.on{background:var(--leaf)!important}.say{min-height:76px}.pr{border:1.6px dashed var(--ink);border-radius:10px;padding:10px 12px;margin-bottom:10px}.pr p{margin:0 0 8px}
+.tp{display:flex;gap:6px;padding:6px 14px;border-bottom:1px solid var(--line);overflow-x:auto}.tp a{flex:none;min-height:38px;display:flex;align-items:center;padding:0 14px;border-radius:10px;color:var(--ink);text-decoration:none;font-size:15px}.tp a[aria-current]{background:var(--leaf);font-weight:600}.hd{border-bottom:0}
+</style></head><body>
+<div class="ban">Дүрслэх урлаг, Зураг зүйн багш Д.Гэсэртуяа</div>
+<header class="hd"><svg viewBox="0 0 52 60" aria-hidden="true"><path d="M27 7C12 7 3 18 3 31s9 23 21 23c6 0 6-5 4-8-3-5 1-9 6-9h6c6 0 9-4 9-10C49 15 40 7 27 7z" fill="#ffc2b0" stroke="#22252b" stroke-width="2"/><circle cx="17" cy="17" r="4" fill="#e3272d"/><circle cx="29" cy="14" r="4" fill="#f8df28"/><circle cx="40" cy="21" r="4" fill="#2758b8"/><circle cx="10" cy="27" r="3.6" fill="#25964b"/><circle cx="18" cy="31" r="2.4"/><circle cx="28" cy="29" r="2.4"/><path d="M17 38q5 5 10 0" fill="none" stroke="#22252b" stroke-width="2" stroke-linecap="round"/></svg>
+<div><h1>Өнгөний туслах</h1><p>Дүрслэх урлаг 6–8. Бэлэн хариулттай автомат туслах.</p></div></header>
+<nav class="tp"><a href="./">Бүх сэдэв</a><a href="ongo.html" aria-current=page>Өнгө</a><a href="sudalbar.html">Судалбар</a></nav>
+<main id="log" aria-live="polite"><div class="in" id="in"></div></main>
+<form id="fm"><div><input id="q" autocomplete="off" maxlength="160" aria-label="Асуултаа бичнэ үү" placeholder="Асуултаа бичээрэй"><button class="go">Асуух</button></div></form>
+<p class="cp">© 2027 Д.Гэсэртуяа. Зөвшөөрөлгүй хуулах, ашиглахыг хориглоно</p>
+<div class="wm" aria-hidden="true">Д.Гэсэртуяа</div>
+<script>{
+const $=(s,e=document)=>e.querySelector(s),R='#d2352b',B='#1c62c4',K='#22252b',G='#8a9099';
+// ---------- зураг
+const ln=(x,y,X,Y,c=K,w=2.4)=>`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+const tx=(x,y,s,c=K,e='middle')=>`<text x="${x}" y="${y}" text-anchor="${e}" style="fill:${c}">${s}</text>`;
+const pa=(d,f='none',c='none',w=2)=>`<path d="${d}" fill="${f}" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const rc=(x,y,w,t,f,rr=4)=>`<rect x="${x}" y="${y}" width="${w}" height="${t}" rx="${rr}" fill="${f}"/>`;
+const svg=(w,t,b,l)=>`<svg class="f" viewBox="0 0 ${w} ${t}" role="img" aria-label="${l}">${b}</svg>`;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C=['#e3272d','#ed6026','#f48d20','#f8b82a','#f8df28','#a6bd38','#25964b','#168e91','#2758b8','#5345a0','#833d9c','#bc3675'];
+const NM=['Улаан','Улаан улбар шар','Улбар шар','Шар улбар шар','Шар','Шар ногоон','Ногоон','Хөх ногоон','Хөх','Хөх нил ягаан','Нил ягаан','Улаан нил ягаан'];
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),mx=(a,b,t)=>'#'+hx(a).map((v,i)=>Math.round(v+(hx(b)[i]-v)*t).toString(16).padStart(2,'0')).join('');
+const pt=(q,a)=>[(200+q*Math.cos(a*Math.PI/180)).toFixed(1),(178+q*Math.sin(a*Math.PI/180)).toFixed(1)];
+const wheel=(s=-1,hi=null)=>C.map((c,i)=>{const on=hi&&hi.includes(i),o=!hi||on,q=on?170:156;return`<path data-w="${i}" d="M${pt(66,i*30-105)}L${pt(q,i*30-105)}A${q} ${q} 0 0 1 ${pt(q,i*30-75)}L${pt(66,i*30-75)}A66 66 0 0 0 ${pt(66,i*30-105)}z" fill="${c}" stroke="#fff" stroke-width="2.4" opacity="${o?1:.22}" style="cursor:pointer"/>`+(i%4==0?tx(...pt(112,i*30-90),'1').replace('y="','dy="6" y="'):i%2==0?tx(...pt(112,i*30-90),'2').replace('y="','dy="6" y="'):'')}).join('')+(s<0?'':ln(...pt(60,s*30-90),...pt(60,s*30+90),K,2));
+const land=w=>{const p=w?{t:'#fbd27a',s:'#e3272d',a:'#d9703a',b:'#b4452a',g:'#e79a35',r:'#f8df28',d:'#8f2f22'}:{t:'#bfe0ee',s:'#eef6fb',a:'#7ba6d8',b:'#3f62b0',g:'#2f9488',r:'#8fd0e6',d:'#3a2f7c'};
+return rc(0,0,206,150,p.t,8)+`<circle cx="152" cy="36" r="17" fill="${p.s}"/>`+pa('M0 92L40 42L74 84L112 34L160 88L206 60V150H0z',p.a)+pa('M0 110Q50 78 104 102T206 92V150H0z',p.b)+pa('M0 124Q70 106 206 122V150H0z',p.g)+pa('M118 150Q112 134 142 127T168 118L180 120Q160 130 148 150z',p.r)+pa('M34 128V112Q52 92 70 112V128z','#fff',p.d,2)+pa('M49 128V115H56V128z',p.d)};
+const F={
+wheel:(s,h)=>svg(400,356,wheel(s,h)+(h?'':tx(200,174,'1 үндсэн')+tx(200,196,'2 үүсмэл')),'12 өнгийн дугуй'),
+kinds:()=>svg(430,214,[[0,4],[4,8],[8,0]].map(([a,b],i)=>{const y=8+i*70,c=[2,6,10][i];return[[a,30],[b,160],[c,310]].map(([k,x])=>rc(x,y,90,40,C[k],8)+tx(x+45,y+60,NM[k].toLowerCase())).join('')+tx(140,y+27,'+')+tx(280,y+27,'=')}).join(''),'Үндсэн гурван өнгөнөөс үүсмэл өнгө гаргах'),
+warm:()=>svg(430,182,land(1)+`<g transform="translate(224 0)">${land(0)}</g>`+tx(103,174,'дулаан')+tx(327,174,'хүйтэн'),'Нэг ландшафт дулаан, хүйтэн өнгөөр'),
+pair:()=>svg(430,154,[[0,6],[4,10],[8,2]].map(([a,b],i)=>{const x=6+i*142;return rc(x,6,132,112,C[a],8)+`<circle cx="${x+66}" cy="62" r="33" fill="${C[b]}"/>`+tx(x+66,142,['улаан, ногоон','шар, нил ягаан','хөх, улбар шар'][i])}).join(''),'Гурван хос эсрэг өнгө'),
+near:()=>svg(430,154,[[[2,3,4],'хоршил'],[[8,2],'харшил']].map(([k,n],i)=>{const x=6+i*216;const c=q=>C[k[q%k.length]];return rc(x,6,202,112,c(0),8)+pa(`M${x+14} 104L${x+66} 30L${x+118} 104z`,c(1))+`<circle cx="${x+142}" cy="66" r="32" fill="${k.length>2?c(2):c(1)}"/>`+tx(x+101,142,n)}).join(''),'Өнгийн хоршил ба харшил'),
+sat:()=>{const n=7,w=58;let b='';for(let i=0;i<n;i++){b+=rc(6+i*60,24,w,42,mx(C[8],'#7a7a7a',i/6));const t=(i-3)/3.700;b+=rc(6+i*60,116,w,42,t<0?mx(C[8],'#ffffff',-t):mx(C[8],'#000000',t))}return svg(430,188,tx(6,16,'ханалт: саарал нэмнэ',K,'start')+b+tx(6,106,'дагнаас: цагаан эсвэл хар нэмнэ',K,'start')+tx(6,180,'+ цагаан',G,'start')+tx(215,180,'цэвэр хөх',G)+tx(424,180,'+ хар',G,'end'),'Ханалт ба дагнаасын шатлал')},
+achr:()=>svg(430,138,[0,.2,.4,.6,.8,1].map((t,i)=>rc(6+i*70,8,64,38,mx('#ffffff','#111111',t)).replace('/>',' stroke="#9aa0a8"/>')).join('')+tx(215,66,'ахромат: хар, цагаан, саарал')+[0,2,4,6,8,10].map((k,i)=>rc(6+i*70,76,64,38,C[k])).join('')+tx(215,134,'хромат: өнгө төрхтэй'),'Ахромат ба хромат өнгө'),
+mood:()=>svg(430,182,land(0)+`<g transform="translate(224 0)">${land(1)}</g>`+tx(103,174,'хөхөвтөр: тайван')+tx(327,174,'улбар шар: дулаахан'),'Зонхилох өнгө сэтгэгдлийг өөрчилнө')};
+// холих самбар
+const MC={u:['Улаан',C[0]],s:['Шар',C[4]],h:['Хөх',C[8]],c:['Цагаан','#ffffff'],r:['Хар','#1b1b1b']};
+const MR={us:['Улбар шар',C[2],'Улаан их бол улаан улбар шар, шар их бол шар улбар шар болно.'],sh:['Ногоон',C[6],'Шар их бол шар ногоон, хөх их бол хөх ногоон болно.'],uh:['Нил ягаан',C[10],'Бор маягийн гарвал улаан будаг чинь шаравтар туяатай байна. Ягаавтар улаанаар туршаарай.'],uc:['Ягаан',mx(C[0],'#ffffff',.55),'Цагаан нэмэхэд цайрна. Усан будагт цагааны оронд ус нэм.'],sc:['Цайвар шар',mx(C[4],'#ffffff',.55),'Шар өөрөө цайвар тул бага зэрэг л өөрчлөгдөнө.'],hc:['Цэнхэр',mx(C[8],'#ffffff',.55),'Цагаанд хөхийг бага багаар нэмээрэй.'],ur:['Хүрэн улаан',mx(C[0],'#1b1b1b',.55),'Хар маш хүчтэй. Бийрийн үзүүрээр бага авна.'],sr:['Ногоовтор бараан','#6f6a22','Шар дээр хар нэмэхэд ногоовтор туяа ордог.'],hr:['Хар хөх',mx(C[8],'#1b1b1b',.6),'Шөнийн тэнгэрт тохиромжтой.'],cr:['Саарал','#8d8d8d','Цагаан их бол цайвар, хар их бол бараан саарал болно.']};
+// 12 өнгийн дугуйн тайлбар
+const wi=i=>{const t=i%4==0?'үндсэн':i%2==0?'үүсмэл':'завсрын',o=(i+6)%12,l=(i+11)%12,q=(i+1)%12;return`<b>${NM[i]}</b>: ${t} өнгө. Эсрэг нь <b>${NM[o].toLowerCase()}</b>. Ойролцоо нь ${NM[l].toLowerCase()}, ${NM[q].toLowerCase()}.`};
+const QZ=[['Улаан ба шарыг холиход ямар өнгө гарах вэ?',['Ногоон','Улбар шар','Нил ягаан'],1,'Улаан + шар = улбар шар.'],['Хөхийн эсрэг өнгө аль нь вэ?',['Улбар шар','Ногоон','Шар'],0,'Дугуйн яг эсрэг талд улбар шар байна.'],['Аль нь ахромат өнгө вэ?',['Цэнхэр','Саарал','Хүрэн'],1,'Хар, цагаан, саарал л ахромат.'],['Ханалтыг бууруулахад юу нэмэх вэ?',['Саарал','Цагаан','Шар'],0,'Саарал нэмэх тусам өнгө бүдгэрнэ.'],['Өвлийн хүйтэн өдрийг аль өнгөөр зонхилуулах вэ?',['Улаан, улбар шар','Хөх, хөх ногоон','Шар, хүрэн'],1,'Хөх, хөх ногоон нь хүйтэн сэтгэгдэл төрүүлнэ.'],['Завсрын өнгө хэд вэ?',['3','6','12'],1,'3 үндсэн, 3 үүсмэл, 6 завсрын, нийт 12.']];
+const A={
+mix:['Өнгө холиод үзье','MIX',null,['get','muddy','kinds']],
+wheel:['Өнгийн дугуй гэж юу вэ?','WHEEL',null,['kinds','opp','near']],
+kinds:['Үндсэн, үүсмэл өнгө гэж юу вэ?','<ul><li><b>Үндсэн</b>: улаан, шар, хөх. Өөр өнгө холиж гаргаж болохгүй.</li><li><b>Үүсмэл</b>: хоёр үндсэн өнгийг холиход гарна. Улбар шар, ногоон, нил ягаан. Холимог өнгө гэж бас хэлдэг.</li><li><b>Завсрын</b>: үндсэн ба хажуугийн үүсмэлийг холиход гарна, нийт 6. Гуравдагч өнгө гэж бас хэлдэг.</li></ul>','kinds',['mix','wheel']],
+warm:['Дулаан, хүйтэн өнгө юугаараа ялгаатай вэ?','<ul><li><b>Дулаан</b>: улаан, улбар шар, шар. Гал, нарыг санагдуулна, урагш гарч ирж байгаа мэт харагдана.</li><li><b>Хүйтэн</b>: хөх, хөх ногоон, нил ягаан. Ус, мөсийг санагдуулна, холдож байгаа мэт харагдана.</li></ul><p>Ногоон, нил ягаан хоёр зааг дээр байдаг: шар эсвэл улаан их бол дулаавтар, хөх их бол хүйтэвтэр.</p>','warm',['mood','task']],
+opp:['Эсрэг өнгө гэж юу вэ?','<p>Өнгийн дугуйн <b>яг эсрэг талд</b> байрласан хоёр өнгө.</p><ul><li><b>Зэрэгцүүлбэл</b> бие биеэ хамгийн тод харагдуулна.</li><li><b>Холивол</b> бие биеэ бүдгэрүүлж, бор эсвэл саарал болно.</li></ul>','pair',['near','muddy']],
+near:['Хоршил, харшил гэж юу вэ?','<ul><li><b>Хоршил</b>: дугуйд <b>залгаа</b> байрласан өнгөнүүд. Зөөлөн, нийлэмжтэй.</li><li><b>Харшил</b>: <b>эсрэг</b> өнгөнүүд. Хурц, тод.</li></ul><p>Зургийнхаа ихэнхийг хоршлоор будаад, гол зүйлээ бага зэрэг эсрэг өнгөөр тодруулаад үзээрэй.</p>','near',['opp','mood']],
+sat:['Ханалт, дагнаас хоёр юугаараа ялгаатай вэ?','<ul><li><b>Ханалт</b>: өнгө хэр цэвэр, тод байна. <b>Саарал</b> нэмэхэд буурна.</li><li><b>Дагнаас</b>: нэг өнгийг <b>цагаан</b> эсвэл <b>хар</b> нэмж цайвраас бараан болгосон шатлал.</li><li><b>Тон</b>: өнгө хэр цайвар, бараан байгаа нь.</li></ul>','sat',['achr','task']],
+achr:['Ахромат, хромат өнгө гэж юу вэ?','<ul><li><b>Ахромат</b>: хар, цагаан, саарал. Өнгө төрхгүй, зөвхөн тонтой.</li><li><b>Хромат</b>: бусад бүх өнгө.</li></ul><p><a href="https://gesertuya47.github.io/akhromat-khromat.html">Ангилах тоглоомтой хичээлийг нээх</a></p>','achr',['sat','quiz']],
+mood:['Колорит гэж юу вэ?','<p>Зургийн <b>зонхилох өнгө</b>, нийт өнгөний уур амьсгал. Нэг зургийг өөр колоритоор будвал сэтгэгдэл нь өөрчлөгдөнө.</p><p>Зурахаасаа өмнө «Миний зураг ямар мэдрэмж төрүүлэх вэ?» гэж асуугаарай.</p>','mood',['warm','near']],
+muddy:['Өнгө минь яагаад бохир болоод байна вэ?','<p>Эдгээрийг шалга:</p><ol><li>Бийр, ус чинь <b>цэвэр</b> үү? Өнгө солих бүрд зайл.</li><li><b>Эсрэг</b> өнгөнүүдийг хольчихсон уу? Тэд бор, саарал болно.</li><li>Гурваас олон өнгө хольсон уу? <b>Хоёрт</b> багтаа.</li><li>Доод давхарга <b>хатсан</b> уу? Нойтон дээр будвал холилдоно.</li><li>Бараан болгох гэж хар их нэмсэн үү? Хөх эсвэл хүрэн туршаарай.</li></ol>',null,['mix','opp','get']],
+get:['Бор, ягаан, цэнхэрийг яаж гаргах вэ?','<ul><li><b>Хүрэн, бор</b>: улбар шар дээр хөхийг бага багаар нэмнэ. Эсвэл гурван үндсэн өнгийг холино.</li><li><b>Ягаан</b>: цагаан дээр улааныг бага багаар.</li><li><b>Цэнхэр</b>: цагаан дээр хөхийг бага багаар.</li><li><b>Өвсний ногоон</b>: шар ба хөх, дээр нь үл мэдэг улаан.</li><li><b>Арьсны өнгө</b>: улбар шар, цагаан, бага зэрэг хөх. Хүн бүрийнх өөр тул харж байгаад тааруул.</li></ul><p>Дүрэм: цайвар өнгөн дээр бараан өнгийг <b>бага багаар</b> нэм. Усан будагт цагааны оронд ус хэрэглэнэ.</p>',null,['mix','muddy']],
+sym:['Өнгө ямар утга бэлгэддэг вэ?','<p>Өнгөний утга соёл бүрт өөр. Монголчуудын өнгөний бэлгэдлийг тусдаа хичээлээс үзээрэй.</p><p><a href="https://gesertuya47.github.io/ongiin-belgedel.html">Өнгийн бэлгэдэл хичээлийг нээх</a></p>',null,['mood','warm']],
+screen:['Утсан дээрх өнгө яагаад өөр вэ?','<p>Дэлгэц өнгийг <b>гэрлээр</b> гаргадаг. Түүний үндсэн өнгө нь улаан, ногоон, хөх (RGB), бүгдийг нийлүүлэхэд цагаан болно.</p><p>Будаг гэрлийг <b>шингээдэг</b> тул олон өнгө холих тусам бараан болдог. Зурахад улаан, шар, хөхийн дугуйг хэрэглэдэг.</p>',null,['mix','wheel']],
+task:['Дасгал хийе','<p><b>Нэг газар, хоёр цаг агаар</b></p><ol><li>Хуудсаа хоёр хуваа.</li><li>Хоёр талд <b>ижил</b> ландшафт бүдэг зур.</li><li>Зүүн талыг дулаан, баруун талыг хүйтэн өнгөөр буд.</li><li>Доор нь тал бүрийн мэдрэмжийг нэг үгээр бич.</li></ol>','warm',['warm','quiz']],
+game:['Өнгийн дугуйн тоглоом','<p>12 өнгийн дугуйг хэсгээс нь эвлүүлээрэй.</p><p><a href="https://gesertuya47.github.io/ongiin-dugui.html">Өнгийн дугуй эвлүүлье</a></p>',null,['wheel','quiz']],
+quiz:['Богино сорил хийе','QUIZ',null,['game','task']],
+hi:['','<p>Сайн уу! Доороос сонгох юм уу асуултаа бичээрэй.</p>',null,['mix','wheel','warm','opp']],
+thx:['','<p>Зүгээр ээ. Өнгөө холиод дэвтэртээ туршаад үзээрэй.</p>',null,['task','quiz']]};
+const KW=[
+['get','бор 5,хүрэн 5,ягаан яаж 7,ягаан гарга 7,цэнхэр 5,арьс 7,биеийн өнгө 7,яаж гарга 4,ногоон яаж 6'],['mix','холи 6,холь 6,нэмбэл 4,болох вэ 1'],
+['wheel','дугуй 7,хүрд 6,тойрог 6,12 өнгө 7'],['kinds','үндсэн 7,үүсмэл 7,холимог 7,завсрын 7,гуравдагч 7'],
+['warm','дулаан 7,хүйтэн 7'],['opp','эсрэг 7,нэмэлт өнгө 7'],['near','хоршил 7,харшил 7,ойролцоо 6,зохих 4,таарах 4,тохирох 4'],
+['sat','ханалт 7,дагнаас 7,тон 5,цайруул 6,барааруул 6,цайвар 4,бараан 4'],['achr','ахромат 7,хромат 7,саарал 4'],['mood','колорит 7,зонхилох 7,мэдрэмж 5,сэтгэгдэл 5'],
+['muddy','бохир 7,шавар 5,муухай 5,болохгүй байна 4,бүдгэр 4'],['sym','бэлгэд 7,утга 5'],['screen','дэлгэц 7,утсан дээр 7,ргб 8,рхб 6,компьютер 5'],
+['task','дасгал 6,даалгавар 6,юу зурах 5'],['game','тоглоом 7,тоглоё 7,эвлүүл 7'],['quiz','сорил 7,тест 6,шалга 4'],
+['hi','сайн уу 7,сайн байна 7,сну 6'],['thx','баярла 7,ойлголоо 6']].map(([k,s])=>[k,s.split(',').map(t=>{const i=t.lastIndexOf(' ');return[nm(t.slice(0,i)),+t.slice(i+1)]})]);
+function nm(s){s=s.toLowerCase();
+if(/[a-z]{3}/.test(s))s=s.replace(/sh/g,'ш').replace(/ch/g,'ч').replace(/kh/g,'х').replace(/ts/g,'ц').replace(/ya/g,'я').replace(/yu/g,'ю').replace(/yo/g,'ё').replace(/[a-z]/g,c=>({a:'а',b:'б',c:'ц',d:'д',e:'э',f:'ф',g:'г',h:'х',i:'и',j:'ж',k:'к',l:'л',m:'м',n:'н',o:'о',p:'п',q:'к',r:'р',s:'с',t:'т',u:'у',v:'в',w:'в',x:'х',y:'ы',z:'з'}[c]));
+return s.replace(/₁/g,'1').replace(/₂/g,'2').replace(/₃/g,'3').replace(/[өоу]/g,'ү').replace(/е/g,'э').replace(/[ыій]/g,'и').replace(/[^а-яёү0-9 ]/g,' ').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim()}
+// нэг үсгийн алдааг өршөөнө
+const near=(w,k)=>{if(w.startsWith(k))return 1;if(k.length<5)return 0;const p=w.slice(0,k.length+1);for(const t of[p,p.slice(0,-1),p.slice(0,-2)]){let i=0,j=0,e=0;while(i<t.length&&j<k.length){if(t[i]==k[j]){i++;j++;continue}if(++e>1)break;if(t[i+1]==k[j+1]&&t.length==k.length){i++;j++}else if(t.length>k.length)i++;else if(t.length<k.length)j++;else{i++;j++}}if(e+t.length-i+k.length-j<2)return .8}return 0};
+function find(q){const s=nm(q),w=s.split(' ');const r=KW.map(([k,l])=>[k,l.reduce((n,[t,v])=>n+(t.includes(' ')?(s.includes(t)?v:0):v*Math.max(0,...w.map(x=>near(x,t)))),0)]).sort((x,y)=>y[1]-x[1]);return r}
+const inn=$('#in'),hist=[];
+const el=(c,m)=>{const d=document.createElement('div');d.className=c;d.innerHTML=m;inn.append(d);return d};
+const chips=l=>`<div class="chips">${l.map(k=>`<button type="button" data-k="${k}">${A[k][0]}</button>`).join('')}</div>`;
+const down=d=>$('#log').scrollTo({top:d.offsetTop-10,behavior:still?'auto':'smooth'});
+const nxt=(d,n)=>d.insertAdjacentHTML('beforeend','<p style="margin:14px 0 0"><b>Дараа нь:</b></p>'+chips(n));
+const sub=d=>{const b=document.createElement('div');d.append(b);return b};
+const UI={
+MIX(d,next){let p=['u','s'];const b=sub(d),sw=(k,j)=>`<button type="button" data-m="${j}${k}" aria-pressed="${p[j]==k}" style="display:flex;align-items:center;gap:8px;${p[j]==k?'outline:3px solid #22252b':''}"><i style="width:24px;height:24px;border-radius:50%;border:1.500px solid #22252b;background:${MC[k][1]}"></i>${MC[k][0]}</button>`,dr=()=>{const[x,y]=p,m=x==y?[MC[x][0],MC[x][1],'Ижил өнгө сонгосон байна. Хоёр дахийг нь солиорой.']:MR[x+y]||MR[y+x];
+b.innerHTML=`<h2>Өнгө холих самбар</h2><p>Хоёр өнгө сонгоорой.</p><div class="chips">${Object.keys(MC).map(k=>sw(k,0)).join('')}</div><p style="margin:10px 0 0">дээр нь</p><div class="chips">${Object.keys(MC).map(k=>sw(k,1)).join('')}</div>${svg(430,170,`<path d="M60 84Q52 30 112 28Q176 22 180 80Q184 140 120 142Q62 142 60 84z" fill="${MC[x][1]}" stroke="#22252b" stroke-width="1.600"/><path d="M250 84Q246 26 310 28Q372 28 370 88Q368 144 306 142Q252 140 250 84z" fill="${MC[y][1]}" stroke="#22252b" stroke-width="1.600"/><path d="M132 88Q128 34 196 26Q238 18 268 34Q304 50 298 96Q292 146 222 150Q138 150 132 88z" fill="${m[1]}" stroke="#22252b" stroke-width="1.600"/>`,MC[x][0]+' ба '+MC[y][0]+' холиход '+m[0])}<p class="say"><b>${MC[x][0]} + ${MC[y][0].toLowerCase()} = ${m[0].toLowerCase()}.</b> ${m[2]}</p>`;
+b.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>{p[+e.dataset.m[0]]=e.dataset.m[1];dr()})};dr();nxt(d,next)},
+WHEEL(d,next){let k=0;const b=sub(d),dr=()=>{b.innerHTML=`<h2>12 өнгийн дугуй</h2><p>Өнгөн дээр дарж эсрэг, ойролцоо өнгийг нь олоорой.</p>${F.wheel(k,[(k+11)%12,k,(k+1)%12,(k+6)%12])}<p class="say">${wi(k)}</p>`;b.querySelectorAll('[data-w]').forEach(e=>e.onclick=()=>{k=+e.dataset.w;dr()})};dr();nxt(d,next)},
+QUIZ(d,next){let i=0,n=0;const b=sub(d),dr=()=>{if(i==QZ.length){b.innerHTML=`<h2>${n} / ${QZ.length} зөв</h2><p>${n==QZ.length?'Бүгд зөв. Одоо өнгөө холиод зурж үзээрэй.':'Алдсан хэсгээ доорх асуултуудаас дахин үзээрэй.'}</p><button type="button" class="go">Дахин хийх</button>`;$('.go',b).onclick=()=>{i=n=0;dr()};return}
+const z=QZ[i];b.innerHTML=`<h2>${i+1}. ${z[0]}</h2><div class="chips">${z[1].map(o=>`<button type="button">${o}</button>`).join('')}</div><div class="ans"></div>`;const bs=b.querySelectorAll('.chips button');bs.forEach((x,j)=>x.onclick=()=>{const ok=j==z[2];n+=ok;bs.forEach(y=>y.disabled=true);bs[z[2]].classList.add('on');$('.ans',b).innerHTML=`<p style="margin-top:10px"><b class="${ok?'b':'r'}">${ok?'Зөв.':'Буруу.'}</b> ${z[3]}</p><button type="button" class="go">Дараах</button>`;$('.go',b).onclick=()=>{i++;dr()}})};dr();nxt(d,next)}};
+function show(k,said,quiet){if(said!=null){const m=el('me','');m.textContent=said}
+const d=el('bot',''),x=A[k];if(UI[x[1]])UI[x[1]](d,x[3]);else d.innerHTML=(x[0]?`<h2>${x[0]}</h2>`:'')+x[1]+(x[2]?F[x[2]]():'')+chips(x[3]);
+if(!quiet){hist.push([k,said]);requestAnimationFrame(()=>down(d.previousElementSibling||d))}}
+const OUT=/призм|дэталь|дэлгэс|күнүс|сүдалбар/;
+function ask(q){const r=find(q);if(!OUT.test(nm(q))&&r[0][1]>=2)return show(r[0][0],q);const m=el('me','');m.textContent=q;el('bot','<p>Энэ асуултын хариулт надад алга. Багшаасаа асуугаарай. Би өнгөний тухай мэднэ, доорх асуултуудаас үзээрэй.</p>'+chips(['wheel','mix','warm','opp','muddy']));requestAnimationFrame(()=>down(m))}
+inn.onclick=e=>{const b=e.target.closest('[data-k]');if(b)show(b.dataset.k,A[b.dataset.k][0])};
+$('#fm').onsubmit=e=>{e.preventDefault();const q=$('#q'),v=q.value.trim();if(v){q.value='';ask(v)}};
+for(const t of['contextmenu','copy','cut','dragstart'])addEventListener(t,e=>{if(e.target.id!='q')e.preventDefault()});
+el('bot',`<p>Сайн уу! Би <b>өнгөний</b> тухай тайлбарлана. Өнгө холиод ч үзэж болно.</p>${F.wheel()}<p>Юуг мэдмээр байна?</p>`+chips(['mix','wheel','kinds','warm','opp','near','sat','achr','mood','muddy','get','task','quiz'])+'<p class="src" style="margin:12px 0 0">Эх сурвалж: Д.Гэсэртуяагийн «Өнгийн дугуй эвлүүлье», «Ахромат ба хромат өнгө» хичээлүүд; J. Itten, The Art of Color.</p>');
+}</script><script data-goatcounter="https://gddg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></body></html>
